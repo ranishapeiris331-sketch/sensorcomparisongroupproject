@@ -85,3 +85,10 @@ so that Dang only compares values with the same definition. The code is sensor-a
 Proposed criterion weights: tracking 30 %, detection 20 %, data quality 20 %, position 15 %,
 classification 10 %, robustness 5 %. Agree on them before results are compared.
 The conclusion must read "better supported by the available evidence for this 10-minute sample".
+
+## Source of values for the comparison matrix (decided by Arman, 2026-11-19)
+Use the **per-team analysis** for every matrix value: Ouster values from `ouster_team/`, NSE values from the
+NSE team's own handover files (`nse_team/metrics.csv` etc.), both computed with the definitions above.
+The cross-sensor notebook in `K305_NewSense_Submission_Package/03_Analysis_Source/analysisByArman.zip`
+(IDs per object judged by the other sensor, cross-sensor class agreement) is supporting evidence only;
+do not mix its numbers into the per-sensor rows.
