@@ -1,0 +1,7 @@
+timestamp,evidence,location,status
+07:34:31.809,Camera screenshots,report/newsense_only/validation/,Extracted
+07:36:11.709,Camera screenshots,report/newsense_only/validation/,Extracted
+07:41:04.209,Camera screenshots,report/newsense_only/validation/,Extracted
+07:34:31.809,Occlusion example,report/newsense_only/occlusion/,Extracted
+07:34:29-07:34:39,Tracking continuity analysis,NSE detection CSV,Analysed
+07:34-07:44,Camera and NewSense BEV validation video,results/newsense_only/NewSense_Camera_Validation_0734_0744.mp4,Rendered

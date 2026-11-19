@@ -1,0 +1,17 @@
+field,description
+sensor,Sensor name
+timestamp,Detection timestamp with timezone
+track_id,Object tracking identifier
+class_name,Normalised object class
+original_class,Original object class
+confidence,Detection confidence; missing in all records
+x,Object position X
+y,Object position Y
+z,Object position Z
+yaw,Object orientation
+size_x,Object dimension X
+size_y,Object dimension Y
+size_z,Object dimension Z
+velocity_x,Velocity X; missing in all records
+velocity_y,Velocity Y; missing in all records
+source_file,Original NewSense JSON source

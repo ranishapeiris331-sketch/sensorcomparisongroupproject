@@ -1,0 +1,17 @@
+metric,value,unit
+Total detections,201879,detections
+Unique frames,6000,frames
+Unique tracking IDs,1777,tracks
+Observation duration,599.9,seconds
+Missing confidence,100,percent
+Missing velocity_x,100,percent
+Missing velocity_y,100,percent
+Duplicate records,0,records
+Invalid numeric values,0,values
+Tracks under 1 second,136,tracks
+Tracks under 3 seconds,607,tracks
+Tracks under 5 seconds,868,tracks
+Multiple-class tracking IDs,5,tracks
+Position-jump candidates,26,events
+Minimum implied jump speed,15.13,coordinate units/s
+Maximum implied jump speed,21.36,coordinate units/s
