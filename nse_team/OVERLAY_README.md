@@ -5,7 +5,7 @@ so both sensors can be checked against the cameras by eye, frame by frame:
 left = Miovision AngleView1 / AngleView2, right = bird's-eye view of the **raw NewSense point cloud** with the
 per-scan boxes, track IDs and 3-s trails. 07:34:00–07:44:00, 10 fps, 1680x960.
 
-- Video: `figures_and_clips/newsense_overlay_0734-0744.mp4` (large, git-ignored by `*_overlay_0734-0744.mp4`).
+- Video: `figures_and_clips/newsense_overlay_0734-0744.mp4` (367 MB, git-ignored by `*_overlay_0734-0744.mp4`), **download: [FAUbox link](https://faubox.rrze.uni-erlangen.de/getlink/fiBkaJBiTYpqjJoV817vy9/newsense_overlay_0734-0744.mp4)**; regenerate with `render_overlay_nse.py video`.
   This is a different file from the earlier `NewSense_Camera_Validation_0734_0744.mp4`, which used the camera clocks as they were burned in.
 - Screenshots: `figures_and_clips/screenshots_overlay/newsense_<time>.png`
 - Frame log: `tables/nse_render_frame_log.csv` (scan file and camera clock per output frame)
