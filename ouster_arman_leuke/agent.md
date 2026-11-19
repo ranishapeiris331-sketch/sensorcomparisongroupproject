@@ -38,7 +38,7 @@ ouster_arman_leuke/            <- everything from the Ouster pair lives here
     evidence_log.csv           <- E01–E15 timestamped evidence (roadmap fields + id); E15 = video sync
     comparison_matrix_ouster_column.csv   <- Ouster column for Dang's matrix
     tables/                    <- detailed CSVs (gaps, tracks, class changes, ID switches, ...)
-    figures_and_clips/         <- fig01–fig09, screenshots/, clips/, full overlay mp4 (not in git)
+    figures_and_clips/         <- fig01–fig09, screenshots/, clips/, full overlay mp4 (not in git; FAUbox link in README)
     code/
       objectlist_lib.py        <- sensor-agnostic loader + metric functions (reuse for NSE)
       run_ouster_analysis.py   <- writes metrics.csv, tables/, figures (~1 min)
@@ -117,8 +117,8 @@ as reviewed.** Every row of `ouster_team/evidence_log.csv` currently says "Claud
    found, write "not observed at reviewed timestamps" in the notes (section 4) and the evidence log.
 3. Replace "Claude ..." in `reviewed_by` with the reviewer's name. Then remove "draft" and "NEEDS human video
    review" from `analysis_notes.md` and `evidence_log.csv`.
-4. Upload `ouster_team/figures_and_clips/ouster_overlay_0734-0744.mp4` (552 MB, git-ignored) to the shared
-   drive and put the link in `README.md`.
+4. ~~Upload the full overlay video~~ **Done 2026-11-19:** the corrected-sync video (553 MB, git-ignored) is on
+   FAUbox: https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4 (also linked in `README.md`).
 
 ### Team actions
 - **NSE pair** confirms or edits `shared_protocol/metric_definitions.md` (1 s short-track threshold, duplicate

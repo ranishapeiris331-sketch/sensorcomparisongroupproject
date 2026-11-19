@@ -144,7 +144,7 @@ because there are no reference positions. Outlier list: `tables/position_outlier
 
 ## 9. Video validation
 
-- **Rendered overlay:** `figures_and_clips/ouster_overlay_0734-0744.mp4`. It covers the full 600 s at 10 fps,
+- **Rendered overlay:** `figures_and_clips/ouster_overlay_0734-0744.mp4` (not in git; download: https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4). It covers the full 600 s at 10 fps,
   1680×960, 552 MB. Left: both Miovision views. Right: a bird's-eye view of the raw point cloud with
   object-list boxes, IDs and 3-s trails. Banners mark "no Ouster data" (07:34:00–07:34:29) and
   "object-list frame missing". The per-frame log is in `tables/render_frame_log.csv`.

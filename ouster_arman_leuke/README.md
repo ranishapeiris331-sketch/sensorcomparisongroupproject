@@ -19,7 +19,7 @@ their own top-level folders of this repo (see the root `README.md`).
 - `ouster_team/data_dictionary.csv`
 - `ouster_team/evidence_log.csv`: timestamped examples E01–E15 (roadmap fields + id)
 - `ouster_team/figures_and_clips/`: fig01–fig09, screenshots, clips, and the full overlay
-  `ouster_overlay_0734-0744.mp4` (552 MB, re-rendered 2026-11-19 with the corrected camera sync −54 s / −79 s, **not in git**: shared drive link TODO; regenerate with `render_overlay.py video`)
+  `ouster_overlay_0734-0744.mp4` (552 MB, re-rendered 2026-11-19 with the corrected camera sync −54 s / −79 s, **not in git**, download: [FAUbox link](https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4); regenerate with `render_overlay.py video`)
 - `ouster_team/tables/`: detailed CSVs (gaps, repeats, per-minute, tracks, class changes, interruptions,
   ID-switch candidates, duplicates, position outliers, track ends, robustness, render log)
 - `ouster_team/comparison_matrix_ouster_column.csv`: the Ouster column for Dang's matrix
