@@ -1,0 +1,17 @@
+field,meaning,data_type,unit,coordinate_system,missing_invalid_notes
+frames[].frame_timestamp.seconds/.nanosec,"LiDAR frame time (Unix epoch, UTC)","int, int","s, ns",-,no nulls; 107 timestamps delivered twice (see data quality)
+frames[].timestamp_local,"Same frame time as ISO-8601 string, local offset +01:00",string,-,-,consistent with frame_timestamp
+frames[].objects[],Objects reported in this frame,list,-,-,28-81 objects per frame in window
+track_id,"Tracker ID, intended to stay constant for one road user",int,-,-,3507 unique IDs in window; no nulls
+class_name,Object class label,string,-,-,"13 labels: Car (127578), Pedestrian (102216), Cyclist (30354), Unknown (6721), Truck (4174), Bus (2080), trailer (1009), truck with trailer (567), tram (392), car with trailer (42), LARGE_VEHICLE (21), Filler (6), VEHICLE (3)"
+score,Detection/classification confidence,float,0-1,-,"range 0 to 1; 0.0 for Unknown/Filler; vendor-specific scale, not an accuracy"
+bounding_box.position.x / .y,"Box centre, horizontal",float,m,"world frame (x,y)","x -74 to 58, y -66.7 to 66.5; 2 decimals (1 cm)"
+bounding_box.position.z,Box centre height (label_z_reference=center),float,m,world frame (z up),"-1.94 to 3.12; ground is not flat (box bottom z-H/2 from -0.87 to 0.95 m, 5th-95th pct)"
+bounding_box.yaw,Heading of the box around z,float,rad,"world frame, CCW from +x",-3.14 to 3.14
+bounding_box.scale.x / .y / .z,Box length / width / height,float,m,box frame,"L 0.385 to 17.1, W 0.393 to 3.48, H 1.11 to 4.54; no zero/negative sizes"
+velocity.x / .y,Velocity vector,float,m/s,world frame,"vx -18.6 to 29.2, vy -23.6 to 27.8; 1 decimal (0.1 m/s); agrees with displacement (median ratio ~1.00)"
+"label/NNNNNN.json obj_id, obj_type, psr.position/scale/rotation.z","Per-raw-frame copy of the object list (same values, renamed fields)",string/float,"m, rad",world frame,identical to object list at the matched timestamp; 707 raw frames in all 6 segments (683 inside the window) reuse a neighbouring object-list frame (label_delta ~100 ms)
+"lidar/NNNNNN.pcd x, y, z, intensity",Raw point cloud (already in world frame),float32,"m, -",world frame,~180k points/frame; intensity 1-245 (unitless)
+conversion.json sensor_to_world,4x4 sensor pose in world frame,float,m,-,"translation (-18.00, 3.50, 4.55) m; ~5 deg tilt"
+conversion.json frames[].capture_start_ns / capture_end_ns,Raw scan start / end time,int,ns,-,10 Hz; 15 lost LiDAR frames in all 6 segments (14 inside the window) (sensor_frame_id jumps)
+conversion.json frames[].label_timestamp_ns / label_delta_ms,Object-list frame matched to this scan and the time difference,int / float,ns / ms,-,"|delta| <1 ms normally, ~100 ms when the object-list frame is missing"

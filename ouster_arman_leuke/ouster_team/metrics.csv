@@ -1,0 +1,117 @@
+sensor,section,metric_id,metric,value,unit,definition,notes
+Ouster BlueCity,3. Data quality,files_objectlist,Object-list files covering the window,3,count,JSON files whose frames fall in 07:34-07:44,
+Ouster BlueCity,3. Data quality,files_raw_pcd,Raw PCD frames in window,5693,count,raw scans with capture_end in window,
+Ouster BlueCity,3. Data quality,coverage_s,Actual time coverage,570.802,s,last - first delivered object-list frame in window + 0.1 s,
+Ouster BlueCity,3. Data quality,coverage_pct,Coverage of the 600-s window,95.134,%,coverage_s / 600,
+Ouster BlueCity,3. Data quality,missing_start_s,Missing at window start,29.23,s,first frame - 07:34:00,recording (pcap 10_29__7_34_29) starts 07:34:29.23
+Ouster BlueCity,3. Data quality,frame_entries,Object-list frame entries in window (incl. repeats),5130,count,,
+Ouster BlueCity,3. Data quality,frames_unique,Unique delivered frames (unique timestamps),5023,count,first copy kept for repeated timestamps,
+Ouster BlueCity,3. Data quality,repeated_frames,Repeated frame timestamps,107,count,same frame_timestamp delivered twice,2nd copy differs slightly (objects added/removed); dropped
+Ouster BlueCity,3. Data quality,frames_expected,Expected frames at 10 Hz over coverage,5708,count,coverage_s / 0.1,
+Ouster BlueCity,3. Data quality,frames_delivered_pct,Frames delivered of expected,87.999,%,frames_unique / frames_expected,
+Ouster BlueCity,3. Data quality,effective_hz,Effective frame rate,8.8,Hz,frames_unique / coverage_s,
+Ouster BlueCity,3. Data quality,gaps_count,Timestamp gaps (> 150 ms),685,count,consecutive unique frames > 1.5 x nominal apart,
+Ouster BlueCity,3. Data quality,gaps_missing_s,Time lost in gaps,68.473,s,sum(gap - 0.1 s),
+Ouster BlueCity,3. Data quality,gap_max_s,Largest gap,0.202,s,,
+Ouster BlueCity,3. Data quality,frame_dt_p95_ms,"Frame interval, 95th percentile",199.993,ms,,
+Ouster BlueCity,3. Data quality,detections_raw_entries,Object observations incl. repeated frames,281143,count,,
+Ouster BlueCity,3. Data quality,null_values,Null/missing field values,0,count,over all observations and fields,
+Ouster BlueCity,3. Data quality,invalid_values,"Invalid values (non-finite xyz, size <= 0, score outside 0-1)",0,count,,
+Ouster BlueCity,3. Data quality,same_id_twice_in_frame,Same track_id twice in one frame,0,count,,
+Ouster BlueCity,3. Data quality,parse_errors,Parsing errors,0,count,,
+Ouster BlueCity,3. Data quality,timestamp_order_violations,Frames out of time order (file order),0,count,timestamp decreases from one entry to the next,
+Ouster BlueCity,3. Data quality,timestamp_local_mismatch,timestamp_local disagrees with frame_timestamp (> 1 ms),0,count,,
+Ouster BlueCity,3. Data quality,raw_lost_lidar_frames,Lost raw LiDAR scans,14,count,sum of sensor_frame_id jumps - 1 (raw pcap level),
+Ouster BlueCity,3. Data quality,raw_frames_without_own_objectlist,Raw scans without their own object-list frame,683,count,label_delta > 50 ms (a neighbouring object-list frame was attached),"object-list gaps are perception/export drop-outs, not LiDAR drop-outs"
+Ouster BlueCity,3. Data quality,raw_nan_points,Non-finite points in raw PCD (frames rendered),0,count,checked while rendering the overlay,
+Ouster BlueCity,3. Data quality,raw_points_median,Points per raw scan (median),179706.0,count,,
+Ouster BlueCity,4. Detection,detections_total,Total detections (object observations),275163,count,"one object in one unique delivered frame, in window",
+Ouster BlueCity,4. Detection,detections_per_minute,Detections per minute,28923.848,1/min,detections_total / (coverage_s / 60),"denominator = covered time, not 10 min"
+Ouster BlueCity,4. Detection,detections_per_frame,Mean objects per delivered frame,54.781,count,frame-rate independent; use for cross-sensor comparison,
+Ouster BlueCity,4. Detection,objects_per_frame_p95,"Objects per frame, 95th percentile",71.0,count,,
+Ouster BlueCity,4. Detection,detections_Car,Detections: Car,127578,count,original Ouster label,46.36 % of detections
+Ouster BlueCity,4. Detection,detections_Pedestrian,Detections: Pedestrian,102216,count,original Ouster label,37.15 % of detections
+Ouster BlueCity,4. Detection,detections_Cyclist,Detections: Cyclist,30354,count,original Ouster label,11.03 % of detections
+Ouster BlueCity,4. Detection,detections_Unknown,Detections: Unknown,6721,count,original Ouster label,2.44 % of detections
+Ouster BlueCity,4. Detection,detections_Truck,Detections: Truck,4174,count,original Ouster label,1.52 % of detections
+Ouster BlueCity,4. Detection,detections_Bus,Detections: Bus,2080,count,original Ouster label,0.76 % of detections
+Ouster BlueCity,4. Detection,detections_trailer,Detections: trailer,1009,count,original Ouster label,0.37 % of detections
+Ouster BlueCity,4. Detection,detections_truck_with_trailer,Detections: truck with trailer,567,count,original Ouster label,0.21 % of detections
+Ouster BlueCity,4. Detection,detections_tram,Detections: tram,392,count,original Ouster label,0.14 % of detections
+Ouster BlueCity,4. Detection,detections_car_with_trailer,Detections: car with trailer,42,count,original Ouster label,0.02 % of detections
+Ouster BlueCity,4. Detection,detections_LARGE_VEHICLE,Detections: LARGE_VEHICLE,21,count,original Ouster label,0.01 % of detections
+Ouster BlueCity,4. Detection,detections_Filler,Detections: Filler,6,count,original Ouster label,0.00 % of detections
+Ouster BlueCity,4. Detection,detections_VEHICLE,Detections: VEHICLE,3,count,original Ouster label,0.00 % of detections
+Ouster BlueCity,4. Detection,dup_pairs,"Suspected duplicate ID pairs (< 0.3 m, >= 5 frames)",12,count,two IDs with centres < 0.3 m apart in >= 5 frames,primary
+Ouster BlueCity,4. Detection,dup_tracks_pct,Tracks involved in a suspected duplicate (< 0.3 m),0.627,%,,primary
+Ouster BlueCity,4. Detection,dup_frames_pct,Frames containing a suspected duplicate (< 0.3 m),1.314,%,,
+Ouster BlueCity,4. Detection,dup_pairs_0p5m,"Suspected duplicate ID pairs (< 0.5 m, >= 5 frames)",294,count,two IDs with centres < 0.5 m apart in >= 5 frames,sensitivity
+Ouster BlueCity,4. Detection,dup_tracks_pct_0p5m,Tracks involved in a suspected duplicate (< 0.5 m),9.952,%,,sensitivity
+Ouster BlueCity,5. Classification,label_change_events,Label changes inside tracks (all),3681,count,consecutive observations of one ID with different class_name,
+Ouster BlueCity,5. Classification,first_classification_events,Unknown -> known changes (initial classification),2908,count,"Ouster starts tracks as Unknown, then classifies; not counted as errors",
+Ouster BlueCity,5. Classification,known_class_change_events,Changes between two known classes,725,count,excludes Unknown/Filler on either side,
+Ouster BlueCity,5. Classification,tracks_with_known_change_events,Tracks with >= 1 known->known change event,275,count,,
+Ouster BlueCity,5. Classification,tracks_known_class_change,Tracks with >= 2 known classes,281,count,,
+Ouster BlueCity,5. Classification,tracks_known_class_change_pct,Tracks with >= 2 known classes (share of classified tracks),9.326,%,denominator = tracks that ever had a known label,
+Ouster BlueCity,5. Classification,tracks_never_classified,Tracks never classified (Unknown/Filler only),494,count,,14.1 % of tracks; 99.4 % of them < 1 s
+Ouster BlueCity,5. Classification,classification_delay_median_s,Time from track start to first known label (median),0.1,s,tracks that were classified,90th pct 0.20 s
+Ouster BlueCity,5. Classification,tracks_flickering,Tracks with >= 3 label changes,140,count,,
+Ouster BlueCity,5. Classification,ground_truth,Classification accuracy,N/A,-,no labelled ground truth available,only plausibility/consistency can be assessed
+Ouster BlueCity,5. Classification,median_speed_moving_Pedestrian,Median reported speed when moving (> 0.3 m/s): Pedestrian,1.389,m/s,plausibility check (walking ~1.3 m/s),
+Ouster BlueCity,5. Classification,median_speed_moving_Cyclist,Median reported speed when moving (> 0.3 m/s): Cyclist,3.672,m/s,plausibility check (walking ~1.3 m/s),
+Ouster BlueCity,5. Classification,median_speed_moving_Car,Median reported speed when moving (> 0.3 m/s): Car,5.243,m/s,plausibility check (walking ~1.3 m/s),
+Ouster BlueCity,6. Tracking,unique_tracks,Unique track IDs,3507,count,IDs observed in window,
+Ouster BlueCity,6. Tracking,tracks_Pedestrian,Unique tracks: Pedestrian,1491,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_Car,Unique tracks: Car,1111,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_Unknown,Unique tracks: Unknown,494,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_Cyclist,Unique tracks: Cyclist,324,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_Truck,Unique tracks: Truck,33,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_Bus,Unique tracks: Bus,29,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_trailer,Unique tracks: trailer,11,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_truck_with_trailer,Unique tracks: truck with trailer,9,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_tram,Unique tracks: tram,3,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,tracks_car_with_trailer,Unique tracks: car with trailer,2,count,main class = most frequent known label of the track,
+Ouster BlueCity,6. Tracking,track_duration_mean_s,"Track duration, mean",9.135,s,last - first observation,
+Ouster BlueCity,6. Tracking,track_duration_median_s,"Track duration, median",1.3,s,,
+Ouster BlueCity,6. Tracking,track_duration_p90_s,"Track duration, 90th percentile",25.799,s,,
+Ouster BlueCity,6. Tracking,track_duration_max_s,"Track duration, max",145.001,s,,
+Ouster BlueCity,6. Tracking,track_duration_median_classified_s,"Track duration, median (classified tracks)",2.1,s,excludes never-classified tracks,
+Ouster BlueCity,6. Tracking,obs_per_track_median,"Observations per track, median",12.0,count,,
+Ouster BlueCity,6. Tracking,obs_per_track_mean,"Observations per track, mean",78.461,count,,
+Ouster BlueCity,6. Tracking,short_tracks_1s,Short tracks (< 1 s),1592,count,proposed primary threshold (pending NSE confirmation),45.4 % of tracks
+Ouster BlueCity,6. Tracking,short_tracks_1s_pct,Short tracks (< 1 s),45.395,%,,
+Ouster BlueCity,6. Tracking,short_tracks_1s_classified_pct,Short tracks (< 1 s) among classified tracks,36.542,%,excludes never-classified tracks,
+Ouster BlueCity,6. Tracking,short_tracks_3s_pct,Short tracks (< 3 s),61.876,%,sensitivity,
+Ouster BlueCity,6. Tracking,track_continuity_mean,Track continuity (mean),0.98,ratio,observations / delivered frames between first and last observation,
+Ouster BlueCity,6. Tracking,interruptions,Track interruptions (same ID lost >= 3 frames then back),411,count,disappear/reappear with the same ID = recovered,
+Ouster BlueCity,6. Tracking,interrupted_tracks,Tracks with >= 1 interruption,317,count,,
+Ouster BlueCity,6. Tracking,interruption_gap_median_s,"Interruption duration, median",2.1,s,,
+Ouster BlueCity,6. Tracking,handover_candidates,"Apparent ID switches / fragmentations (<= 2 s, <= 3 m)",1130,count,a track ends and a different ID of a compatible class starts close to its predicted position,upper bound: in dense pedestrian groups a different person can start nearby
+Ouster BlueCity,6. Tracking,handover_candidates_pct,Tracks ending in an apparent ID switch,32.221,%,,
+Ouster BlueCity,6. Tracking,ids_per_object_stitched,Raw IDs per stitched object,1.475,ratio,IDs / (IDs - handovers); 1.0 = no fragmentation,
+Ouster BlueCity,6. Tracking,handover_candidates_strict,"Apparent ID switches, strict (<= 1 s, <= 1.5 m)",648,count,sensitivity,
+Ouster BlueCity,8. Robustness,area_covered_m2,Area with regular detections,4868.0,m2,"2 m cells with >= 20 detections, closed/hole-filled",
+Ouster BlueCity,8. Robustness,range_p95_m,"Detection range from sensor, 95th percentile",73.205,m,horizontal distance to sensor position,
+Ouster BlueCity,7. Position,units,Coordinate units,metres,-,"confirmed: box sizes (car ~4.4 x 1.9 m, pedestrian ~0.7 x 0.7 x 1.7 m), sensor_to_world translation, velocity consistent with displacement",
+Ouster BlueCity,7. Position,coord_system,Coordinate system,"Ouster 'world' frame, 3D (x, y, z up)",-,"same frame for object list, labels and raw PCD; different from NSE frame (not checked here)",
+Ouster BlueCity,7. Position,position_steps,Consecutive position steps evaluated,271243,count,"same ID, consecutive delivered frames, dt <= 0.25 s",
+Ouster BlueCity,7. Position,velocity_ratio_median,"Implied / reported speed (moving), median",1.004,ratio,1.0 = position change matches velocity,
+Ouster BlueCity,7. Position,residual_median_m,"Position step vs. reported velocity, median residual (moving)",0.057,m,|displacement - mean velocity * dt|,
+Ouster BlueCity,7. Position,residual_p99_m,"Position step vs. reported velocity, 99th pct residual (moving)",1.436,m,,
+Ouster BlueCity,7. Position,position_jumps_1m,Position jumps (> 1 m off the reported motion in one step),2824,count,,1.041 % of steps
+Ouster BlueCity,7. Position,position_jumps_1m_pct,Position jumps (> 1 m),1.041,% of steps,,
+Ouster BlueCity,7. Position,position_jumps_3m,Steps > 3 m between consecutive frames,232,count,,
+Ouster BlueCity,7. Position,implied_speed_outliers,Implied speed above class maximum,5665,count,"ped 4, cyclist 12, vehicle/unknown 25 m/s",2.089 % of steps
+Ouster BlueCity,7. Position,heading_flips,"Sudden heading flips > 150 deg (moving, classified)",662,count,,0.506 % of moving steps
+Ouster BlueCity,7. Position,heading_change_median_deg,"Heading change per step (moving), median",0.512,deg,,
+Ouster BlueCity,7. Position,stopped_car_jitter_median_m,Position noise of stopped cars (median std),0.061,m,"328 stopped segments >= 3 s, speed < 0.2 m/s",
+Ouster BlueCity,7. Position,car_length_cv_median,Car box length variation within track (median CV),0.029,ratio,tracks with >= 20 observations,
+Ouster BlueCity,7. Position,position_accuracy,Absolute position error,N/A,-,no reference positions (RTK/ground truth) available,
+Ouster BlueCity,8. Robustness,track_end_scene_edge,Track ends: scene edge,2219,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",64.1 % of ends
+Ouster BlueCity,8. Robustness,track_end_ID_switch,Track ends: ID switch / fragmentation,484,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",14.0 % of ends
+Ouster BlueCity,8. Robustness,track_end_occluded,"Track ends: occluded, no recovery",273,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",7.9 % of ends
+Ouster BlueCity,8. Robustness,track_end_overlap_with_other_object,Track ends: overlap with other object,249,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",7.2 % of ends
+Ouster BlueCity,8. Robustness,track_end_interior,"Track ends: interior, unexplained",238,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",6.9 % of ends
+Ouster BlueCity,8. Robustness,interruptions_occluded_pct,Interruptions with an occluding vehicle at loss time,49.635,%,line of sight sensor->object crosses another vehicle box,these were recovered with the same ID
+Ouster BlueCity,8. Robustness,id_switch_rate_low_density,"ID switches per 1000 observations, low-density periods",3.595,per 1000 obs,10-s bins split into terciles by mean objects per frame,
+Ouster BlueCity,8. Robustness,id_switch_rate_high_density,"ID switches per 1000 observations, high-density periods",4.259,per 1000 obs,10-s bins split into terciles by mean objects per frame,

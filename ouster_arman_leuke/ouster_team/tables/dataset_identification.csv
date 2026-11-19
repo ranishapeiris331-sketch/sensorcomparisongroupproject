@@ -1,0 +1,19 @@
+item,value
+sensor,"Ouster BlueCity (LiDAR serial 992519001027), intersection K305"
+object list folder,/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/ouster_data/objectlist_ouster
+object list files,k305_object_list_2026-10-29_07-30_to_07-34.json; k305_object_list_2026-10-29_07-35_to_07-39.json; k305_object_list_2026-10-29_07-40_to_07-44.json
+raw LiDAR folder,/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/ouster_data/raw_lidar_data_Ouster
+raw LiDAR segments,20261029_073400; 20261029_073600; 20261029_073800; 20261029_074000; 20261029_074200; 20261029_074400
+raw source (per conversion.json),data/10_29__7_34_29.pcap + data/Object_list_THA
+date,2026-10-29
+requested window,"07:34:00.000-07:44:00.000 local (CET, UTC+01:00), 600 s"
+actual first object-list frame in window,07:34:29.229
+actual last object-list frame in window,07:43:59.931
+actual coverage in window (s),570.8
+missing at start of window (s),29.23
+missing at end of window (s),0
+object list ends (all data),07:44:21.031
+formats,"object list: JSON (5-min aggregation); raw: binary PCD v0.7 (x,y,z,intensity float32) + per-frame label JSON + conversion.json; video: MP4 H.264 720x480 29.97 fps"
+timestamp format,"frame_timestamp{seconds,nanosec} = Unix epoch (UTC); timestamp_local = ISO 8601 with +01:00 offset; both refer to the LiDAR frame (one entry per frame)"
+coordinate frame,"'world' frame of the Ouster installation (conversion.json); metres; z up; sensor at x=-18.00, y=3.50, z=4.55"
+metadata,"intersection_id=k305, topic=object_list, aggregation_minutes=5; conversion.json: timezone Europe/Berlin, tolerance_ms 150, time_reference end, label_z_reference center"

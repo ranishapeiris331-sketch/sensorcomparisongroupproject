@@ -1,0 +1,14 @@
+from_cls,Bus,Car,Cyclist,LARGE_VEHICLE,Pedestrian,Truck,Unknown,VEHICLE,car with trailer,trailer,tram,truck with trailer
+Bus,0,4,0,0,0,8,0,0,0,4,3,1
+Car,3,0,0,0,2,150,23,0,0,4,0,0
+Cyclist,0,0,0,0,136,0,5,0,0,0,0,0
+Filler,0,1,0,0,0,0,0,0,0,0,0,0
+LARGE_VEHICLE,1,0,0,0,0,0,0,0,0,0,0,0
+Pedestrian,0,2,213,0,0,0,19,0,0,0,0,0
+Truck,12,135,0,0,0,0,1,0,0,6,0,12
+Unknown,26,1085,272,1,1471,30,0,2,2,11,1,6
+VEHICLE,0,2,0,0,0,0,0,0,0,0,0,0
+car with trailer,0,0,0,0,0,0,0,0,0,0,0,1
+trailer,5,2,0,0,0,2,0,0,0,0,1,1
+tram,1,0,0,0,0,0,0,0,0,1,0,1
+truck with trailer,0,1,0,0,0,4,0,0,1,4,2,0

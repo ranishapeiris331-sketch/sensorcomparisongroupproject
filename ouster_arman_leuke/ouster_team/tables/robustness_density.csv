@@ -1,0 +1,4 @@
+density_level,bins,objects_per_frame,observations,interruptions,id_switches,interruptions_per_1000_obs,id_switches_per_1000_obs
+low,20,44.247,78447,114,282,1.453,3.595
+medium,19,55.306,90827,159,397,1.751,4.371
+high,19,66.412,105889,138,451,1.303,4.259

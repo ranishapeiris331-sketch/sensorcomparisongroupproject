@@ -1,0 +1,6 @@
+# full-length rendered videos are too large for GitLab - share via the team drive
+*_overlay_0734-0744.mp4
+__pycache__/
+.venv/
+*.pyc
+.ipynb_checkpoints/

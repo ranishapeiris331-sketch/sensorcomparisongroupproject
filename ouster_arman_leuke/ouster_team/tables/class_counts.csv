@@ -1,0 +1,14 @@
+class_name,detections,pct_detections,detections_per_minute,tracks_main_class,pct_tracks,tracks_ever_with_label,median_score,display_group
+Car,127578,46.36,13410.4,1111.0,31.68,1120,0.86,Car
+Pedestrian,102216,37.15,10744.5,1491.0,42.51,1596,0.74,Pedestrian
+Cyclist,30354,11.03,3190.7,324.0,9.24,447,0.66,Cyclist
+Unknown,6721,2.44,706.5,494.0,14.09,3369,0.0,Unknown
+Truck,4174,1.52,438.8,33.0,0.94,64,0.69,Large vehicle
+Bus,2080,0.76,218.6,29.0,0.83,42,0.83,Large vehicle
+trailer,1009,0.37,106.1,11.0,0.31,26,0.78,Large vehicle
+truck with trailer,567,0.21,59.6,9.0,0.26,16,0.81,Large vehicle
+tram,392,0.14,41.2,3.0,0.09,7,0.83,Large vehicle
+car with trailer,42,0.02,4.4,2.0,0.06,3,0.7,Car
+LARGE_VEHICLE,21,0.01,2.2,0.0,0.0,1,0.43,Large vehicle
+Filler,6,0.0,0.6,0.0,0.0,1,0.0,Unknown
+VEHICLE,3,0.0,0.3,0.0,0.0,2,0.31,Car

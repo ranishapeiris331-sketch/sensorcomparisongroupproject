@@ -1,0 +1,14 @@
+metric,ouster_value,definition,comparability_note,evidence
+Actual time coverage (seconds),570.8 (95.1 % of 600; 29.2 s missing at start),last - first frame in window + 0.1 s,comparable if NSE uses the same definition,fig01; E01
+Total detections,275163,objects in unique delivered frames in window,NOT directly comparable: different coverage and frame rate - use the rows below,tables/class_counts.csv
+Detections per minute,28924,detections / covered minutes,comparable (same denominator rule),tables/per_minute.csv
+Detections per delivered frame,54.8,detections / unique frames,best for comparison (frame-rate independent),fig02
+Class distribution,"Car 46.4 %, Pedestrian 37.1 %, Cyclist 11.0 %, Unknown 2.4 %, large vehicles 3.0 %",share of detections by original label,compare only via the display mapping in shared_protocol; keep original labels,fig03; tables/class_counts.csv
+Unique tracks,3507 (3013 classified),distinct track_id in window,"normalise per covered minute (368.6/min); Ouster also emits tentative Unknown tracks (494)",tables/track_summary.csv
+Track duration summary,"median 1.3 s (classified 2.1 s), mean 9.1 s, p90 25.8 s, max 145 s",last - first observation,comparable,fig04
+Short/broken tracks,"< 1 s: 45.4 % (classified 36.5 %); < 3 s: 61.9 %; 411 interruptions in 317 tracks",agreed 1 s threshold; interruption = >= 3 frames absent,comparable if same thresholds,tables/track_stats_by_class.csv; tables/interruptions.csv
+Apparent ID switches,"1130 candidates (32.2 % of tracks; 1.48 IDs per stitched object); strict 648",<= 2 s and <= 3 m handover heuristic,upper bound; compare with the same heuristic and grid,tables/handover_sensitivity.csv; E05
+Position stability checks,"residual median 0.06 m; jumps > 1 m 1.04 % of steps; > 3 m 0.09 %; heading flips 0.5 %; stopped jitter 6 cm",see shared_protocol,"comparable (sensor-own frames, metres)",fig06; tables/position_outliers.csv; E10; E11
+Data gaps / invalid records,"685 gaps (68.5 s), 8.8 Hz effective, 107 repeated timestamps, 0 null/invalid",see shared_protocol,comparable,fig01; tables/frame_gaps.csv; E02
+Robustness examples,"occlusion recovered (E06, behind Car 51982), occlusion lost (E08), dense crowd (E03), overlap fragments (E05), duplicate (E09)",timestamped evidence,qualitative,evidence_log.csv
+Evidence and limitations,"no ground truth; no camera calibration (side-by-side render); far-range events need human review; thresholds heuristic",-,-,analysis_notes.md section 10
