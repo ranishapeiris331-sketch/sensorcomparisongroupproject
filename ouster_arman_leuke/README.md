@@ -17,9 +17,9 @@ their own top-level folders of this repo (see the root `README.md`).
 - `ouster_team/analysis_notes.md`: the 10 template sections and the conclusion
 - `ouster_team/metrics.csv`: every metric with its definition (sensor, section, metric_id, value, unit)
 - `ouster_team/data_dictionary.csv`
-- `ouster_team/evidence_log.csv`: timestamped examples E01–E14 (roadmap fields + id)
+- `ouster_team/evidence_log.csv`: timestamped examples E01–E15 (roadmap fields + id)
 - `ouster_team/figures_and_clips/`: fig01–fig09, screenshots, clips, and the full overlay
-  `ouster_overlay_0734-0744.mp4` (552 MB, **not in git**: shared drive link TODO; regenerate with `render_overlay.py video`)
+  `ouster_overlay_0734-0744.mp4` (552 MB, re-rendered 2026-11-19 with the corrected camera sync −54 s / −79 s, **not in git**: shared drive link TODO; regenerate with `render_overlay.py video`)
 - `ouster_team/tables/`: detailed CSVs (gaps, repeats, per-minute, tracks, class changes, interruptions,
   ID-switch candidates, duplicates, position outliers, track ends, robustness, render log)
 - `ouster_team/comparison_matrix_ouster_column.csv`: the Ouster column for Dang's matrix
@@ -33,5 +33,8 @@ $PY render_overlay.py video             # full 10-min overlay (~5 min, 10 proces
 $PY render_overlay.py snap 07:35:30.0   # screenshot(s)
 $PY render_overlay.py zoom 07:43:20.0 22 -28 18 E06   # bird's-eye close-up: time, x, y, half-size (m), tag
 $PY render_overlay.py clip 07:43:12 07:43:27 name     # cut a clip from the full overlay
-$PY calibrate_video_clock.py            # camera clock phase (video/LiDAR sync)
+$PY calibrate_video_clock.py            # camera clock phase; camera offsets vs LiDAR are documented inside
 ```
+> Camera clocks are offset from LiDAR time: **AngleView1 −54 s, AngleView2 −79 s** (found by Arman by watching;
+> reference: Ouster 07:35:20 = View1 clock 07:34:26 = View2 clock 07:34:01; applied in `render_overlay.py`,
+> evidence E15). Earlier versions of the video (burned-in clocks, then −69 s / −44 s) were out of sync and have been replaced. Never compare a burned-in camera clock directly with LiDAR timestamps.

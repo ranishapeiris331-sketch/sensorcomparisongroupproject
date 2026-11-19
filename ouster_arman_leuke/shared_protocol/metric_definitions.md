@@ -72,8 +72,13 @@ so that Dang only compares values with the same definition. The code is sensor-a
   switches per 1000 observations in each tercile.
 
 ## Video
-- Video time comes from the burned-in clock, with the tick phase measured by `calibrate_video_clock.py`:
-  AngleView1 = 07:33:29.88 + offset, AngleView2 = 07:33:29.76 + offset.
+- **LiDAR time is the reference.** The Miovision burned-in clocks are offset by content:
+  **AngleView1 clock = LiDAR − 54 s, AngleView2 clock = LiDAR − 79 s** (found by Arman by watching; reference:
+  Ouster 07:35:20 = View1 clock 07:34:26 = View2 clock 07:34:01; consistent with an earlier motion cross-correlation,
+  about 54 s / 80 s; see Ouster E15). An earlier −69 s / −44 s version was wrong and has been replaced.
+  The NSE team should check whether NSE timestamps match the Ouster clock before reusing these offsets.
+- Use the full 1-hour camera files (the trimmed files start too late after the shift). Tick phase measured by
+  `calibrate_video_clock.py`: file position 0 = 07:00:01.67 (View 1) / 07:00:01.56 (View 2).
 - Without camera calibration, show the overlay **side by side** with a bird's-eye view, not projected.
 
 ## Decision rule (to agree *before* comparing)

@@ -16,7 +16,7 @@ Rerun everything with `code/run_ouster_analysis.py` (about 1 min) and `code/rend
 | Sensor | Ouster BlueCity, LiDAR serial 992519001027, intersection K305 |
 | Object list | `ssdData/K305_data_28_Oct_29_Oct/ouster_data/objectlist_ouster/` – `k305_object_list_2026-10-29_07-30_to_07-34.json`, `…07-35_to_07-39.json`, `…07-40_to_07-44.json` (JSON, 5-min aggregation) |
 | Raw LiDAR | `ouster_data/raw_lidar_data_Ouster/20261029_0734…0744/` – 6 two-minute segments, each with `lidar/*.pcd` (binary PCD, x y z intensity float32), `label/*.json` (per-scan copy of the object list), `conversion.json` (sensor pose, scan timing) |
-| Reference video | `MioVision_camera/trimmed_video/20261029_073329/AngleView1.mp4`, `AngleView2.mp4` (720×480, 29.97 fps, 720 s) |
+| Reference video | `MioVision_camera/full_video/AngleView1/Standard_SCU3K2_2026-10-29_0600.002.mp4`, `AngleView2/Standard_SCU4YV_…mp4` (720×480, 29.97 fps, 1 h). **Burned-in camera clocks are offset from LiDAR time: AngleView1 −54 s, AngleView2 −79 s** (see §9, E15) |
 | Date | 2026-10-29 (CET, UTC+01:00) |
 | Actual start / end in window | **07:34:29.229 / 07:43:59.931** |
 | Actual coverage | **570.8 s = 95.1 % of 600 s**. **29.2 s missing at the start** (the recording begins 07:34:29.23); nothing missing at the end (the data continues to 07:44:21) |
@@ -71,8 +71,8 @@ Figure: `figures_and_clips/fig01_coverage_timeline.png`. Lists: `tables/frame_ga
 | Suspected duplicates (< 0.3 m, ≥ 5 frames) | **12 pairs**, 0.6 % of tracks, 1.3 % of frames |
 | … sensitivity (< 0.5 m) | 294 pairs, 10.0 % of tracks: mostly pedestrian–pedestrian in dense groups, so ambiguous |
 
-Reviewed examples: a pedestrian box on top of a cyclist (E09, 07:39:43), the dense crowd (E03, 07:35:30,
-confirmed by camera), and the peak load (E04). **Misses could not be counted.** There is no ground truth,
+Reviewed examples: a pedestrian box on top of a cyclist (E09, 07:39:43), the dense VRU group (E03, 07:35:30–07:36:45;
+camera confirmation pending), and the peak load (E04). **Misses could not be counted.** There is no ground truth,
 and the cameras do not show the same area as the LiDAR one-to-one.
 Per-minute counts: `tables/per_minute.csv`; class table: `tables/class_counts.csv`; charts: fig02, fig03.
 
@@ -148,16 +148,29 @@ because there are no reference positions. Outlier list: `tables/position_outlier
   1680×960, 552 MB. Left: both Miovision views. Right: a bird's-eye view of the raw point cloud with
   object-list boxes, IDs and 3-s trails. Banners mark "no Ouster data" (07:34:00–07:34:29) and
   "object-list frame missing". The per-frame log is in `tables/render_frame_log.csv`.
-- **Sync:** the camera clock tick phase was measured (`code/calibrate_video_clock.py`) and found stable over
-  12 min: View 1 = 07:33:29.88 + offset, View 2 = 07:33:29.76 + offset.
+- **Sync (corrected 2026-11-19):** the burned-in camera clocks do **not** match the LiDAR clock or each other.
+  Content offsets: **AngleView1 clock = LiDAR − 54 s, AngleView2 clock = LiDAR − 79 s** (View 1's clock reads 25 s
+  more than View 2's). Arman found them by watching the overlay (reference point: Ouster 07:35:20 = View 1 clock
+  07:34:26 = View 2 clock 07:34:01, screenshot `ouster_073520_0.png`, clip S01). They agree with an earlier automatic
+  cross-correlation of camera motion against LiDAR moving-object counts (about 54 s / 80 s).
+  LiDAR time is the reference. Because of the shift, the overlay uses the full 1-hour camera files (clock phase
+  measured with `code/calibrate_video_clock.py`: file position 0 = 07:00:01.67 / 07:00:01.56). Each camera panel is
+  labelled with its offset, and `tables/render_frame_log.csv` lists the camera clock shown in every output frame.
+  The first two versions of the video were out of sync and have been replaced: the first used the burned-in clocks
+  directly, the second used −69 s / −44 s, based on a truck "confirmation" that was a misidentification (withdrawn).
 - **Not projected into the camera:** there is no camera intrinsic/extrinsic calibration, so the overlay is
   side by side.
-- **Timestamps reviewed:** 07:34:10, 07:34:30.8, 07:34:31, 07:34:35, 07:34:42–54, 07:35:30, 07:36:00, 07:38:00,
-  07:39:43.8, 07:41:50–52.5, 07:42:34, 07:43:15–24. Screenshots are in `figures_and_clips/screenshots/`
-  (`zoom_*` = close-ups); clips E01, E03, E05–E08 are in `figures_and_clips/clips/`.
-- **Findings:** at the checked moments, the camera scenes agree with the overlay. The crowd at 07:35:30 and
-  the cyclist streams at 07:38:00 are visible in both. The cameras cover only part of the LiDAR area,
-  so far-range events (E05, E11) still need human review against the video.
+- **Timestamps reviewed:** 07:34:10, 07:34:30.8, 07:34:31, 07:34:35, 07:34:42–54, 07:35:20 (sync reference),
+  07:35:30, 07:36:00, 07:36:20, 07:36:39, 07:38:00, 07:39:43.8, 07:41:50–52.5, 07:42:34, 07:43:10, 07:43:15–24,
+  07:43:55. Screenshots are in `figures_and_clips/screenshots/` (`zoom_*` = bird's-eye close-ups, not affected by
+  the camera sync); clips E01, E03a/b, E05–E08 and the sync reference S01 (07:35:10–07:35:30) are in
+  `figures_and_clips/clips/`. All camera screenshots and clips were regenerated with the corrected sync.
+- **Findings (draft, human review pending):** with the corrected sync, View 1 shows a group of people waiting at the
+  far-left corner at 07:35:30–07:36:00 and a group of about 15 pedestrians and cyclists crossing towards the camera
+  at 07:36:20, which matches the timing of the LiDAR VRU group waiting and moving off (E03). At 07:38:00 View 1
+  shows several cyclists and pedestrians crossing while Ouster has a stream of cyclists and pedestrians on the
+  diagonal path (E14). Individual objects were not matched one-to-one. The cameras cover only part of the LiDAR
+  area, so far-range events (E03, E05, E11) still need human review against the video.
 - Requested examples: normal traffic E14; pedestrian E03; cyclist E09/E08; occlusion/overlap E06/E05;
   failure cases E05, E08, E10.
 
@@ -179,8 +192,8 @@ because there are no reference positions. Outlier list: `tables/position_outlier
 - Label instability: Pedestrian↔Cyclist and Car↔Truck swaps in 9.3 % of classified tracks.
 
 **Unresolved:** whether E05-type chains are second persons or duplicates; the exact miss rate; the cause of
-the position hotspot at (0, −33) m; whether the camera clock matches the LiDAR clock to better than 1 s
-(checked visually only).
+the position hotspot at (0, −33) m; the exact camera offsets to better than about ±2 s
+(−54 s / −79 s, found by watching, not from a sync signal; to be re-checked on further road users).
 
 **Confidence:** high for data-quality and descriptive metrics; medium for tracking and robustness
 (heuristic thresholds, a sensitivity grid is provided); **no claims on accuracy** (no ground truth).

@@ -5,12 +5,23 @@ Layout (1680x960):  left = Miovision AngleView1 (top) + AngleView2 (bottom), eac
                     object-list boxes, track IDs and 3-s trails, 960x960.
 
 The camera has no published calibration to the LiDAR, so boxes are NOT projected into the
-camera image; the two are shown side by side, synchronised by timestamp.
+camera image; the two are shown side by side, synchronised by content.
 
-Time alignment
+Time alignment (reference = LiDAR time)
   * LiDAR: raw frame capture_end_ns / object-list frame_timestamp (both epoch ns, UTC).
-  * Video: burned-in clock. Second ticks were measured (calibrate_video_clock.py):
-    AngleView1 clock = 07:33:29.88 + offset, AngleView2 = 07:33:29.76 + offset, no drift.
+  * The burned-in camera clocks are NOT synchronised with the LiDAR or with each other.
+    Content offsets (found by Arman by watching the overlay, 2026-11-19; reference point:
+    Ouster 07:35:20 <-> AngleView1 clock 07:34:26 <-> AngleView2 clock 07:34:01):
+        AngleView1 burned-in clock = LiDAR time - 54 s
+        AngleView2 burned-in clock = LiDAR time - 79 s   (View1's clock reads 25 s more than View2's)
+    These agree with an earlier automatic cross-correlation of camera motion vs LiDAR
+    moving-object counts (about +54 s for View1, about +80 s for View2). An earlier version
+    (-69 s / -44 s, "confirmed" with trucks) was wrong and has been replaced.
+  * Source = the full 1-hour Miovision files (the trimmed files start too late after the
+    shift). Their clock tick phase was measured (calibrate_video_clock.py):
+        AngleView1 file position 0 = clock 07:00:01.67, AngleView2 = clock 07:00:01.56,
+        drift < 20 ms per 25 min.
+    => file position (s) = (LiDAR time - offset) - clock_at_file_start
 
 Usage
   python render_overlay.py video            # full 10-min mp4 (parallel)
@@ -40,9 +51,10 @@ OUT_DIR = os.path.join(TEAM, "figures_and_clips")
 DATA = "/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct"
 OL_FILES = sorted(glob.glob(f"{DATA}/ouster_data/objectlist_ouster/*.json"))
 RAW_DIR = f"{DATA}/ouster_data/raw_lidar_data_Ouster"
-VID_DIR = f"{DATA}/MioVision_camera/trimmed_video/20261029_073329"
-VIDEOS = [(f"{VID_DIR}/AngleView1.mp4", "07:33:29.880"), (f"{VID_DIR}/AngleView2.mp4", "07:33:29.760")]
-VFPS = 30000 / 1001
+VID_DIR = f"{DATA}/MioVision_camera/full_video"
+# (file, burned-in clock at file position 0, camera clock offset vs LiDAR time in s)
+VIDEOS = [(f"{VID_DIR}/AngleView1/Standard_SCU3K2_2026-10-29_0600.002.mp4", "07:00:01.670", -54.0),
+          (f"{VID_DIR}/AngleView2/Standard_SCU4YV_2026-10-29_0600.002.mp4", "07:00:01.560", -79.0)]
 FPS = 10
 N_OUT = int((WIN_END_NS - WIN_START_NS) / 1e9 * FPS)  # 6000
 
@@ -222,27 +234,33 @@ def header(img, T, info):
 
 class Cams:
     def __init__(self):
-        self.caps = [cv2.VideoCapture(p) for p, _ in VIDEOS]
-        self.start = [hms_to_ns(s) for _, s in VIDEOS]
-        self.pos = [-1, -1]
+        self.caps = [cv2.VideoCapture(p) for p, _, _ in VIDEOS]
+        self.start = [hms_to_ns(s) for _, s, _ in VIDEOS]
+        self.offset = [o for _, _, o in VIDEOS]
+        self.pos = [-1.0, -1.0]  # file position (s) of the frame in self.last
         self.last = [np.zeros((480, 720, 3), np.uint8)] * 2
+        self.clock = [None, None]
 
     def get(self, T):
         out = []
         for k, cap in enumerate(self.caps):
-            idx = int(round((T - self.start[k]) / 1e9 * VFPS))
-            if idx < self.pos[k] or idx > self.pos[k] + 60:
-                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
-                self.pos[k] = idx - 1
-            while self.pos[k] < idx:
+            cam_clock = T + int(self.offset[k] * 1e9)          # what the burned-in clock should read
+            target = (cam_clock - self.start[k]) / 1e9         # file position in seconds
+            if target < self.pos[k] - 0.02 or target > self.pos[k] + 2.0:
+                cap.set(cv2.CAP_PROP_POS_MSEC, max(0.0, target - 0.05) * 1000)
+                self.pos[k] = -1.0
+            while self.pos[k] < target - 0.5 / 29.97:
                 ok, f = cap.read()
                 if not ok:
                     break
-                self.pos[k] += 1
+                self.pos[k] = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
                 self.last[k] = f
+            self.clock[k] = cam_clock
             img = self.last[k].copy()
             cv2.putText(img, f"AngleView{k + 1}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6,
                         (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.putText(img, f"cam clock = LiDAR {self.offset[k]:+.0f} s (content-synced)", (8, 44),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, cv2.LINE_AA)
             out.append(img)
         return np.vstack(out)
 
@@ -279,7 +297,8 @@ def _chunk(args):
                       "sensor_frame_id": None if r is None else int(r.sensor_frame_id),
                       "points": info["points"], "nan_points": info["nan"],
                       "objectlist_ts": None if info["ol_ns"] is None else fmt_ts(info["ol_ns"]),
-                      "objects_drawn": info["n_obj"], "objectlist_frame_missing": info["ol_missing"]})
+                      "objects_drawn": info["n_obj"], "objectlist_frame_missing": info["ol_missing"],
+                      "angleview1_clock": fmt_ts(cams.clock[0]), "angleview2_clock": fmt_ts(cams.clock[1])})
     p.stdin.close()
     p.wait()
     return stats

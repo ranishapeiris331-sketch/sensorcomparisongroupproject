@@ -35,7 +35,7 @@ ouster_arman_leuke/            <- everything from the Ouster pair lives here
     analysis_notes.md          <- the 10 template sections + conclusion
     metrics.csv                <- every metric with id, value, unit, definition
     data_dictionary.csv
-    evidence_log.csv           <- E01–E14 timestamped evidence (roadmap fields + id)
+    evidence_log.csv           <- E01–E15 timestamped evidence (roadmap fields + id); E15 = video sync
     comparison_matrix_ouster_column.csv   <- Ouster column for Dang's matrix
     tables/                    <- detailed CSVs (gaps, tracks, class changes, ID switches, ...)
     figures_and_clips/         <- fig01–fig09, screenshots/, clips/, full overlay mp4 (not in git)
@@ -43,7 +43,7 @@ ouster_arman_leuke/            <- everything from the Ouster pair lives here
       objectlist_lib.py        <- sensor-agnostic loader + metric functions (reuse for NSE)
       run_ouster_analysis.py   <- writes metrics.csv, tables/, figures (~1 min)
       render_overlay.py        <- overlay video / snap / zoom / clip (see README)
-      calibrate_video_clock.py <- camera clock phase for video-LiDAR sync
+      calibrate_video_clock.py <- camera clock phase + documented camera-vs-LiDAR offsets
 ```
 Other teams (NSE: Safeer + Hammad; comparison/dashboard: Dang) use **their own top-level folders**.
 Do not put their work inside `ouster_arman_leuke/`.
@@ -65,9 +65,26 @@ opencv-python-headless). System `python3` has no numpy.
   scans, so the drops happen in perception/export.
 - **Ouster starts every track as `Unknown`.** The Unknown→class step is not a class error. 494 tracks are never
   classified (almost all < 1 s).
-- **Video sync:** Miovision trimmed videos start 07:33:29 (burned-in clock). Measured: AngleView1 =
-  07:33:29.88 + offset, AngleView2 = 07:33:29.76 + offset, no drift. There is no camera calibration, so the overlay
-  is shown **side by side**, not projected.
+- **Video sync (corrected 2026-11-19, important):** the Miovision burned-in clocks are **wrong relative to the
+  LiDAR and to each other**. LiDAR time is the reference:
+  **AngleView1 clock = LiDAR − 54 s, AngleView2 clock = LiDAR − 79 s** (View 1's clock reads 25 s more than View 2's).
+  Arman found the offsets by watching the overlay. Reference point: **Ouster 07:35:20 = View 1 clock 07:34:26 =
+  View 2 clock 07:34:01** (evidence E15, screenshot `ouster_073520_0.png`, clip `S01_sync_reference_073520.mp4`).
+  An earlier automatic cross-correlation of camera motion vs LiDAR moving-object counts gave about +54 s (View 1)
+  and +80 s (View 2), so the two estimates agree. Accuracy is about ±2 s (no sync signal).
+  `render_overlay.py` applies the offsets (`VIDEOS` = file, clock at file position 0, offset) and reads the
+  **full 1-hour files** in `MioVision_camera/full_video/`, because the trimmed files start too late after the shift.
+  Clock phase of the full files: position 0 = 07:00:01.67 (View 1) / 07:00:01.56 (View 2). Each camera panel shows
+  its offset, and `tables/render_frame_log.csv` logs the camera clock per frame. There is no camera calibration, so the
+  overlay is shown **side by side**, not projected.
+  - **The first two video versions were out of sync and have been replaced.** Version 1 used the burned-in clocks
+    directly. Version 2 used −69 s / −44 s, "confirmed" by two trucks; that truck identification was wrong and the
+    confirmation is withdrawn. Version 3 (current, −54 s / −79 s) re-rendered the video, every camera screenshot and
+    every clip. Only the `zoom_*` close-ups (bird's-eye only) were unaffected. LiDAR metrics were never affected.
+  - Do not "confirm" a sync with a single vehicle type (e.g. "a truck") unless the identity is unambiguous; that is
+    how the −69 s / −44 s error happened.
+  - Do not trust the burned-in clock in a camera frame when comparing with LiDAR; apply the offsets.
+  - If the NSE team uses these videos, check that the NSE clock matches the Ouster clock first.
 - **Headline Ouster results:** 275,163 detections, 54.8 objects per frame, 3,507 track IDs, median track 1.3 s,
   45.4 % of tracks < 1 s, up to 1,130 apparent ID switches (heuristic upper bound), positions smooth
   (0.06 m residual, 6 cm stopped jitter), 9.3 % of classified tracks change between known classes.
@@ -78,8 +95,10 @@ opencv-python-headless). System `python3` has no numpy.
 - **E05 is not "one pedestrian split into 10 IDs".** The 10 short IDs run about 0.5 m beside pedestrian 33619,
   which keeps one ID throughout. It is either a second person whose track keeps breaking, or duplicate
   detections. Keep this cautious wording.
-- The dense pedestrian/cyclist cluster near (−8, −16) m is **real** (a crowd is visible in AngleView1 at 07:35:30),
-  not clutter.
+- The dense pedestrian/cyclist cluster near (−8, −16) m is **probably real**: it waits, then moves off together at
+  07:36:00–07:36:30. With the current sync (−54 s / −79 s), View 1 shows a group waiting at its far-left corner at
+  07:35:30–07:36:00 and about 15 pedestrians and cyclists crossing at 07:36:20, matching the timing, but the spot is
+  not matched one-to-one. Earlier camera claims made with wrong syncs are withdrawn. Human review pending (E03).
 - The 0.5 m duplicate test mostly catches people walking side by side. The primary test is < 0.3 m.
 - Raw totals are not comparable across sensors with different coverage. Use per covered minute or per frame.
 
@@ -92,6 +111,8 @@ as reviewed.** Every row of `ouster_team/evidence_log.csv` currently says "Claud
    - **E07** (07:42:30–07:43:58): is track 51118 a car or a truck?
    - **E08** (07:41:51): was cyclist 44883 really lost behind a car, or did it stop or merge?
    - **E11** (around (0, −33) m): why do car tracks jump there?
+   - **E03** (07:35:30–07:36:45): can the VRU group be matched in the camera views with the corrected sync?
+   - **E15**: re-check the current sync offsets (−54 s / −79 s) on one or two more road users in the new video.
 2. Find at least one road user visible in the video but missing from the data (a "miss"). If none is
    found, write "not observed at reviewed timestamps" in the notes (section 4) and the evidence log.
 3. Replace "Claude ..." in `reviewed_by` with the reviewer's name. Then remove "draft" and "NEEDS human video

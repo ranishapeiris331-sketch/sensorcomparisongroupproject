@@ -96,10 +96,11 @@ for seg in sorted(glob.glob(f"{RAW_DIR}/*/conversion.json")):
                  "size_bytes": sum(os.path.getsize(f) for f in glob.glob(folder + "/*/*")),
                  "aggregation_start_local": fmt_ts(d["segment_start_ns"]),
                  "intersection_id": "k305", "topic": "sensor " + d["sensor"]})
-for p, start in VIDEOS:
-    segs.append({"file": os.path.basename(p), "path": p, "kind": "camera video (reference, Miovision)",
-                 "first_timestamp_local": start, "last_timestamp_local": "start + 720.0 s",
-                 "size_bytes": os.path.getsize(p), "frame_entries": 21579})
+for p, start, off in VIDEOS:
+    segs.append({"file": os.path.basename(p), "path": p,
+                 "kind": f"camera video (reference, Miovision, full hour); burned-in clock = LiDAR time {off:+.0f} s",
+                 "first_timestamp_local": f"burned-in clock {start}", "last_timestamp_local": "start + ~3599 s",
+                 "size_bytes": os.path.getsize(p), "frame_entries": 107873})
 inv = pd.concat([inv, pd.DataFrame(segs)], ignore_index=True)
 inv.to_csv(os.path.join(TAB, "file_inventory.csv"), index=False)
 
@@ -163,14 +164,14 @@ dd = [
      f"vx {rng('vx')}, vy {rng('vy')}; 1 decimal (0.1 m/s); agrees with displacement (median ratio ~1.00)"),
     ("label/NNNNNN.json obj_id, obj_type, psr.position/scale/rotation.z",
      "Per-raw-frame copy of the object list (same values, renamed fields)", "string/float", "m, rad",
-     "world frame", "identical to object list at the matched timestamp; 707 raw frames reuse a neighbouring "
+     "world frame", "identical to object list at the matched timestamp; 707 raw frames in all 6 segments (683 inside the window) reuse a neighbouring "
      "object-list frame (label_delta ~100 ms)"),
     ("lidar/NNNNNN.pcd x, y, z, intensity", "Raw point cloud (already in world frame)", "float32", "m, -",
      "world frame", "~180k points/frame; intensity 1-245 (unitless)"),
     ("conversion.json sensor_to_world", "4x4 sensor pose in world frame", "float", "m", "-",
      "translation (-18.00, 3.50, 4.55) m; ~5 deg tilt"),
     ("conversion.json frames[].capture_start_ns / capture_end_ns", "Raw scan start / end time", "int", "ns",
-     "-", "10 Hz; 15 lost LiDAR frames (sensor_frame_id jumps)"),
+     "-", "10 Hz; 15 lost LiDAR frames in all 6 segments (14 inside the window) (sensor_frame_id jumps)"),
     ("conversion.json frames[].label_timestamp_ns / label_delta_ms",
      "Object-list frame matched to this scan and the time difference", "int / float", "ns / ms", "-",
      "|delta| <1 ms normally, ~100 ms when the object-list frame is missing"),
