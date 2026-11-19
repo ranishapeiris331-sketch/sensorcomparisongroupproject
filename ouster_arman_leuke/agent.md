@@ -7,7 +7,7 @@ is still open. Last updated 2026-11-19.
 DS3a group project: compare two LiDAR perception systems at intersection K305, **Ouster BlueCity** and
 **NewSense Engineering (NSE)**, on the same fixed window **2026-10-29 07:34:00–07:44:00** (600 s,
 local CET = UTC+01:00). The plan and rules are in `shared_protocol/DS3a_LiDAR_Comparison_Team_Roadmap.pdf`.
-Team split: **Arman + Leuke → Ouster** (done, review pending), **Safeer + Hammad → NSE** (not started here),
+Team split: **Arman + Leuke → Ouster** (done, video review done by Arman 2026-11-19), **Safeer + Hammad → NSE** (not started here),
 **Dang → combine results, comparison matrix, dashboard** (not started here).
 
 ## Hard rules (from the roadmap, do not break)
@@ -98,27 +98,23 @@ opencv-python-headless). System `python3` has no numpy.
 - The dense pedestrian/cyclist cluster near (−8, −16) m is **probably real**: it waits, then moves off together at
   07:36:00–07:36:30. With the current sync (−54 s / −79 s), View 1 shows a group waiting at its far-left corner at
   07:35:30–07:36:00 and about 15 pedestrians and cyclists crossing at 07:36:20, matching the timing, but the spot is
-  not matched one-to-one. Earlier camera claims made with wrong syncs are withdrawn. Human review pending (E03).
+  not matched one-to-one. Earlier camera claims made with wrong syncs are withdrawn. Arman's video review confirmed
+  it (E03): the group stands until 07:36:04, and about 18–20 pedestrians and cyclists cross the same spot at 07:36:20.
+- The (0, −33) m position hotspot (E11) is a parking lot outside both camera views (Arman, local knowledge): the
+  cars are most likely parked and only their boxes jump. Do not describe it as a road-user problem.
 - The 0.5 m duplicate test mostly catches people walking side by side. The primary test is < 0.3 m.
 - Raw totals are not comparable across sensors with different coverage. Use per covered minute or per frame.
 
 ## OPEN TASKS
-### Human review: must be done by **Arman or Leuke** (the Ouster pair), not by an agent
-Arman did not have time for this. **Agents must not fill in `reviewed_by` with a person's name or mark these
-as reviewed.** Every row of `ouster_team/evidence_log.csv` currently says "Claude (...)" and is a draft.
-1. Watch the clips / full video and confirm or correct evidence entries, with priority on:
-   - **E05** (07:34:41–07:34:56): second person or duplicate?
-   - **E07** (07:42:30–07:43:58): is track 51118 a car or a truck?
-   - **E08** (07:41:51): was cyclist 44883 really lost behind a car, or did it stop or merge?
-   - **E11** (around (0, −33) m): why do car tracks jump there?
-   - **E03** (07:35:30–07:36:45): can the VRU group be matched in the camera views with the corrected sync?
-   - **E15**: re-check the current sync offsets (−54 s / −79 s) on one or two more road users in the new video.
-2. Find at least one road user visible in the video but missing from the data (a "miss"). If none is
-   found, write "not observed at reviewed timestamps" in the notes (section 4) and the evidence log.
-3. Replace "Claude ..." in `reviewed_by` with the reviewer's name. Then remove "draft" and "NEEDS human video
-   review" from `analysis_notes.md` and `evidence_log.csv`.
-4. ~~Upload the full overlay video~~ **Done 2026-11-19:** the corrected-sync video (553 MB, git-ignored) is on
-   FAUbox: https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4 (also linked in `README.md`).
+### Human review: DONE (Arman, 2026-11-19)
+Arman watched the corrected-sync video and reviewed E03, E05, E07, E08, E11 and E15, and found one miss (new row
+**E16**, bus scene 07:43:15–29: 3 cyclists hidden by Bus 51494 for about 8.5 s, then re-detected as new Pedestrian
+IDs). His findings are in `evidence_log.csv` (`reviewed_by` = "Arman (video review 2026-11-19)") and in
+`analysis_notes.md` §4–§10. E05 and E11 stay open because those spots are outside the camera views.
+Rows without Arman's name (E01, E02, E04, E06, E09, E10, E12–E14) are data-derived or agent visual checks; do not add
+a person's name to them unless that person says they reviewed them.
+- The full overlay video (553 MB, git-ignored) is on FAUbox:
+  https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4 (also linked in `README.md`).
 
 ### Team actions
 - **NSE pair** confirms or edits `shared_protocol/metric_definitions.md` (1 s short-track threshold, duplicate

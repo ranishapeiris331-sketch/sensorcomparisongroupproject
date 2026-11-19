@@ -3,7 +3,7 @@
 Shared folder, following the team roadmap (`shared_protocol/DS3a_LiDAR_Comparison_Team_Roadmap.pdf`).
 Fixed window: **2026-10-29 07:34:00–07:44:00** (600 s). Raw data stays in `ssdData/` and is read-only.
 
-> AI agents: read `agent.md` first. **Open: human review of the Ouster evidence log by Arman or Leuke** (see agent.md).
+> AI agents: read `agent.md` first. Human video review of the evidence log was done by Arman on 2026-11-19.
 
 This folder contains **only the Ouster pair's work (Arman + Leuke)**. The other teams keep their work in
 their own top-level folders of this repo (see the root `README.md`).
@@ -11,7 +11,7 @@ their own top-level folders of this repo (see the root `README.md`).
 | Sub-folder | Content | Status |
 |---|---|---|
 | `shared_protocol/` | roadmap PDF + metric definitions **proposed** by the Ouster pair | NSE pair please confirm |
-| `ouster_team/` | Ouster analysis (sections 1–10, metrics, dictionary, evidence log, figures, code) | done; **human review pending (Arman or Leuke)** |
+| `ouster_team/` | Ouster analysis (sections 1–10, metrics, dictionary, evidence log, figures, code) | done; video review done (Arman, 2026-11-19) |
 
 ## Ouster team deliverables
 - `ouster_team/analysis_notes.md`: the 10 template sections and the conclusion

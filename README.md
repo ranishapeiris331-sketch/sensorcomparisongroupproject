@@ -7,7 +7,7 @@ The plan and rules are in `ouster_arman_leuke/shared_protocol/DS3a_LiDAR_Compari
 
 | Folder | Team | Task |
 |---|---|---|
-| `ouster_arman_leuke/` | Arman + Leuke | Analyse Ouster BlueCity (done; human review pending) |
+| `ouster_arman_leuke/` | Arman + Leuke | Analyse Ouster BlueCity (done; video review done) |
 | *(add your folder, e.g. `nse_safeer_hammad/`)* | Safeer + Hammad | Analyse NSE |
 | *(add your folder, e.g. `comparison_dang/`)* | Dang | Comparison matrix, dashboard |
 

@@ -1,8 +1,8 @@
 # Ouster BlueCity: analysis notes (DS3a sensor comparison)
 
 **Team:** Arman + Leuke · **Window:** 2026-10-29 07:34:00–07:44:00 (600 s) · **Prepared:** 2026-11-19
-**Status:** draft for team review. Items marked *NEEDS human video review* in `evidence_log.csv`
-have not been checked by a person yet.
+**Status:** reviewed. The video evidence was checked by Arman on 2026-11-19 (see `reviewed_by` in
+`evidence_log.csv`).
 
 Definitions: `../shared_protocol/metric_definitions.md`. All numbers come from `metrics.csv` and `tables/`.
 Rerun everything with `code/run_ouster_analysis.py` (about 1 min) and `code/render_overlay.py video` (about 5 min).
@@ -72,8 +72,12 @@ Figure: `figures_and_clips/fig01_coverage_timeline.png`. Lists: `tables/frame_ga
 | … sensitivity (< 0.5 m) | 294 pairs, 10.0 % of tracks: mostly pedestrian–pedestrian in dense groups, so ambiguous |
 
 Reviewed examples: a pedestrian box on top of a cyclist (E09, 07:39:43), the dense VRU group (E03, 07:35:30–07:36:45;
-camera confirmation pending), and the peak load (E04). **Misses could not be counted.** There is no ground truth,
-and the cameras do not show the same area as the LiDAR one-to-one.
+confirmed in AngleView1: about 18–20 pedestrians and cyclists cross at 07:36:20), and the peak load (E04).
+**Misses could not be counted.** There is no ground truth, and the cameras do not show the same area as the LiDAR
+one-to-one. In the reviewed timestamps **one miss was observed** (E16): at 07:43:20–07:43:29, 3 cyclists stay
+visible in AngleView1 while a passing bus hides them from the sensor, and Ouster has no box at that spot for about
+8.5 s. No other road user without a box was seen; the camera resolution is low, so small or distant misses could
+go unnoticed.
 Per-minute counts: `tables/per_minute.csv`; class table: `tables/class_counts.csv`; charts: fig02, fig03.
 
 ## 5. Classification
@@ -89,7 +93,10 @@ Per-minute counts: `tables/per_minute.csv`; class table: `tables/class_counts.cs
 | Never classified | 494 tracks (14.1 %); 99.4 % of them last < 1 s |
 | Plausibility: median speed when moving | Pedestrian 1.39 m/s, Cyclist 3.67 m/s, Car 5.24 m/s: plausible |
 
-Example: track 51118 flips Car↔Truck 93 times over 88 s (E07). **True classification accuracy is N/A**
+Example: track 51118 flips Car↔Truck 93 times over 88 s (E07). The video shows it is an ambulance van, which sits
+between Car and Truck, so this flicker is an ambiguous class rather than a clear error. In the video, two standing
+cyclists at 07:43:15 are labelled Pedestrian, and after being hidden by a bus they come back only as Pedestrian
+(E16). **True classification accuracy is N/A**
 because there are no labels. Transition matrix: `tables/class_transition_matrix.csv`, fig07.
 
 ## 6. Tracking
@@ -106,7 +113,8 @@ because there are no labels. Transition matrix: `tables/class_transition_matrix.
 
 By class (`tables/track_stats_by_class.csv`): Cars median 2.9 s, Cyclists 4.1 s, Pedestrians 1.6 s,
 Unknown 0.5 s. **Tracking is the weakest area**: many short IDs, especially for pedestrians in groups
-(see E05). There, 10 short IDs follow one another about 0.5 m beside a pedestrian that keeps one stable ID.
+(see E05). There, 10 short IDs follow one another about 0.5 m beside a pedestrian that keeps one stable ID; the
+spot is not visible in the cameras, so whether this is a second person or duplicates stays open.
 On the positive side, IDs are often **kept through long occlusions** (E06: a car hidden for 8.9 s behind another car, with a bus passing,
 returns with the same ID). The ID-switch count is an upper bound; the sensitivity grid is in
 `tables/handover_sensitivity.csv`. Figures: fig04, fig09.
@@ -125,14 +133,18 @@ returns with the same ID). The ID-switch count is an upper bound; the sensitivit
 | Car length stability within track | median CV 2.9 % |
 
 Positions are **smooth and physically plausible for most of the data**. Outliers cluster at one spot
-around (0, −33) m (E11), and there are isolated box reassignments (E10). **Absolute position accuracy is N/A**
+around (0, −33) m (E11). That spot is a parking lot outside both camera views (local knowledge, Arman); the four
+tracks there have low median speeds and end close to where they start, so the cars are most likely parked and only
+their boxes jump. It does not affect road users. There are also isolated box reassignments (E10). **Absolute position accuracy is N/A**
 because there are no reference positions. Outlier list: `tables/position_outliers.csv`; fig06.
 
 ## 8. Robustness
 
 - **Occlusion:** 50 % of the 411 recovered interruptions had a vehicle box crossing the sensor's line of sight
   at the moment of loss, so the tracker bridges occlusions with the same ID (E06). 273 track ends (7.9 %)
-  were occluded with no recovery (E08: a 103-s cyclist track ends behind a car).
+  were occluded with no recovery. E08: a 103-s cyclist track ends behind a car while the cyclist keeps riding
+  (video-confirmed). E16: 3 waiting cyclists are lost while a bus passes, are not detected for about 8.5 s, and
+  come back only as short new Pedestrian IDs.
 - **Overlap / groups:** dense pedestrian and cyclist groups at the crossing south of the sensor produce most
   short IDs and suspected duplicates (E03, E05, E09). 7.2 % of track ends overlap another object.
 - **Dense traffic:** ID switches per 1000 observations rise from 3.6 (low density, 44 objects/frame)
@@ -162,17 +174,25 @@ because there are no reference positions. Outlier list: `tables/position_outlier
   side by side.
 - **Timestamps reviewed:** 07:34:10, 07:34:30.8, 07:34:31, 07:34:35, 07:34:42–54, 07:35:20 (sync reference),
   07:35:30, 07:36:00, 07:36:20, 07:36:39, 07:38:00, 07:39:43.8, 07:41:50–52.5, 07:42:34, 07:43:10, 07:43:15–24,
-  07:43:55. Screenshots are in `figures_and_clips/screenshots/` (`zoom_*` = bird's-eye close-ups, not affected by
+  07:43:55. Human video review (Arman, 2026-11-19): 07:34:32, 07:34:41–56, 07:35:30–07:36:45, 07:35:55,
+  07:41:30, 07:41:40–07:42:00, 07:42:30–07:43:58 (incl. car 52257 at 07:43:08–35 and the bus scene at
+  07:43:15–29), 07:43:57. Screenshots are in `figures_and_clips/screenshots/` (`zoom_*` = bird's-eye close-ups, not affected by
   the camera sync); clips E01, E03a/b, E05–E08 and the sync reference S01 (07:35:10–07:35:30) are in
   `figures_and_clips/clips/`. All camera screenshots and clips were regenerated with the corrected sync.
-- **Findings (draft, human review pending):** with the corrected sync, View 1 shows a group of people waiting at the
-  far-left corner at 07:35:30–07:36:00 and a group of about 15 pedestrians and cyclists crossing towards the camera
-  at 07:36:20, which matches the timing of the LiDAR VRU group waiting and moving off (E03). At 07:38:00 View 1
-  shows several cyclists and pedestrians crossing while Ouster has a stream of cyclists and pedestrians on the
-  diagonal path (E14). Individual objects were not matched one-to-one. The cameras cover only part of the LiDAR
-  area, so far-range events (E03, E05, E11) still need human review against the video.
+- **Findings (human review by Arman):**
+  - Sync −54 s / −79 s re-checked on car 52257 and on the VRU group moving off at 07:36:04: both camera views match
+    the bird's-eye view (E15).
+  - The VRU group (E03) stands until 07:36:04 and then moves off; at 07:36:20 AngleView1 shows about 18–20
+    pedestrians and cyclists crossing at the same spot. Timing and location match.
+  - Cyclist 44883 (E08) keeps riding with the crowd after its track ends: a real track loss.
+  - Track 51118 (E07) is an ambulance van.
+  - Bus scene (E16): 2 pedestrians in the middle of the street have boxes; of 3 waiting cyclists, 2 are labelled
+    Pedestrian, and all 3 are lost for about 8.5 s while a bus passes, then come back as new Pedestrian IDs.
+  - E05 and E11 are outside the camera views. E11 is a parking lot (local knowledge).
+  - At 07:38:00 View 1 shows several cyclists and pedestrians crossing while Ouster has a stream of cyclists and
+    pedestrians on the diagonal path (E14). Individual objects were not matched one-to-one.
 - Requested examples: normal traffic E14; pedestrian E03; cyclist E09/E08; occlusion/overlap E06/E05;
-  failure cases E05, E08, E10.
+  failure cases E05, E08, E10, E16 (miss behind a bus).
 
 ## 10. Conclusion
 
@@ -189,11 +209,14 @@ because there are no reference positions. Outlier list: `tables/position_outlier
 - Many short tracks: 45 % < 1 s, median duration 1.3 s, and 14 % never classified.
 - Fragmentation in VRU groups: up to 1,130 apparent ID switches (upper bound) and chains of short IDs beside
   stable tracks.
-- Label instability: Pedestrian↔Cyclist and Car↔Truck swaps in 9.3 % of classified tracks.
+- Label instability: Pedestrian↔Cyclist and Car↔Truck swaps in 9.3 % of classified tracks; standing cyclists
+  can be labelled Pedestrian (E16).
+- Occlusion by large vehicles can cause real misses: 3 cyclists undetected for about 8.5 s behind a bus, then
+  re-detected with new IDs (E16).
 
-**Unresolved:** whether E05-type chains are second persons or duplicates; the exact miss rate; the cause of
-the position hotspot at (0, −33) m; the exact camera offsets to better than about ±2 s
-(−54 s / −79 s, found by watching, not from a sync signal; to be re-checked on further road users).
+**Unresolved:** whether E05-type chains are second persons or duplicates (not visible in the cameras); the
+exact miss rate; the exact camera offsets to better than about ±2 s (−54 s / −79 s, found by watching and
+re-checked on further road users, but not from a sync signal).
 
 **Confidence:** high for data-quality and descriptive metrics; medium for tracking and robustness
 (heuristic thresholds, a sensitivity grid is provided); **no claims on accuracy** (no ground truth).
