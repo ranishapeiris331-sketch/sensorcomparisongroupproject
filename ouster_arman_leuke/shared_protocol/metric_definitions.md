@@ -1,7 +1,9 @@
-# Shared metric definitions (proposal from the Ouster pair, for both teams to agree)
+# Shared metric definitions
 
-Drafted by Arman + Leuke (Ouster team) on 2026-11-19. These are the definitions used in
-`ouster_team/`. **NSE team (Safeer + Hammad): please confirm or change them before you compute,**
+Drafted by Arman + Leuke (Ouster team) on 2026-11-19. **Status 2026-11-20: fixed for the compact
+presentation (decided by Arman, see "Decision rule" at the end). Team: raise any objection before the
+combined matrix is filled in.** These are the definitions used in
+`ouster_team/`. The NSE values must be computed with the same definitions,
 so that Dang only compares values with the same definition. The code is sensor-agnostic:
 `ouster_team/code/objectlist_lib.py` loads any object list with the shared JSON schema
 (the NSE 5-min JSONs use the same schema). You only need to point it at your files.
@@ -43,6 +45,9 @@ so that Dang only compares values with the same definition. The code is sensor-a
 - **Track duration** = last − first observation of an ID in the window. Tracks touching the
   first/last frame are flagged as censored.
 - **Short track (agreed threshold): duration < 1.0 s.** Also report < 3 s as sensitivity.
+  **The cross-sensor comparison uses classified tracks only** (tracks with at least one known label).
+  Ouster emits tentative Unknown tracks (494, 99.4 % shorter than 1 s) that NSE has no equivalent of.
+  All-track values are reported as secondary.
 - **Continuity** = observations / delivered frames between the track's first and last observation.
 - **Interruption** (disappear/reappear, *recovered*): the same ID is absent for ≥ 3 delivered frames,
   then returns.
@@ -81,10 +86,48 @@ so that Dang only compares values with the same definition. The code is sensor-a
   `calibrate_video_clock.py`: file position 0 = 07:00:01.67 (View 1) / 07:00:01.56 (View 2).
 - Without camera calibration, show the overlay **side by side** with a bird's-eye view, not projected.
 
-## Decision rule (to agree *before* comparing)
-Proposed criterion weights: tracking 30 %, detection 20 %, data quality 20 %, position 15 %,
-classification 10 %, robustness 5 %. Agree on them before results are compared.
-The conclusion must read "better supported by the available evidence for this 10-minute sample".
+## NSE-specific handling (so both sensors use the same definitions)
+- **Track key = (class, track_id).** NSE numbers its track IDs separately for each class (e.g. Cyclist
+  9515–11292 and Van 9630–9980 overlap), so `track_id` alone joins different objects. Consequence:
+  an NSE track cannot change class, so "class changes within a track" is **not comparable** (N/A for NSE).
+- **NSE has no velocity** (fields 100 % empty). The residual-based position jump (> 1 m) would be circular
+  with a position-derived velocity, so it is **N/A for NSE**. The position comparison uses only the
+  measures both sensors support: steps > 3 m, implied-speed outliers, heading flips and stopped jitter
+  (speed derived from positions for both sensors in that comparison).
+- For the ID-switch extrapolation, NSE velocity is taken from its last positions.
+
+## Decision rule (fixed 2026-11-20, before the combined matrix was built)
+The weights below were proposed on 2026-11-19 (unchanged since) and fixed as final by Arman on 2026-11-20,
+before the two sensors' values were put side by side.
+
+| Criterion | Weight |
+|---|---|
+| Tracking | 30 % |
+| Detection | 20 % |
+| Data quality | 20 % |
+| Position | 15 % |
+| Classification | 10 % |
+| Robustness (includes covered area and range) | 5 % |
+
+**Scoring per criterion:** the sensor that is better on that criterion's comparable matrix rows and
+evidence-log rows gets the full weight; a tie or inconclusive result gives half to each; a criterion with no
+comparable values is excluded and the remaining weights are rescaled to 100 %. Each criterion gets one
+sentence of reasoning and a confidence: *high* (computed with identical definitions), *medium* (computed,
+but with a documented difference, e.g. NSE without velocity), *low* (video examples only).
+
+**Range:** covered area and detection range stay inside Robustness (as in section 8 of the metrics) and
+get no extra weight. The range difference is shown separately in the presentation as a trade-off.
+
+**Sensitivity check:** the score is also computed with equal weights (1/6 each).
+- Same winner under both weight sets → "Sensor X is better supported by the available evidence for this
+  10-minute sample."
+- Different winner, or a tie → "No clear overall winner in this sample", followed by the per-criterion
+  trade-off.
+
+The conclusion is never a universal claim that one sensor is always better.
+
+**Out of scope for the presentation (next steps):** comparison restricted to the area both sensors cover,
+coverage check of the VRU zones (crossings, waiting areas), use-case-specific (VRU) weights.
 
 ## Source of values for the comparison matrix (decided by Arman, 2026-11-19)
 Use the **per-team analysis** for every matrix value: Ouster values from `ouster_team/`, NSE values from the
