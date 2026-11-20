@@ -22,7 +22,7 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 | C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`ca5309d`, `nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
 | D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Done** 2026-11-20: **no clear overall winner** (fixed NSE 55 / Ouster 45, equal 50 / 50); see "Step D result" |
 | E | Paired screenshots for slide 7 | **Done** 2026-11-20: E03/N03, E16/N16 (before + during), E07/N07, and **N25 instead of E08/N08** (no difference between sensors there); full frames + matching zoom crops; captions in `combined_results/video_evidence_selection.md` |
-| F | Deck (about 9 slides) + dry run | **Next** |
+| F | Deck + summary for the professor | **Draft done** 2026-11-20: `presentation/Ouster_vs_NSE_LiDAR_comparison.pptx` (11 slides, built by `presentation/build_deck.py`); read-me-first summary as a Claude Doc (link with Arman). Awaiting Arman's review |
 
 Planned deck: 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
 5 range trade-off; 6 tracking and classification; 7 video evidence (paired scenes); 8 scorecard and recommendation;
@@ -98,7 +98,7 @@ final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains th
 ```
 combined_results/                     <- step D: comparison_matrix.csv, scorecard.csv, code/ (build scripts)
 combined_results/video_evidence_selection.md  <- step E: chosen screenshot pairs, captions, data checks
-Not created yet: the deck (step F).
+presentation/                         <- step F: build_deck.py (python-pptx, run from repo root) -> Ouster_vs_NSE_LiDAR_comparison.pptx
 
 ## Data facts already established (do not re-derive)
 - **Both sensors use the same JSON object-list schema** (`frames[] → objects[] → track_id, class_name, score,
