@@ -19,8 +19,8 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 |---|---|---|
 | 1 | Scoring rules fixed (weights, short-track threshold, decision rule) | **Done** (`aea8926`, corrected `c652ed4`) |
 | 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`) |
-| C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Next.** Not started |
-| D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | After C |
+| C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
+| D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Next** |
 | E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | Screenshots exist; selection pending |
 | F | Deck (about 9 slides) + dry run | After D + E |
 
@@ -65,7 +65,9 @@ ouster_arman_leuke/
 nse_team/                             <- OFFICIAL NSE deliverables
   evidence_log.csv                    <- N01–N24 (human-reviewed rows are signed)
   analysis_notes.md                   <- NSE notes incl. video validation §3
-  metrics.csv, data_dictionary.csv    <- OLD, not on the shared definitions; replace in step C
+  metrics.csv, data_dictionary.csv    <- shared definitions (step C), same format/metric_ids as Ouster
+  comparison_matrix_nse_column.csv, tables/, figures_and_clips/fig01–fig09  <- step C outputs
+  code/run_nse_analysis.py            <- NSE pipeline (reads the object-list zip directly; ~35 s)
   code/render_overlay_nse.py          <- NSE overlay video / snap / clip (NSE → Ouster transform R_NO, T_NO)
   figures_and_clips/screenshots_overlay/  <- NSE snapshots (matching Ouster ones in ouster_team/.../screenshots/)
   nse_review_final-20261120T002951Z-1-001/  <- Leuke's AI-drafted NSE review: use ONLY its clips and range
@@ -83,14 +85,23 @@ Not created yet: `combined_results/` (step D), the deck (step F).
 - **NSE coordinates are metres** in NSE's own frame. NSE → Ouster: rotation ≈ 171°, shift (−18.16, 4.55) m.
 - **NSE numbers track IDs per class** → key NSE tracks by `(class_name, track_id)` (1,782 tracks, not 1,777).
   Consequence: an NSE track cannot change class, so "class changes within a track" is **not comparable**.
-- Coverage: Ouster 570.8 s (starts 07:34:29.2, 8.8 Hz, 685 one-frame gaps, 107 repeated timestamps);
-  NSE 599.9 s (10 Hz, 6,000 frames, 0 gaps, 0 repeats).
+- Coverage (last − first + 0.1 s): Ouster 570.8 s (starts 07:34:29.2, 8.8 Hz, 685 one-frame gaps, 107 repeated
+  timestamps); NSE 600.0 s (10 Hz, 6,000 frames, 0 gaps, 0 repeats; 599.9 s is last − first without the + 0.1 s).
 - Range (95th percentile): Ouster 73.2 m, NSE 34.1 m. Compare p95 with p95, never NSE max with Ouster p95.
 - Clocks: NSE = Ouster − 0.08 s. Cameras: AngleView1 = LiDAR − 54 s, AngleView2 = LiDAR − 79 s (±2 s).
   Video position in both overlay videos = LiDAR time − 07:34:00.
-- **Preliminary NSE numbers with the shared definitions** (quick check 2026-11-20, to be replaced by step C output):
+- **NSE numbers with the shared definitions** (step C, 2026-11-20; they match the earlier quick check exactly):
   short tracks < 1 s 7.7 % (137 / 1,782; Ouster classified 36.5 %), < 3 s 34.3 %; apparent ID switches 408
-  (22.9 %, 1.30 IDs per object; Ouster 1,130, 32.2 %, 1.48); strict 143; continuity 1.0.
+  (22.9 %, 1.30 IDs per object; Ouster 1,130, 32.2 %, 1.48); strict 143; continuity 1.0; 0 interruptions.
+- New in step C (NSE vs Ouster, same definitions):
+  - **NSE ~10-frame track floor:** 130 of the 137 NSE tracks < 1 s have exactly 10–11 observations; only 7 tracks
+    have < 10. The < 1 s threshold sits on NSE's floor → always show < 3 s next to it.
+  - **Duplicates:** NSE 328 pairs < 0.3 m (27.0 % of tracks, 69.9 % of frames) vs Ouster 12 (0.6 %). Mostly two
+    classes on one spot (Cyclist+Pedestrian, Cyclist+Motorcycle). Not video-reviewed yet (N24 only at 0.5 m).
+  - **Position:** NSE smoother (jumps > 1 m 0.03 % vs 1.04 %; stopped jitter 2 vs 6 cm; residual 0.04 vs 0.06 m), but
+    heading flips 7.7 % vs 0.5 % of moving steps (mostly ~180° on VRU boxes).
+  - Covered area NSE 2,464 m² vs Ouster 4,868 m²; detections per frame 33.6 vs 54.8.
+  - 185 cross-group handover candidates (descriptive only: NSE class changes appear as new IDs).
 
 ## Key video findings (for slides)
 - **Bus scene (E16 / N16, 07:43:15–31):** 3 cyclists fully hidden by a bus. Both sensors lose them (Ouster 8.5 s,
@@ -113,11 +124,12 @@ Not created yet: `combined_results/` (step D), the deck (step F).
 - Do **not** claim "virtually zero NSE fragmentation" (408 apparent ID switches).
 - Exclude or flag N23's static pedestrians when interpreting NSE pedestrian counts and track durations.
 - Do not count objects beyond NSE's range as NSE misses; do not count full occlusion as a miss for either sensor.
+- Do not present NSE's 7.7 % short tracks as pure tracker quality: NSE practically never outputs tracks under ~10 frames.
+- Do not call the NSE 0.3 m duplicate pairs "confirmed double detections" until someone reviews examples on video.
 
 ## Open tasks (in order)
-1. **Step C:** adapt `run_ouster_analysis.py` (or a copy in `nse_team/code/`) to the NSE zip, keyed by
-   `(class_name, track_id)`, with the same definitions. Outputs into `nse_team/`: metrics.csv (Ouster format),
-   tables/, figures matching fig01–fig09, `comparison_matrix_nse_column.csv`.
+1. (Optional, before D) video-check 2–3 NSE duplicate pairs from `nse_team/tables/duplicate_pairs.csv`, e.g.
+   Van 9801 + Car 12162 (07:39:38–07:40:04), Pedestrian 108901 + Cyclist 11215 (07:43:17–31).
 2. **Step D:** `combined_results/comparison_matrix.csv` with both columns, non-comparable rows marked; scoring with
    fixed and equal weights.
 3. **Step E/F:** pick paired screenshots; build the deck; dry run.

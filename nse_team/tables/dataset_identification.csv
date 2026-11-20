@@ -1,0 +1,19 @@
+item,value
+sensor,"NewSense Engineering (NSE) LiDAR perception, intersection K305"
+object list archive,/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/K305/objectlist/k305_object_list_2026-10-29_aggregation_5min.zip
+object list files (zip members),k305_object_list_2026-10-29_07-30_to_07-34.json; k305_object_list_2026-10-29_07-35_to_07-39.json; k305_object_list_2026-10-29_07-40_to_07-44.json
+raw LiDAR folder,/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/K305/raw_lidar_data_NewSenseEngineering
+raw LiDAR segments in window,20261029_073400.zip; 20261029_073600.zip; 20261029_073800.zip; 20261029_074000.zip; 20261029_074200.zip
+date,2026-10-29
+requested window,"07:34:00.000-07:44:00.000 local (CET, UTC+01:00), 600 s"
+actual first object-list frame in window,07:34:00.009
+actual last object-list frame in window,07:43:59.909
+actual coverage in window (s),600.0
+missing at start of window (s),0.01
+missing at end of window (s),0
+formats,"object list: JSON (5-min aggregation, inside a daily zip); raw: binary PCD v0.7 (x,y,z float32) + per-scan label JSON, one zip per 2 min"
+timestamp format,"frame_timestamp{seconds,nanosec} = Unix epoch (UTC); timestamp_local = ISO 8601 with +01:00 offset; raw PCD file name = epoch seconds.nanoseconds of the scan"
+clock vs Ouster,"NSE = Ouster - 0.08 s (moving-object matching, tables/nse_vs_ouster_clock_lag.csv)"
+coordinate frame,"NSE's own frame, metres, sensor at the origin (x, y), z up. NSE -> Ouster world: rotation ~171 deg, shift (-18.16, 4.55) m (render_overlay_nse.py R_NO, T_NO)"
+track identity,"track_id is numbered per class; track key = (class_name, track_id)"
+metadata,"intersection_id=k305, topic=object_list, aggregation_minutes=5"

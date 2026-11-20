@@ -1,0 +1,8 @@
+cls,track_id_min,track_id_max,tracks
+Bus,539,599,6
+Truck,2145,2207,16
+Motorcycle,7530,8582,146
+Cyclist,9515,11292,347
+Van,9630,9980,41
+Car,11489,12575,412
+Pedestrian,15280,109402,814

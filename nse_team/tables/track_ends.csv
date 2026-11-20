@@ -1,0 +1,1751 @@
+track_id,cls_main,end_time,x1,y1,duration_s,edge_m,end_type,occluder,neighbour
+Motorcycle:7530,Motorcycle,07:34:17.809,-20.7,19.24,17.8,6.0,overlap with other object,,Pedestrian 103774
+Cyclist:9515,Cyclist,07:34:18.909,-15.68,18.42,18.9,8.49,ID switch / fragmentation,,Pedestrian 103799
+Cyclist:9550,Cyclist,07:34:27.609,-26.86,4.45,27.6,8.0,ID switch / fragmentation,,
+Cyclist:9562,Cyclist,07:34:07.009,-18.79,-28.07,7.0,2.0,scene edge,Car 11620,
+Cyclist:9617,Cyclist,07:34:30.409,-30.66,0.59,30.4,5.66,overlap with other object,,Motorcycle 7594
+Cyclist:9636,Cyclist,07:34:19.709,-14.36,21.7,19.7,7.21,"interior, unexplained",,
+Cyclist:9638,Cyclist,07:34:18.909,-14.56,20.01,18.9,7.21,overlap with other object,,Pedestrian 103803
+Cyclist:9639,Cyclist,07:34:32.609,-29.92,0.77,32.6,7.21,overlap with other object,,Motorcycle 7602
+Cyclist:9647,Cyclist,07:34:16.409,-31.65,-0.56,16.4,6.32,"occluded, no recovery",Bus 539,
+Cyclist:9649,Cyclist,07:34:00.809,-12.63,20.11,0.8,6.32,overlap with other object,,Pedestrian 103350
+Cyclist:9651,Cyclist,07:34:21.809,-11.32,24.77,21.8,4.0,scene edge,Car 11489,Pedestrian 103835
+Car:11489,Car,07:35:08.409,11.79,-36.2,68.4,2.0,scene edge,Van 9658,
+Car:11553,Car,07:35:09.909,-39.04,25.03,69.9,0.0,scene edge,,
+Car:11558,Car,07:34:21.709,13.33,-25.68,21.7,8.94,"occluded, no recovery",Car 11635,
+Car:11566,Car,07:35:14.009,-37.45,24.11,74.0,2.0,scene edge,,
+Car:11584,Car,07:35:09.609,-30.62,-20.01,69.6,0.0,scene edge,,
+Car:11588,Car,07:35:16.809,-37.61,24.32,76.8,2.0,scene edge,,
+Pedestrian:101600,Pedestrian,07:34:25.009,-14.31,24.71,25.0,4.47,ID switch / fragmentation,,
+Pedestrian:101947,Pedestrian,07:40:02.909,-2.65,-0.23,362.9,7.21,ID switch / fragmentation,,
+Pedestrian:103229,Pedestrian,07:34:16.309,-32.57,0.39,16.3,4.0,scene edge,Bus 539,Pedestrian 103476
+Pedestrian:103350,Pedestrian,07:34:17.309,-12.38,20.36,17.3,6.32,ID switch / fragmentation,,Cyclist 9687
+Pedestrian:103476,Pedestrian,07:34:16.309,-33.51,0.12,16.3,4.0,scene edge,Bus 539,Pedestrian 103229
+Pedestrian:103482,Pedestrian,07:34:13.409,-33.94,1.1,13.4,4.0,scene edge,,
+Pedestrian:103507,Pedestrian,07:34:21.309,-10.51,24.88,21.3,4.0,scene edge,Car 11489,Cyclist 9651
+Pedestrian:103520,Pedestrian,07:34:36.009,4.99,-0.94,36.0,2.83,scene edge,,
+Pedestrian:103522,Pedestrian,07:34:03.209,-0.42,2.36,3.2,2.83,scene edge,,Motorcycle 7531
+Pedestrian:103544,Pedestrian,07:34:16.508,-34.18,-1.12,16.5,2.83,scene edge,Bus 539,
+Pedestrian:103545,Pedestrian,07:34:22.908,-8.54,-30.69,22.9,2.0,scene edge,Bus 539,
+Pedestrian:103573,Pedestrian,07:34:39.309,3.86,-0.6,39.3,4.47,"interior, unexplained",,
+Pedestrian:103603,Pedestrian,07:34:08.909,-24.52,8.81,8.9,10.2,"interior, unexplained",,
+Pedestrian:103607,Pedestrian,07:34:20.509,-18.04,18.85,20.5,6.32,ID switch / fragmentation,,
+Pedestrian:103644,Pedestrian,07:34:01.509,-20.81,19.36,1.5,6.0,"interior, unexplained",,
+Pedestrian:103651,Pedestrian,07:34:14.009,-15.63,18.15,14.0,8.49,overlap with other object,,Cyclist 9515
+Pedestrian:103661,Pedestrian,07:34:11.009,0.82,10.43,11.0,2.0,scene edge,,
+Car:11613,Car,07:34:02.309,2.67,-35.26,2.1,2.0,scene edge,,
+Motorcycle:7531,Motorcycle,07:34:08.809,-0.5,2.12,7.8,2.83,scene edge,,
+Car:11617,Car,07:34:09.109,14.41,-38.82,7.2,2.0,scene edge,Car 11622,
+Car:11618,Car,07:34:04.809,11.56,-29.7,0.9,7.21,"occluded, no recovery",Car 11553,
+Car:11620,Car,07:34:12.809,13.86,-36.79,8.7,2.0,scene edge,Car 11622,
+Cyclist:9683,Cyclist,07:34:16.909,-14.33,24.82,11.2,4.47,overlap with other object,,Pedestrian 101600
+Cyclist:9687,Cyclist,07:34:27.109,-24.34,6.76,20.5,10.0,overlap with other object,,Motorcycle 7576
+Car:11623,Car,07:34:50.408,11.95,-36.01,43.7,2.0,scene edge,Car 11584,
+Car:11622,Car,07:34:20.309,10.47,-27.69,13.4,8.49,ID switch / fragmentation,Car 11553,
+Pedestrian:103718,Pedestrian,07:34:08.809,-11.51,25.77,1.9,4.0,scene edge,,Cyclist 9651
+Pedestrian:103705,Pedestrian,07:34:11.509,-31.91,-0.82,4.3,6.32,ID switch / fragmentation,,Cyclist 9647
+Pedestrian:103726,Pedestrian,07:34:11.609,-21.28,19.18,4.0,6.0,ID switch / fragmentation,,Motorcycle 7530
+Pedestrian:103730,Pedestrian,07:34:10.009,-21.49,21.41,2.1,4.0,scene edge,,
+Pedestrian:103703,Pedestrian,07:34:13.809,13.1,-13.02,5.6,2.0,scene edge,,
+Car:11624,Car,07:35:04.409,15.53,-31.62,56.0,2.83,scene edge,Car 11668,Van 9658
+Pedestrian:103736,Pedestrian,07:34:10.509,-0.4,2.13,1.6,2.83,scene edge,,Motorcycle 7543
+Car:11625,Car,07:34:53.109,13.29,-35.97,43.9,2.0,scene edge,Car 11658,
+Motorcycle:7543,Motorcycle,07:34:11.709,-0.56,2.2,1.6,2.83,scene edge,,
+Pedestrian:103734,Pedestrian,07:34:12.109,-9.41,21.45,2.0,2.83,scene edge,,
+Car:11627,Car,07:34:14.809,-28.82,-25.6,4.3,2.0,scene edge,,
+Car:11629,Car,07:35:15.209,-37.74,23.34,64.4,2.0,scene edge,,
+Pedestrian:103735,Pedestrian,07:34:21.609,-19.34,18.76,10.7,6.32,ID switch / fragmentation,,
+Cyclist:9710,Cyclist,07:34:17.709,-18.48,20.64,5.9,4.47,"interior, unexplained",,
+Pedestrian:103761,Pedestrian,07:34:14.809,-0.43,2.47,3.0,2.83,scene edge,,Motorcycle 7550
+Car:11631,Car,07:34:56.109,13.82,-37.42,44.2,2.0,scene edge,Car 11658,
+Pedestrian:103762,Pedestrian,07:34:13.409,-19.0,24.37,1.4,2.0,scene edge,,
+Pedestrian:103747,Pedestrian,07:34:14.109,-24.53,8.83,1.8,10.2,"interior, unexplained",,
+Pedestrian:103757,Pedestrian,07:34:13.209,-33.07,-2.17,0.9,4.0,scene edge,,
+Pedestrian:103774,Pedestrian,07:34:21.609,-21.46,18.96,8.4,6.0,ID switch / fragmentation,,
+Cyclist:9721,Cyclist,07:34:15.409,-19.1,20.56,1.9,4.47,ID switch / fragmentation,,
+Pedestrian:103770,Pedestrian,07:34:16.209,-31.89,-0.8,2.6,6.32,"occluded, no recovery",Bus 539,Cyclist 9647
+Motorcycle:7550,Motorcycle,07:35:03.809,-1.09,1.98,49.4,4.47,"interior, unexplained",,
+Pedestrian:103783,Pedestrian,07:34:35.708,0.08,2.04,21.2,2.0,scene edge,,
+Cyclist:9723,Cyclist,07:34:19.509,-17.51,25.36,4.9,2.83,scene edge,,
+Cyclist:9718,Cyclist,07:34:18.809,-18.75,-28.2,3.9,2.0,scene edge,Bus 539,
+Bus:539,Bus,07:34:58.809,14.2,-38.12,43.5,2.0,scene edge,Car 11658,
+Pedestrian:103797,Pedestrian,07:34:17.409,-16.08,18.06,1.9,7.21,overlap with other object,,Pedestrian 103799
+Cyclist:9722,Cyclist,07:34:16.909,-19.87,18.79,1.2,6.32,overlap with other object,,Pedestrian 103735
+Pedestrian:103777,Pedestrian,07:34:21.909,-9.24,21.4,6.2,2.83,scene edge,Car 11489,
+Pedestrian:103799,Pedestrian,07:34:21.809,-15.71,18.16,5.5,8.49,"interior, unexplained",,
+Pedestrian:103795,Pedestrian,07:34:23.109,-0.46,2.14,6.7,2.83,scene edge,,Motorcycle 7550
+Pedestrian:103818,Pedestrian,07:34:19.809,-16.44,17.97,2.0,8.94,overlap with other object,,Pedestrian 103799
+Pedestrian:103803,Pedestrian,07:34:22.609,-16.27,19.16,4.4,7.21,"occluded, no recovery",Car 11489,
+Pedestrian:103824,Pedestrian,07:34:29.609,-20.84,14.2,11.1,10.0,ID switch / fragmentation,,
+Pedestrian:103834,Pedestrian,07:34:20.409,-33.52,0.25,1.6,4.0,scene edge,,
+Pedestrian:103826,Pedestrian,07:34:20.309,-31.46,-0.78,1.4,6.32,"interior, unexplained",,
+Cyclist:9737,Cyclist,07:34:25.909,-28.38,3.7,6.8,6.32,"interior, unexplained",,
+Cyclist:9735,Cyclist,07:34:21.909,10.06,-26.49,2.3,8.49,"occluded, no recovery",Car 11553,
+Cyclist:9743,Cyclist,07:34:27.109,-36.52,-6.69,7.2,0.0,scene edge,,
+Pedestrian:103835,Pedestrian,07:34:24.009,-12.85,22.85,4.1,6.0,overlap with other object,,Cyclist 9761
+Pedestrian:103838,Pedestrian,07:34:21.409,-14.98,20.69,1.5,7.21,"interior, unexplained",,
+Motorcycle:7556,Motorcycle,07:34:21.409,-20.77,18.99,1.4,6.0,overlap with other object,,Pedestrian 103774
+Pedestrian:103846,Pedestrian,07:34:22.908,-19.26,21.28,2.9,4.47,ID switch / fragmentation,Car 11489,
+Pedestrian:103810,Pedestrian,07:34:21.609,13.12,-13.0,1.4,2.0,scene edge,,
+Pedestrian:103823,Pedestrian,07:34:26.509,0.82,10.42,6.1,2.0,scene edge,,
+Pedestrian:103853,Pedestrian,07:34:36.309,-19.28,23.04,15.7,2.83,scene edge,,
+Pedestrian:103858,Pedestrian,07:34:23.709,-13.94,26.24,3.1,4.47,"interior, unexplained",,
+Pedestrian:103866,Pedestrian,07:34:36.609,-22.65,20.37,15.7,4.0,scene edge,,
+Cyclist:9749,Cyclist,07:34:30.909,-7.79,27.45,9.7,0.0,scene edge,,
+Car:11635,Car,07:34:38.609,11.55,-25.53,17.3,10.0,"occluded, no recovery",Car 11553,
+Pedestrian:103874,Pedestrian,07:34:26.609,-24.63,11.7,5.2,10.0,ID switch / fragmentation,,
+Pedestrian:103877,Pedestrian,07:34:30.209,-30.25,7.23,8.8,4.0,scene edge,,
+Motorcycle:7557,Motorcycle,07:34:23.309,-30.47,0.11,1.7,5.66,ID switch / fragmentation,,
+Pedestrian:103881,Pedestrian,07:34:23.509,-11.21,22.97,1.8,4.0,scene edge,,Cyclist 9757
+Pedestrian:103887,Pedestrian,07:34:38.009,-22.88,20.48,16.2,4.0,scene edge,,
+Pedestrian:103900,Pedestrian,07:34:31.209,-26.71,9.49,9.1,8.25,ID switch / fragmentation,,Pedestrian 103910
+Cyclist:9753,Cyclist,07:34:23.409,0.12,15.25,1.0,2.0,scene edge,,
+Pedestrian:103893,Pedestrian,07:34:23.609,-31.06,4.52,1.1,4.0,scene edge,,
+Pedestrian:103910,Pedestrian,07:34:33.109,-28.89,7.59,10.3,6.0,overlap with other object,,Pedestrian 104198
+Van:9630,Van,07:34:23.809,-34.02,10.48,0.9,2.0,scene edge,Car 11489,
+Pedestrian:103921,Pedestrian,07:34:25.409,-23.83,13.01,2.2,10.77,overlap with other object,,Pedestrian 103874
+Cyclist:9757,Cyclist,07:34:34.509,-28.46,1.35,11.1,7.21,"interior, unexplained",,
+Pedestrian:103928,Pedestrian,07:34:29.809,-26.39,7.44,6.2,8.0,ID switch / fragmentation,,
+Pedestrian:103935,Pedestrian,07:34:26.509,-28.29,7.93,2.8,6.0,ID switch / fragmentation,,
+Cyclist:9761,Cyclist,07:34:30.009,-22.13,10.15,6.2,11.66,"interior, unexplained",,
+Pedestrian:103930,Pedestrian,07:34:28.509,-27.81,6.72,4.7,8.0,overlap with other object,,Pedestrian 103928
+Pedestrian:103933,Pedestrian,07:34:45.909,-22.23,20.58,22.1,4.0,scene edge,,
+Cyclist:9763,Cyclist,07:34:36.909,-35.42,-6.07,12.7,0.0,scene edge,,Pedestrian 104340
+Pedestrian:103929,Pedestrian,07:34:25.209,-20.81,19.09,0.9,6.0,ID switch / fragmentation,,
+Motorcycle:7576,Motorcycle,07:34:34.909,-8.28,27.77,10.4,2.0,scene edge,,
+Pedestrian:103955,Pedestrian,07:34:28.309,-26.01,5.55,3.7,8.0,overlap with other object,,Cyclist 9617
+Cyclist:9769,Cyclist,07:34:32.709,-24.44,7.08,7.9,10.0,ID switch / fragmentation,,
+Cyclist:9773,Cyclist,07:34:27.009,10.0,-26.47,2.0,10.0,"occluded, no recovery",Car 11553,
+Pedestrian:103956,Pedestrian,07:34:28.809,-24.41,7.02,3.7,10.0,overlap with other object,,Pedestrian 103979
+Pedestrian:103964,Pedestrian,07:35:24.909,-14.33,24.63,59.7,4.47,ID switch / fragmentation,,
+Cyclist:9772,Cyclist,07:34:26.609,10.54,-27.77,0.9,8.49,"occluded, no recovery",Car 11553,
+Cyclist:9782,Cyclist,07:34:32.809,-24.17,5.76,7.1,10.0,"interior, unexplained",,
+Pedestrian:103968,Pedestrian,07:34:37.309,-30.13,5.05,11.4,4.0,scene edge,,
+Pedestrian:103979,Pedestrian,07:34:28.809,-23.94,6.89,2.8,12.0,overlap with other object,,Pedestrian 103956
+Pedestrian:103988,Pedestrian,07:34:27.509,-0.09,2.37,1.5,2.83,scene edge,,Pedestrian 103783
+Cyclist:9787,Cyclist,07:34:39.209,-34.96,-3.22,12.9,2.83,scene edge,,
+Pedestrian:104005,Pedestrian,07:34:30.309,-16.62,17.92,3.5,8.94,"interior, unexplained",,
+Pedestrian:104010,Pedestrian,07:34:30.009,-24.56,8.81,3.0,10.2,ID switch / fragmentation,,
+Pedestrian:104016,Pedestrian,07:34:29.109,-17.14,16.89,2.0,8.94,overlap with other object,,Cyclist 9782
+Pedestrian:104026,Pedestrian,07:34:30.109,-24.99,10.58,2.8,10.0,ID switch / fragmentation,,Pedestrian 103900
+Car:11639,Car,07:34:28.709,10.0,-28.45,1.3,8.49,"occluded, no recovery",Car 11553,
+Pedestrian:104038,Pedestrian,07:34:48.609,-36.04,-1.54,21.2,2.0,scene edge,,
+Motorcycle:7584,Motorcycle,07:34:31.309,-36.06,-0.24,3.4,2.0,scene edge,,
+Pedestrian:104054,Pedestrian,07:34:29.109,-28.86,3.03,1.2,6.32,"interior, unexplained",,
+Pedestrian:104036,Pedestrian,07:34:33.810,-20.68,19.12,5.8,6.0,ID switch / fragmentation,,Pedestrian 103853
+Pedestrian:104021,Pedestrian,07:34:29.109,-20.42,19.14,1.0,6.0,overlap with other object,,Pedestrian 104036
+Pedestrian:104056,Pedestrian,07:34:36.109,-21.61,-19.42,7.7,2.0,scene edge,Bus 539,
+Pedestrian:104081,Pedestrian,07:34:29.709,-13.39,21.78,1.2,6.32,ID switch / fragmentation,,Pedestrian 104038
+Cyclist:9801,Cyclist,07:34:29.509,-27.17,7.62,0.9,8.0,overlap with other object,,Pedestrian 103928
+Pedestrian:104018,Pedestrian,07:34:30.909,13.39,-13.33,2.0,2.0,scene edge,,
+Truck:2145,Truck,07:34:33.509,-35.28,13.13,4.4,2.0,scene edge,,
+Motorcycle:7594,Motorcycle,07:34:32.109,-36.92,-1.14,2.5,2.0,scene edge,,
+Pedestrian:104095,Pedestrian,07:34:48.209,-14.08,26.19,18.5,2.83,scene edge,,
+Cyclist:9799,Cyclist,07:34:36.509,-23.98,6.5,6.7,12.0,"interior, unexplained",,
+Cyclist:9808,Cyclist,07:34:34.509,10.11,-26.54,4.7,8.49,"occluded, no recovery",Car 11553,
+Pedestrian:104120,Pedestrian,07:34:33.009,-22.87,20.56,3.2,4.0,scene edge,,
+Cyclist:9800,Cyclist,07:34:33.909,-9.87,24.37,3.9,2.0,scene edge,,Motorcycle 7576
+Cyclist:9810,Cyclist,07:34:32.409,-33.6,-0.46,2.4,4.47,"interior, unexplained",,
+Pedestrian:104126,Pedestrian,07:34:41.709,-22.07,21.15,11.7,4.0,scene edge,,
+Motorcycle:7599,Motorcycle,07:34:33.609,-34.67,-5.3,3.5,2.0,scene edge,,
+Cyclist:9805,Cyclist,07:34:31.009,-35.7,-5.02,0.9,2.0,scene edge,,
+Cyclist:9811,Cyclist,07:34:33.609,9.47,-26.02,3.3,10.0,"occluded, no recovery",Car 11553,Cyclist 9808
+Pedestrian:104146,Pedestrian,07:34:35.009,-35.98,0.99,4.7,2.0,scene edge,,
+Cyclist:9814,Cyclist,07:34:38.309,-30.99,0.26,7.8,5.66,overlap with other object,,Motorcycle 7629
+Cyclist:9817,Cyclist,07:34:38.809,-24.1,6.31,8.0,10.0,ID switch / fragmentation,,
+Cyclist:9819,Cyclist,07:34:36.909,-24.47,6.98,6.1,10.0,ID switch / fragmentation,,
+Pedestrian:104119,Pedestrian,07:34:32.009,-12.12,19.46,0.9,7.21,"interior, unexplained",,
+Cyclist:9812,Cyclist,07:34:33.509,10.5,-27.82,2.2,8.49,"occluded, no recovery",Car 11553,
+Pedestrian:104197,Pedestrian,07:34:39.809,-19.28,20.44,8.5,4.47,ID switch / fragmentation,,
+Motorcycle:7602,Motorcycle,07:34:35.809,-35.66,-5.39,4.4,2.0,scene edge,,
+Pedestrian:104078,Pedestrian,07:34:33.109,0.83,10.42,1.7,2.0,scene edge,,
+Pedestrian:104198,Pedestrian,07:34:40.409,-35.82,-0.06,8.8,2.83,scene edge,,
+Pedestrian:104168,Pedestrian,07:34:32.609,-27.1,4.53,0.9,8.0,"interior, unexplained",,
+Pedestrian:104209,Pedestrian,07:34:32.809,-30.89,5.48,1.0,4.0,scene edge,,
+Pedestrian:104210,Pedestrian,07:34:36.409,-29.42,6.22,4.6,6.0,overlap with other object,,Pedestrian 103968
+Cyclist:9832,Cyclist,07:34:36.809,-35.62,-3.61,4.1,2.83,scene edge,,
+Pedestrian:104239,Pedestrian,07:34:33.909,-24.5,8.83,0.9,10.2,"interior, unexplained",,
+Cyclist:9834,Cyclist,07:34:34.509,-33.07,4.48,0.9,2.0,scene edge,,
+Pedestrian:104258,Pedestrian,07:34:35.009,-35.64,-5.52,1.4,2.0,scene edge,,
+Cyclist:9840,Cyclist,07:34:36.809,-31.85,-0.27,2.9,6.32,ID switch / fragmentation,,Pedestrian 104349
+Pedestrian:104275,Pedestrian,07:34:36.209,-27.65,23.51,2.2,2.0,scene edge,,
+Cyclist:9841,Cyclist,07:34:45.409,-8.75,25.75,11.0,2.0,scene edge,,
+Pedestrian:104291,Pedestrian,07:34:38.809,-37.2,-4.01,4.4,0.0,scene edge,,
+Pedestrian:104299,Pedestrian,07:34:36.509,-32.06,-1.6,1.6,4.47,"interior, unexplained",,
+Pedestrian:104313,Pedestrian,07:34:39.609,-20.64,19.11,4.6,6.0,"interior, unexplained",,
+Pedestrian:104255,Pedestrian,07:34:40.809,13.07,-13.31,5.5,2.0,scene edge,,
+Car:11649,Car,07:34:55.709,13.02,-25.53,20.3,8.94,ID switch / fragmentation,,
+Cyclist:9849,Cyclist,07:34:37.309,-0.01,2.34,1.5,2.83,scene edge,,
+Pedestrian:104309,Pedestrian,07:34:40.509,-22.13,20.29,4.5,4.0,scene edge,,Pedestrian 104126
+Pedestrian:104340,Pedestrian,07:34:37.309,-36.3,-6.62,1.1,0.0,scene edge,,
+Pedestrian:104348,Pedestrian,07:34:46.109,-8.29,34.6,9.7,0.0,scene edge,,
+Pedestrian:104349,Pedestrian,07:34:37.609,-34.47,-0.62,1.1,2.83,scene edge,,
+Pedestrian:104375,Pedestrian,07:34:54.009,0.1,2.03,16.6,2.0,scene edge,,
+Car:11651,Car,07:34:45.009,10.45,-27.68,7.4,8.49,"occluded, no recovery",Car 11553,
+Motorcycle:7629,Motorcycle,07:34:39.109,-33.67,-0.24,1.3,4.47,overlap with other object,,Pedestrian 104399
+Pedestrian:104379,Pedestrian,07:34:39.709,-26.18,24.09,1.9,0.0,scene edge,,
+Motorcycle:7620,Motorcycle,07:34:38.908,-34.1,-2.62,0.9,2.83,scene edge,,Cyclist 9787
+Motorcycle:7632,Motorcycle,07:34:40.509,-31.61,-1.36,2.2,6.32,"interior, unexplained",,
+Motorcycle:7634,Motorcycle,07:34:46.309,-9.39,25.43,7.6,2.0,scene edge,,
+Motorcycle:7637,Motorcycle,07:34:41.309,-34.89,-0.86,2.6,2.83,scene edge,,
+Pedestrian:104399,Pedestrian,07:34:39.809,-35.55,-0.73,1.0,2.83,scene edge,,
+Pedestrian:104412,Pedestrian,07:34:53.509,-15.67,15.29,14.4,11.31,ID switch / fragmentation,,
+Pedestrian:104413,Pedestrian,07:34:41.309,-26.57,24.2,2.2,0.0,scene edge,,
+Cyclist:9868,Cyclist,07:34:50.809,-15.64,18.14,11.5,8.49,"interior, unexplained",,
+Motorcycle:7639,Motorcycle,07:34:43.209,-35.66,-1.23,3.3,2.83,scene edge,,
+Pedestrian:104433,Pedestrian,07:34:53.509,-9.31,33.16,13.2,2.0,scene edge,Car 11659,
+Pedestrian:104390,Pedestrian,07:34:43.009,-21.61,-19.42,2.3,2.0,scene edge,Bus 539,
+Pedestrian:104445,Pedestrian,07:34:42.409,-37.29,-4.05,1.3,0.0,scene edge,,
+Pedestrian:104464,Pedestrian,07:34:57.109,-15.51,15.33,15.1,11.31,ID switch / fragmentation,,
+Pedestrian:104467,Pedestrian,07:34:45.308,-27.35,23.53,3.1,2.0,scene edge,,
+Pedestrian:104475,Pedestrian,07:34:45.809,-26.74,24.29,2.9,0.0,scene edge,,
+Cyclist:9884,Cyclist,07:34:49.109,-15.27,19.78,6.0,8.49,overlap with other object,,Pedestrian 104519
+Cyclist:9889,Cyclist,07:34:47.509,-15.66,18.77,3.6,8.49,overlap with other object,,Cyclist 9868
+Truck:2148,Truck,07:34:46.109,-35.42,13.21,1.7,2.0,scene edge,,
+Motorcycle:7649,Motorcycle,07:34:45.609,-15.66,17.84,1.2,10.0,overlap with other object,,Cyclist 9868
+Cyclist:9887,Cyclist,07:34:45.409,9.55,-26.09,1.0,10.0,"occluded, no recovery",Car 11553,
+Cyclist:9892,Cyclist,07:34:45.409,-10.48,23.37,0.9,4.0,scene edge,,Motorcycle 7634
+Pedestrian:104466,Pedestrian,07:34:47.809,13.11,-13.01,3.1,2.0,scene edge,,
+Car:11655,Car,07:34:52.009,-2.16,-35.21,7.2,0.0,scene edge,Bus 539,
+Cyclist:9893,Cyclist,07:34:49.409,-14.93,15.15,3.8,11.31,ID switch / fragmentation,,
+Cyclist:9890,Cyclist,07:34:47.709,-9.42,21.66,2.0,2.83,scene edge,,
+Pedestrian:104509,Pedestrian,07:34:54.109,-15.38,20.69,8.1,7.21,ID switch / fragmentation,,Pedestrian 104519
+Cyclist:9898,Cyclist,07:34:50.509,-15.19,16.19,4.2,10.0,overlap with other object,,Motorcycle 7658
+Cyclist:9899,Cyclist,07:35:15.309,-13.85,18.81,28.6,7.21,overlap with other object,,Pedestrian 104699
+Pedestrian:104517,Pedestrian,07:35:02.809,3.15,-0.09,16.0,4.47,ID switch / fragmentation,,
+Pedestrian:104520,Pedestrian,07:34:52.909,-14.36,19.35,5.8,8.49,overlap with other object,,Cyclist 9899
+Car:11658,Car,07:35:15.109,-29.94,-18.74,27.9,2.0,scene edge,Van 9658,
+Pedestrian:104519,Pedestrian,07:36:05.809,-15.34,19.69,78.5,8.49,ID switch / fragmentation,,Pedestrian 105104
+Car:11659,Car,07:35:38.509,-36.82,21.16,50.9,0.0,scene edge,Van 9661,
+Pedestrian:104526,Pedestrian,07:34:50.109,-25.15,23.98,2.5,2.0,scene edge,,
+Pedestrian:104529,Pedestrian,07:34:56.909,-20.61,19.13,8.3,6.0,overlap with other object,,Pedestrian 104571
+Pedestrian:104531,Pedestrian,07:34:50.109,-13.95,22.21,1.4,6.0,ID switch / fragmentation,,
+Pedestrian:104536,Pedestrian,07:35:00.609,-14.26,26.13,11.1,2.83,scene edge,,
+Motorcycle:7658,Motorcycle,07:34:51.909,-14.61,16.6,2.1,10.0,"interior, unexplained",,
+Pedestrian:104542,Pedestrian,07:34:52.009,-13.67,18.57,1.4,7.21,ID switch / fragmentation,,Cyclist 9899
+Pedestrian:104544,Pedestrian,07:34:51.609,-14.77,20.82,0.9,7.21,ID switch / fragmentation,,Pedestrian 104509
+Pedestrian:104524,Pedestrian,07:34:53.109,0.83,10.42,2.3,2.0,scene edge,,
+Motorcycle:7659,Motorcycle,07:34:52.609,10.31,-33.37,1.4,4.47,"occluded, no recovery",Car 11584,
+Motorcycle:7662,Motorcycle,07:34:55.109,-13.32,18.42,3.2,7.21,overlap with other object,,Cyclist 9899
+Pedestrian:104540,Pedestrian,07:34:56.009,13.07,-12.99,4.1,2.0,scene edge,,
+Pedestrian:104559,Pedestrian,07:34:53.909,-17.24,18.88,1.0,7.21,ID switch / fragmentation,,
+Cyclist:9933,Cyclist,07:35:16.109,-12.62,19.24,22.8,7.21,overlap with other object,,Pedestrian 104681
+Pedestrian:104558,Pedestrian,07:34:59.209,-14.32,16.56,5.8,10.0,overlap with other object,,Cyclist 9934
+Motorcycle:7664,Motorcycle,07:34:57.609,12.42,-23.43,3.9,8.49,"occluded, no recovery",Car 11566,
+Pedestrian:104570,Pedestrian,07:34:55.109,-7.17,33.56,1.4,0.0,scene edge,Car 11659,
+Cyclist:9938,Cyclist,07:34:59.309,-18.73,-27.91,5.3,2.0,scene edge,Car 11666,
+Car:11665,Car,07:35:38.209,-23.12,13.92,44.2,10.77,"occluded, no recovery",Van 9661,
+Cyclist:9931,Cyclist,07:35:10.009,-11.46,22.59,15.9,4.0,scene edge,,Pedestrian 104653
+Pedestrian:104571,Pedestrian,07:34:59.109,-22.64,21.01,4.9,4.0,scene edge,,
+Motorcycle:7663,Motorcycle,07:34:56.009,-12.02,24.14,1.6,5.66,overlap with other object,,Cyclist 9931
+Car:11666,Car,07:35:04.509,-34.68,23.54,10.0,2.0,scene edge,,
+Cyclist:9934,Cyclist,07:35:10.809,-14.72,16.76,16.2,10.0,overlap with other object,,Pedestrian 104651
+Van:9644,Van,07:34:57.109,-9.25,-18.14,2.0,8.49,"occluded, no recovery",Car 11664,
+Pedestrian:104584,Pedestrian,07:35:45.109,-17.43,18.41,49.9,7.21,"interior, unexplained",,
+Pedestrian:104591,Pedestrian,07:36:05.908,-17.17,19.35,70.5,7.21,ID switch / fragmentation,,
+Car:11667,Car,07:35:01.308,14.83,-37.9,5.8,2.0,scene edge,Car 11553,
+Pedestrian:104589,Pedestrian,07:35:30.109,-8.58,-30.76,34.6,2.0,scene edge,Truck 2163,
+Car:11664,Car,07:35:04.009,-37.16,24.38,8.4,2.0,scene edge,Car 11666,
+Pedestrian:104557,Pedestrian,07:34:57.709,0.46,1.51,2.1,4.0,scene edge,,
+Cyclist:9944,Cyclist,07:34:56.709,-20.33,18.57,0.9,6.0,overlap with other object,,Pedestrian 104571
+Pedestrian:104594,Pedestrian,07:35:37.009,-14.36,19.4,40.6,8.49,ID switch / fragmentation,Van 9661,Pedestrian 104753
+Car:11668,Car,07:35:12.709,-38.5,25.33,15.7,0.0,scene edge,,
+Pedestrian:104602,Pedestrian,07:36:19.309,-23.71,7.32,82.3,12.0,ID switch / fragmentation,,
+Pedestrian:104607,Pedestrian,07:35:03.009,-22.75,20.78,5.7,4.0,scene edge,,
+Pedestrian:104597,Pedestrian,07:35:00.409,-11.8,23.79,3.0,4.0,scene edge,,Cyclist 9931
+Car:11669,Car,07:35:04.509,11.4,-37.51,6.5,2.0,scene edge,,
+Cyclist:9954,Cyclist,07:35:01.909,-11.42,20.16,3.6,4.47,ID switch / fragmentation,,Cyclist 9967
+Car:11670,Car,07:35:06.408,-36.92,23.35,7.7,2.0,scene edge,,
+Pedestrian:104604,Pedestrian,07:34:59.709,-14.35,19.47,0.9,8.49,overlap with other object,,Pedestrian 104594
+Pedestrian:104619,Pedestrian,07:35:02.709,0.37,1.43,3.7,4.0,scene edge,,
+Pedestrian:104596,Pedestrian,07:35:03.709,0.82,10.43,4.6,2.0,scene edge,,
+Car:11672,Car,07:35:06.309,12.64,-37.38,6.1,2.0,scene edge,Car 11668,
+Pedestrian:104624,Pedestrian,07:35:02.809,-27.13,23.99,2.6,2.0,scene edge,,
+Pedestrian:104620,Pedestrian,07:35:26.509,-9.48,21.68,25.6,2.83,scene edge,Car 11665,Pedestrian 104803
+Van:9652,Van,07:35:03.909,-36.92,23.72,2.8,2.0,scene edge,Car 11666,Car 11664
+Cyclist:9963,Cyclist,07:35:29.709,-18.77,-28.24,28.3,2.0,scene edge,Truck 2163,
+Cyclist:9967,Cyclist,07:35:03.009,-11.88,20.16,1.1,4.47,overlap with other object,,Pedestrian 104602
+Pedestrian:104642,Pedestrian,07:35:20.009,-14.03,26.18,18.1,2.83,scene edge,,
+Pedestrian:104643,Pedestrian,07:35:05.809,-15.54,18.18,3.7,8.49,"interior, unexplained",,
+Cyclist:9971,Cyclist,07:35:05.409,-11.73,19.91,3.1,5.66,ID switch / fragmentation,,Pedestrian 104602
+Pedestrian:104656,Pedestrian,07:35:06.709,-27.28,23.73,2.6,2.0,scene edge,,
+Pedestrian:104649,Pedestrian,07:35:07.409,13.08,-13.02,3.2,2.0,scene edge,,
+Pedestrian:104658,Pedestrian,07:35:13.309,-20.49,19.12,9.0,6.0,overlap with other object,,Pedestrian 104691
+Van:9658,Van,07:35:17.609,-33.98,-25.55,13.2,0.0,scene edge,,
+Pedestrian:104651,Pedestrian,07:35:12.808,-14.35,16.54,8.1,10.0,"interior, unexplained",,
+Pedestrian:104660,Pedestrian,07:35:20.009,-15.48,14.8,15.2,11.31,ID switch / fragmentation,,
+Pedestrian:104653,Pedestrian,07:35:27.309,-11.51,22.4,21.8,4.0,scene edge,,Cyclist 10032
+Cyclist:9978,Cyclist,07:35:09.809,-11.69,19.36,4.2,5.66,"interior, unexplained",,
+Car:11680,Car,07:35:19.509,-37.63,23.57,12.4,2.0,scene edge,,
+Pedestrian:104670,Pedestrian,07:35:17.209,-15.56,18.2,8.5,8.49,"interior, unexplained",,
+Pedestrian:104679,Pedestrian,07:35:18.609,-15.67,20.73,9.7,7.21,ID switch / fragmentation,,
+Pedestrian:104681,Pedestrian,07:35:32.509,-15.22,17.49,23.6,10.0,"interior, unexplained",,
+Car:11683,Car,07:35:18.109,-37.75,24.01,9.1,2.0,scene edge,,
+Car:11684,Car,07:35:18.609,-32.51,-22.83,9.3,0.0,scene edge,Car 11689,
+Pedestrian:104673,Pedestrian,07:35:10.309,0.82,10.44,0.9,2.0,scene edge,,
+Pedestrian:104682,Pedestrian,07:35:26.109,-19.27,19.73,16.6,6.32,ID switch / fragmentation,,
+Van:9661,Van,07:35:44.709,-35.45,21.63,34.5,2.0,scene edge,,
+Cyclist:9989,Cyclist,07:35:12.808,-19.53,20.36,2.2,4.47,ID switch / fragmentation,,
+Pedestrian:104685,Pedestrian,07:35:12.009,-11.71,22.11,1.2,4.0,scene edge,,Pedestrian 104653
+Car:11687,Car,07:35:21.909,-37.59,24.07,10.8,2.0,scene edge,,
+Pedestrian:104683,Pedestrian,07:35:12.209,13.3,-13.35,0.9,2.0,scene edge,,
+Pedestrian:104698,Pedestrian,07:35:12.909,-12.46,23.17,1.4,6.0,ID switch / fragmentation,,
+Pedestrian:104699,Pedestrian,07:35:18.909,-13.98,18.66,7.4,7.21,overlap with other object,,Pedestrian 104753
+Pedestrian:104700,Pedestrian,07:35:16.609,0.41,1.72,4.9,4.0,scene edge,,
+Motorcycle:7684,Motorcycle,07:35:18.609,-1.13,1.84,6.7,4.47,"interior, unexplained",,
+Pedestrian:104691,Pedestrian,07:35:15.209,-20.64,19.11,2.7,6.0,"interior, unexplained",,
+Pedestrian:104710,Pedestrian,07:35:14.209,-13.12,22.29,1.2,6.0,ID switch / fragmentation,,
+Car:11689,Car,07:35:24.009,-35.95,22.55,10.4,2.0,scene edge,,
+Pedestrian:104721,Pedestrian,07:35:24.709,-17.89,20.28,10.4,5.66,"interior, unexplained",,
+Cyclist:10002,Cyclist,07:35:23.409,-19.12,18.44,9.0,6.32,overlap with other object,,Motorcycle 7701
+Cyclist:9997,Cyclist,07:35:15.509,-14.73,16.21,0.9,10.0,"interior, unexplained",,
+Pedestrian:104708,Pedestrian,07:35:21.109,13.06,-13.02,6.2,2.0,scene edge,,
+Pedestrian:104728,Pedestrian,07:35:18.209,-12.74,18.7,2.0,7.21,ID switch / fragmentation,,
+Pedestrian:104724,Pedestrian,07:35:17.509,0.83,10.45,1.2,2.0,scene edge,,
+Car:11694,Car,07:35:26.009,-36.96,23.79,9.0,2.0,scene edge,,
+Pedestrian:104742,Pedestrian,07:35:32.509,-18.21,20.22,14.4,4.47,ID switch / fragmentation,,Pedestrian 104817
+Pedestrian:104745,Pedestrian,07:35:59.209,-14.57,20.71,41.1,7.21,ID switch / fragmentation,,Pedestrian 105038
+Car:11697,Car,07:35:35.409,-6.71,18.69,16.7,2.83,scene edge,Van 9661,
+Pedestrian:104752,Pedestrian,07:35:22.309,-12.68,22.45,3.6,6.0,ID switch / fragmentation,,Pedestrian 104745
+Pedestrian:104753,Pedestrian,07:35:53.809,-13.87,18.83,35.0,7.21,ID switch / fragmentation,,Cyclist 10113
+Cyclist:10012,Cyclist,07:35:35.909,-12.7,18.72,16.8,7.21,"occluded, no recovery",Van 9661,Motorcycle 7718
+Pedestrian:104756,Pedestrian,07:35:21.009,-18.15,20.79,1.3,4.47,ID switch / fragmentation,,
+Pedestrian:104758,Pedestrian,07:35:28.909,-14.08,21.44,9.1,7.21,overlap with other object,,Pedestrian 104786
+Pedestrian:104760,Pedestrian,07:35:25.609,-23.44,20.3,5.4,4.0,scene edge,,
+Cyclist:10016,Cyclist,07:35:22.709,-15.13,16.33,1.1,10.0,"interior, unexplained",,
+Pedestrian:104777,Pedestrian,07:35:22.709,-19.58,19.77,1.0,6.32,ID switch / fragmentation,,
+Cyclist:10014,Cyclist,07:35:22.909,-13.9,19.02,1.1,7.21,overlap with other object,,Pedestrian 104753
+Van:9665,Van,07:35:27.509,-25.07,-19.26,5.5,2.0,scene edge,Truck 2163,
+Pedestrian:104786,Pedestrian,07:36:27.409,-35.37,-0.61,64.7,2.83,scene edge,,
+Motorcycle:7701,Motorcycle,07:35:26.309,-19.4,18.33,3.3,6.32,overlap with other object,,Cyclist 10034
+Pedestrian:104793,Pedestrian,07:35:32.409,-15.23,16.84,9.4,10.0,overlap with other object,,Pedestrian 104681
+Pedestrian:104789,Pedestrian,07:35:37.209,0.17,1.73,14.1,4.0,scene edge,,
+Pedestrian:104796,Pedestrian,07:35:29.309,-14.6,20.96,6.0,7.21,ID switch / fragmentation,,Pedestrian 104745
+Truck:2163,Truck,07:35:35.409,11.73,-35.39,12.0,4.0,scene edge,,
+Pedestrian:104791,Pedestrian,07:35:26.109,-15.31,18.52,2.2,8.49,overlap with other object,,Pedestrian 104800
+Pedestrian:104779,Pedestrian,07:35:32.209,-15.64,18.03,8.1,8.49,overlap with other object,,Pedestrian 104681
+Pedestrian:104797,Pedestrian,07:36:15.709,-31.74,4.0,51.5,4.0,scene edge,,Pedestrian 104840
+Pedestrian:104802,Pedestrian,07:35:33.909,-14.35,26.21,9.6,2.83,scene edge,Car 11665,
+Car:11704,Car,07:35:28.109,-27.83,-22.52,3.3,0.0,scene edge,Truck 2163,
+Cyclist:10030,Cyclist,07:35:30.209,-13.87,19.09,5.2,7.21,ID switch / fragmentation,,Pedestrian 104753
+Pedestrian:104806,Pedestrian,07:39:02.409,-14.36,24.87,217.4,4.47,ID switch / fragmentation,,
+Cyclist:10032,Cyclist,07:35:33.409,-11.4,22.55,8.1,4.0,scene edge,Car 11665,
+Pedestrian:104800,Pedestrian,07:35:28.309,-15.29,19.19,2.6,8.49,ID switch / fragmentation,,Pedestrian 104519
+Pedestrian:104803,Pedestrian,07:35:38.209,-9.42,21.41,12.1,2.83,scene edge,,
+Cyclist:10034,Cyclist,07:35:37.509,-19.36,18.18,11.3,6.32,"occluded, no recovery",Van 9661,Pedestrian 104893
+Pedestrian:104817,Pedestrian,07:35:47.909,-18.86,19.88,21.5,6.32,overlap with other object,,Cyclist 10095
+Car:11705,Car,07:35:38.109,13.34,-37.51,11.6,2.0,scene edge,,
+Pedestrian:104818,Pedestrian,07:35:29.209,-26.88,24.2,2.4,0.0,scene edge,,
+Pedestrian:104805,Pedestrian,07:35:33.009,-24.31,8.82,6.1,10.2,"interior, unexplained",,
+Car:11708,Car,07:35:32.509,-29.12,-24.59,5.5,2.0,scene edge,,
+Car:11711,Car,07:35:39.709,12.01,-37.02,10.8,2.0,scene edge,,
+Car:11710,Car,07:35:32.009,2.68,-35.19,2.1,2.0,scene edge,Truck 2163,
+Car:11712,Car,07:35:34.409,-27.58,-20.42,4.4,2.0,scene edge,,
+Pedestrian:104828,Pedestrian,07:35:31.009,-14.97,19.46,0.9,8.49,overlap with other object,,Pedestrian 104519
+Pedestrian:104831,Pedestrian,07:35:31.109,-15.27,18.45,0.9,8.49,overlap with other object,,Pedestrian 104779
+Pedestrian:104840,Pedestrian,07:36:18.109,-33.76,1.0,47.9,4.0,scene edge,,Cyclist 10200
+Motorcycle:7709,Motorcycle,07:35:33.109,-1.12,2.0,2.5,4.47,"interior, unexplained",,
+Pedestrian:104836,Pedestrian,07:35:32.609,13.32,-13.35,1.8,2.0,scene edge,,
+Car:11716,Car,07:35:41.909,11.69,-37.05,10.8,2.0,scene edge,,
+Pedestrian:104848,Pedestrian,07:35:36.009,-12.41,21.89,4.7,6.32,"occluded, no recovery",Van 9661,
+Car:11715,Car,07:35:37.009,-29.97,-22.54,5.6,2.0,scene edge,Car 11720,
+Cyclist:10053,Cyclist,07:35:34.709,-14.33,19.25,3.1,8.49,ID switch / fragmentation,Car 11665,Pedestrian 104594
+Cyclist:10052,Cyclist,07:36:33.509,-18.82,-28.17,61.2,2.0,scene edge,Car 11838,
+Car:11718,Car,07:35:34.009,-16.25,17.34,1.1,8.94,"interior, unexplained",,
+Pedestrian:104855,Pedestrian,07:36:56.209,-8.56,-30.9,83.2,2.0,scene edge,,Pedestrian 105634
+Car:11720,Car,07:35:43.909,13.84,-36.78,10.8,2.0,scene edge,,
+Car:11722,Car,07:35:38.909,-27.36,-21.53,5.6,2.0,scene edge,,
+Car:11724,Car,07:35:40.809,9.91,-0.42,7.3,2.0,scene edge,,
+Pedestrian:104861,Pedestrian,07:35:45.109,-11.44,22.56,11.6,4.0,scene edge,,Cyclist 10064
+Pedestrian:104866,Pedestrian,07:35:52.909,-15.28,21.01,18.7,7.21,overlap with other object,,Pedestrian 104745
+Pedestrian:104871,Pedestrian,07:36:08.109,-14.3,26.13,33.2,2.83,scene edge,,
+Car:11726,Car,07:35:45.509,13.27,-35.91,10.1,2.0,scene edge,,
+Pedestrian:104867,Pedestrian,07:35:36.809,-24.37,8.81,1.4,10.2,"interior, unexplained",,
+Car:11729,Car,07:35:41.608,-29.76,-24.52,5.9,2.0,scene edge,,
+Motorcycle:7718,Motorcycle,07:35:36.809,-12.92,18.44,1.0,7.21,ID switch / fragmentation,Van 9661,Pedestrian 104753
+Pedestrian:104885,Pedestrian,07:36:06.509,-21.57,17.26,30.2,8.0,ID switch / fragmentation,,
+Pedestrian:104886,Pedestrian,07:35:37.509,-15.67,17.99,1.2,10.0,"interior, unexplained",,
+Pedestrian:104887,Pedestrian,07:35:37.609,-14.95,16.49,1.2,10.0,ID switch / fragmentation,,
+Van:9676,Van,07:35:40.709,-11.48,-11.26,3.5,13.42,overlap with other object,,Car 11743
+Pedestrian:104893,Pedestrian,07:35:40.909,-19.33,18.11,3.7,6.32,overlap with other object,,Cyclist 10075
+Cyclist:10063,Cyclist,07:35:42.309,-9.51,24.54,4.9,2.0,scene edge,,Pedestrian 104928
+Pedestrian:104904,Pedestrian,07:35:39.809,-11.95,25.17,1.9,4.0,scene edge,,Cyclist 10066
+Car:11736,Car,07:35:42.309,-34.01,22.74,4.3,2.0,scene edge,,
+Pedestrian:104910,Pedestrian,07:35:53.909,-14.35,19.35,15.8,8.49,ID switch / fragmentation,,Cyclist 10113
+Cyclist:10067,Cyclist,07:36:15.409,-28.39,1.57,36.9,7.21,overlap with other object,,Motorcycle 7789
+Cyclist:10066,Cyclist,07:36:07.409,-12.07,24.38,28.8,5.66,overlap with other object,,Pedestrian 105137
+Pedestrian:104888,Pedestrian,07:35:40.309,13.32,-13.4,1.7,2.0,scene edge,,
+Pedestrian:104911,Pedestrian,07:35:43.809,-9.2,21.66,5.2,2.83,scene edge,,Cyclist 10074
+Pedestrian:104905,Pedestrian,07:35:43.709,-11.58,22.49,4.9,4.0,scene edge,,Cyclist 10064
+Cyclist:10064,Cyclist,07:36:18.209,-20.76,10.41,39.1,13.42,ID switch / fragmentation,,Pedestrian 105334
+Car:11738,Car,07:35:50.709,11.49,-37.31,11.6,2.0,scene edge,,
+Car:11741,Car,07:35:43.409,-29.94,-23.61,4.1,2.0,scene edge,,
+Pedestrian:104921,Pedestrian,07:35:46.209,-14.88,16.51,6.9,10.0,"interior, unexplained",,
+Pedestrian:104917,Pedestrian,07:35:48.209,-24.5,8.83,8.7,10.2,"interior, unexplained",,
+Car:11744,Car,07:35:46.109,-31.2,-25.51,6.2,0.0,scene edge,,
+Cyclist:10070,Cyclist,07:35:41.709,-13.37,18.96,1.5,7.21,ID switch / fragmentation,,Pedestrian 104753
+Cyclist:10075,Cyclist,07:36:10.509,-31.99,3.61,30.0,4.47,overlap with other object,,Motorcycle 7776
+Car:11743,Car,07:35:47.809,13.98,-36.91,7.3,2.0,scene edge,,
+Pedestrian:104928,Pedestrian,07:35:50.409,-9.49,24.48,9.8,2.0,scene edge,,
+Car:11745,Car,07:35:52.709,13.96,-36.9,12.0,2.0,scene edge,,
+Motorcycle:7737,Motorcycle,07:35:54.009,12.9,-36.75,12.3,2.0,scene edge,,
+Car:11748,Car,07:36:56.809,-35.08,25.11,75.0,0.0,scene edge,,
+Cyclist:10078,Cyclist,07:35:46.209,-13.42,18.58,3.5,7.21,ID switch / fragmentation,,Pedestrian 104753
+Cyclist:10074,Cyclist,07:35:44.209,-9.44,21.68,1.2,2.83,scene edge,,
+Car:11746,Car,07:35:43.909,-14.78,-32.67,0.9,2.0,scene edge,,
+Car:11753,Car,07:35:56.709,11.6,-37.56,13.2,2.0,scene edge,,
+Pedestrian:104931,Pedestrian,07:36:00.409,-15.57,18.31,15.3,8.49,"interior, unexplained",,
+Car:11757,Car,07:35:59.109,15.12,-37.86,13.7,2.0,scene edge,Car 11774,
+Pedestrian:104953,Pedestrian,07:35:49.309,-9.45,21.45,3.3,2.83,scene edge,,
+Motorcycle:7742,Motorcycle,07:35:52.509,-14.86,16.54,5.7,10.0,ID switch / fragmentation,,
+Cyclist:10095,Cyclist,07:35:56.809,-18.87,19.93,9.6,6.32,"interior, unexplained",,
+Car:11762,Car,07:36:02.309,13.19,-36.08,13.8,2.0,scene edge,Car 11774,
+Cyclist:10105,Cyclist,07:35:51.009,3.35,-26.63,1.8,8.25,overlap with other object,,Motorcycle 7737
+Pedestrian:104972,Pedestrian,07:35:51.709,-11.97,25.27,2.2,4.0,scene edge,,Cyclist 10066
+Pedestrian:104994,Pedestrian,07:36:05.609,-17.56,18.24,15.1,7.21,ID switch / fragmentation,,
+Pedestrian:104997,Pedestrian,07:35:52.109,-12.7,21.9,1.5,6.32,"interior, unexplained",,
+Pedestrian:104995,Pedestrian,07:35:53.209,-11.66,22.08,2.5,4.0,scene edge,,Cyclist 10064
+Pedestrian:104996,Pedestrian,07:35:53.209,-11.42,22.56,2.4,4.0,scene edge,,Cyclist 10064
+Car:11766,Car,07:36:05.109,13.68,-38.15,14.1,0.0,scene edge,Car 11774,
+Pedestrian:104987,Pedestrian,07:35:56.709,-18.93,20.1,5.6,4.47,overlap with other object,,Cyclist 10095
+Pedestrian:104982,Pedestrian,07:35:52.309,13.3,-13.35,1.1,2.0,scene edge,,
+Truck:2167,Truck,07:35:57.209,-28.35,-22.68,5.9,2.0,scene edge,,
+Car:11769,Car,07:36:54.909,9.29,0.61,62.6,0.0,scene edge,,
+Car:11768,Car,07:35:53.909,2.75,-35.2,1.0,2.0,scene edge,Car 11753,
+Van:9694,Van,07:35:54.109,-23.1,-6.99,0.9,8.25,"occluded, no recovery",Car 11762,
+Cyclist:10113,Cyclist,07:36:06.309,-14.47,19.12,12.8,8.49,overlap with other object,,Pedestrian 105114
+Car:11770,Car,07:35:54.609,-15.29,18.06,0.9,8.49,overlap with other object,,Pedestrian 104931
+Car:11772,Car,07:36:00.109,-29.68,-24.51,5.9,2.0,scene edge,,
+Pedestrian:105011,Pedestrian,07:35:55.409,13.09,-13.01,0.9,2.0,scene edge,,
+Pedestrian:105008,Pedestrian,07:35:58.509,-24.49,8.82,3.7,10.2,"interior, unexplained",,
+Pedestrian:105023,Pedestrian,07:36:07.809,-17.79,19.3,12.8,7.21,ID switch / fragmentation,,Pedestrian 105135
+Pedestrian:105025,Pedestrian,07:36:05.609,-14.35,19.38,10.1,8.49,ID switch / fragmentation,,Cyclist 10113
+Car:11774,Car,07:36:58.209,-36.19,22.91,62.4,2.0,scene edge,,
+Pedestrian:105030,Pedestrian,07:36:07.709,-10.41,24.8,11.7,4.0,scene edge,,
+Motorcycle:7755,Motorcycle,07:35:57.209,-1.21,2.03,0.9,2.83,scene edge,,
+Pedestrian:105020,Pedestrian,07:35:59.409,0.2,1.71,2.7,4.0,scene edge,,
+Car:11778,Car,07:36:03.210,13.78,-41.42,6.3,0.0,scene edge,,
+Pedestrian:105041,Pedestrian,07:38:42.409,-1.25,2.02,165.1,2.83,scene edge,,
+Pedestrian:105038,Pedestrian,07:36:09.108,-17.15,18.14,11.7,7.21,ID switch / fragmentation,,
+Pedestrian:105032,Pedestrian,07:36:06.109,-9.35,21.42,8.1,2.83,scene edge,,
+Motorcycle:7759,Motorcycle,07:36:03.909,-13.05,-20.35,4.3,4.47,"interior, unexplained",,
+Pedestrian:105051,Pedestrian,07:36:02.209,-14.97,21.01,2.0,7.21,ID switch / fragmentation,,Pedestrian 105023
+Pedestrian:105048,Pedestrian,07:36:04.809,-13.7,18.89,4.5,7.21,ID switch / fragmentation,,Cyclist 10113
+Car:11784,Car,07:36:09.309,13.81,-37.07,8.2,2.0,scene edge,Car 11774,
+Car:11781,Car,07:36:02.409,3.09,-35.09,0.9,2.0,scene edge,Car 11766,
+Pedestrian:105059,Pedestrian,07:36:13.509,-24.23,8.78,11.7,10.2,ID switch / fragmentation,,
+Cyclist:10135,Cyclist,07:36:05.309,-14.68,19.13,2.9,8.49,overlap with other object,,Pedestrian 105025
+Car:11782,Car,07:36:04.609,-16.02,17.52,1.9,8.94,"interior, unexplained",,
+Cyclist:10141,Cyclist,07:36:51.309,-8.82,-25.72,48.2,4.47,"occluded, no recovery",Car 11774,
+Pedestrian:105089,Pedestrian,07:36:05.809,-15.0,20.96,2.2,7.21,overlap with other object,,Pedestrian 105038
+Pedestrian:105083,Pedestrian,07:36:06.909,-12.11,19.44,1.5,7.21,overlap with other object,,Pedestrian 104602
+Pedestrian:105099,Pedestrian,07:36:10.609,-27.48,7.51,5.2,8.0,"interior, unexplained",,
+Pedestrian:105097,Pedestrian,07:36:07.009,-21.13,21.66,1.5,4.0,scene edge,,
+Pedestrian:105100,Pedestrian,07:36:09.509,-16.61,16.85,4.0,8.94,ID switch / fragmentation,,
+Pedestrian:105095,Pedestrian,07:36:07.409,-15.72,16.43,1.8,10.0,ID switch / fragmentation,,Pedestrian 105114
+Pedestrian:105104,Pedestrian,07:36:06.809,-15.39,18.42,1.1,8.49,ID switch / fragmentation,,
+Pedestrian:105110,Pedestrian,07:36:06.909,-18.1,17.65,0.9,8.25,ID switch / fragmentation,,
+Cyclist:10150,Cyclist,07:36:10.009,-24.58,6.48,3.9,10.0,"interior, unexplained",,
+Pedestrian:105112,Pedestrian,07:36:07.309,-16.87,18.2,1.2,7.21,ID switch / fragmentation,,Pedestrian 105140
+Pedestrian:105114,Pedestrian,07:36:09.108,-16.3,15.33,3.0,10.77,ID switch / fragmentation,,
+Pedestrian:105113,Pedestrian,07:36:10.809,-24.57,11.79,4.6,10.0,ID switch / fragmentation,,
+Pedestrian:105121,Pedestrian,07:36:13.309,-29.1,7.06,6.6,6.0,overlap with other object,,Pedestrian 104797
+Pedestrian:105124,Pedestrian,07:36:10.009,0.39,1.72,3.2,4.0,scene edge,,
+Pedestrian:105128,Pedestrian,07:36:13.409,-25.53,9.34,6.3,10.2,ID switch / fragmentation,,Cyclist 10164
+Pedestrian:105135,Pedestrian,07:36:08.709,-17.58,18.78,1.5,7.21,ID switch / fragmentation,,Pedestrian 105038
+Pedestrian:105140,Pedestrian,07:36:08.209,-17.07,17.88,0.9,8.94,ID switch / fragmentation,,
+Cyclist:10155,Cyclist,07:36:14.109,-28.4,4.63,6.7,6.0,ID switch / fragmentation,,
+Pedestrian:105107,Pedestrian,07:36:10.409,13.1,-13.01,3.0,2.0,scene edge,,
+Pedestrian:105137,Pedestrian,07:36:12.709,-17.29,16.12,5.3,8.94,ID switch / fragmentation,,Cyclist 10175
+Car:11789,Car,07:36:10.509,-34.05,8.98,3.0,2.0,scene edge,,
+Pedestrian:105145,Pedestrian,07:36:11.909,-23.88,8.26,4.4,12.17,overlap with other object,,Pedestrian 105059
+Pedestrian:105143,Pedestrian,07:36:09.108,-23.44,11.08,1.5,11.66,overlap with other object,,Pedestrian 105099
+Pedestrian:105146,Pedestrian,07:36:30.309,-20.61,19.11,22.0,6.0,"interior, unexplained",,
+Pedestrian:105157,Pedestrian,07:36:10.209,-17.55,18.21,1.9,7.21,ID switch / fragmentation,,Pedestrian 104786
+Pedestrian:105163,Pedestrian,07:36:09.309,-18.21,16.46,0.9,8.25,ID switch / fragmentation,,
+Pedestrian:105169,Pedestrian,07:36:13.709,-24.51,7.26,4.8,10.0,ID switch / fragmentation,,
+Pedestrian:105171,Pedestrian,07:36:11.009,-29.0,5.38,2.1,6.0,"interior, unexplained",,
+Pedestrian:105173,Pedestrian,07:36:22.809,-33.97,3.18,13.8,2.83,scene edge,,
+Pedestrian:105164,Pedestrian,07:36:14.109,-19.01,16.42,5.0,8.25,"interior, unexplained",,
+Pedestrian:105176,Pedestrian,07:36:17.609,-34.31,-0.2,8.5,2.83,scene edge,,
+Cyclist:10164,Cyclist,07:36:13.909,-26.25,7.78,4.6,8.0,overlap with other object,,Pedestrian 105176
+Cyclist:10162,Cyclist,07:36:11.709,-23.69,8.71,2.3,12.17,ID switch / fragmentation,,Pedestrian 105145
+Pedestrian:105186,Pedestrian,07:36:13.109,-14.27,17.79,3.5,10.0,ID switch / fragmentation,,Cyclist 10166
+Pedestrian:105197,Pedestrian,07:36:15.109,-24.08,11.83,5.4,10.0,overlap with other object,,Pedestrian 105200
+Pedestrian:105194,Pedestrian,07:36:15.109,-17.61,16.26,5.3,8.94,ID switch / fragmentation,,
+Pedestrian:105198,Pedestrian,07:36:12.109,-21.27,10.28,2.3,13.42,overlap with other object,,Cyclist 10180
+Pedestrian:105190,Pedestrian,07:36:11.009,-17.07,18.9,1.1,7.21,ID switch / fragmentation,,
+Pedestrian:105200,Pedestrian,07:36:26.408,-34.95,-0.64,16.4,2.83,scene edge,,Pedestrian 104786
+Pedestrian:105203,Pedestrian,07:36:16.209,-16.03,19.98,6.0,7.21,"interior, unexplained",,
+Pedestrian:105205,Pedestrian,07:36:14.809,-15.89,17.59,4.6,10.0,ID switch / fragmentation,,Cyclist 10193
+Car:11790,Car,07:36:12.209,2.4,-34.84,1.9,2.0,scene edge,,
+Pedestrian:105206,Pedestrian,07:36:16.509,-24.16,7.34,6.2,10.0,ID switch / fragmentation,,
+Motorcycle:7776,Motorcycle,07:36:12.109,-37.84,-2.62,1.7,2.0,scene edge,,
+Cyclist:10166,Cyclist,07:36:14.809,-15.85,15.84,4.3,11.31,overlap with other object,,Pedestrian 105282
+Cyclist:10175,Cyclist,07:36:16.109,-21.62,10.98,5.2,13.42,"interior, unexplained",,
+Pedestrian:105215,Pedestrian,07:36:19.809,-34.82,1.3,8.9,2.0,scene edge,,
+Motorcycle:7779,Motorcycle,07:36:13.309,-37.15,-1.55,2.2,2.0,scene edge,,
+Pedestrian:105217,Pedestrian,07:36:21.809,-30.13,4.33,10.7,4.0,scene edge,,Pedestrian 104786
+Cyclist:10180,Cyclist,07:36:14.509,-23.77,7.33,3.0,12.0,ID switch / fragmentation,,
+Cyclist:10182,Cyclist,07:36:26.109,-32.87,0.41,14.5,4.0,scene edge,,Motorcycle 7806
+Pedestrian:105158,Pedestrian,07:36:12.609,-9.26,21.44,0.9,2.83,scene edge,,
+Pedestrian:105231,Pedestrian,07:36:15.409,-16.52,19.38,3.6,7.21,overlap with other object,,Pedestrian 105203
+Pedestrian:105222,Pedestrian,07:36:17.809,0.37,1.73,5.5,4.0,scene edge,,
+Pedestrian:105254,Pedestrian,07:37:05.109,-14.45,26.1,52.0,2.83,scene edge,,
+Motorcycle:7785,Motorcycle,07:36:14.809,-30.36,1.28,1.5,5.66,"interior, unexplained",,
+Pedestrian:105271,Pedestrian,07:36:22.909,-35.95,-0.81,9.2,2.83,scene edge,,
+Pedestrian:105272,Pedestrian,07:36:19.209,-26.34,9.67,5.4,8.25,ID switch / fragmentation,,
+Cyclist:10193,Cyclist,07:36:15.409,-17.15,16.6,1.3,8.94,ID switch / fragmentation,,
+Cyclist:10189,Cyclist,07:36:16.009,-23.97,11.38,1.5,11.66,overlap with other object,,Pedestrian 104786
+Pedestrian:105282,Pedestrian,07:36:15.509,-16.45,15.24,0.9,10.77,ID switch / fragmentation,,Cyclist 10182
+Motorcycle:7789,Motorcycle,07:36:18.209,-36.27,-3.87,3.5,2.0,scene edge,,
+Pedestrian:105230,Pedestrian,07:36:17.309,13.32,-12.98,2.6,2.0,scene edge,,
+Pedestrian:105285,Pedestrian,07:36:19.209,-24.51,8.81,4.5,10.2,"interior, unexplained",,
+Pedestrian:105297,Pedestrian,07:36:16.910,-37.56,-3.25,2.0,2.0,scene edge,,
+Pedestrian:105291,Pedestrian,07:36:18.509,-36.91,-2.88,3.3,2.0,scene edge,,
+Cyclist:10200,Cyclist,07:36:19.709,-37.16,-2.67,4.4,2.0,scene edge,,
+Pedestrian:105310,Pedestrian,07:36:28.109,-34.66,-1.32,12.5,2.83,scene edge,Car 11818,
+Cyclist:10201,Cyclist,07:36:21.209,-9.85,13.11,5.5,8.94,overlap with other object,,Pedestrian 105364
+Pedestrian:105314,Pedestrian,07:36:36.409,3.9,-0.14,20.6,4.47,ID switch / fragmentation,,
+Cyclist:10203,Cyclist,07:36:17.709,-23.59,11.9,1.7,11.66,ID switch / fragmentation,,Pedestrian 105347
+Pedestrian:105307,Pedestrian,07:36:17.109,-20.19,13.78,1.1,12.0,ID switch / fragmentation,,
+Pedestrian:105334,Pedestrian,07:36:20.709,-23.76,6.93,4.0,12.0,ID switch / fragmentation,,
+Pedestrian:105325,Pedestrian,07:36:18.708,-34.95,1.37,1.5,2.0,scene edge,,
+Pedestrian:105348,Pedestrian,07:36:23.709,-34.06,-0.18,6.5,2.83,scene edge,,
+Pedestrian:105347,Pedestrian,07:36:20.709,-27.85,5.23,3.3,8.0,ID switch / fragmentation,,
+Pedestrian:105349,Pedestrian,07:36:19.309,-24.04,9.53,1.8,10.2,"interior, unexplained",,
+Car:11801,Car,07:36:29.009,14.92,-38.31,11.2,2.0,scene edge,Car 11774,
+Car:11810,Car,07:36:55.109,-29.53,-19.62,37.0,2.0,scene edge,,
+Cyclist:10207,Cyclist,07:36:19.709,-30.77,-0.96,1.3,6.32,"interior, unexplained",,
+Pedestrian:105364,Pedestrian,07:36:28.809,-4.05,3.45,9.9,5.66,overlap with other object,,Pedestrian 105519
+Pedestrian:105375,Pedestrian,07:36:24.209,0.4,1.71,4.9,4.0,scene edge,,
+Pedestrian:105383,Pedestrian,07:36:25.509,-36.06,1.61,6.2,0.0,scene edge,,
+Cyclist:10210,Cyclist,07:36:21.509,-27.22,5.05,2.1,8.0,ID switch / fragmentation,,
+Cyclist:10212,Cyclist,07:36:24.509,-30.46,4.84,4.9,4.0,scene edge,,Pedestrian 105310
+Pedestrian:105392,Pedestrian,07:36:23.209,-33.21,2.77,3.5,2.83,scene edge,,Pedestrian 105200
+Pedestrian:105400,Pedestrian,07:36:29.709,-35.86,-3.47,9.6,2.83,scene edge,,
+Pedestrian:105419,Pedestrian,07:36:22.109,-30.28,0.77,1.0,5.66,ID switch / fragmentation,,
+Motorcycle:7802,Motorcycle,07:36:27.109,-31.96,1.5,5.7,5.66,"interior, unexplained",,
+Pedestrian:105425,Pedestrian,07:36:24.809,-31.84,0.19,3.3,5.66,"interior, unexplained",,
+Motorcycle:7805,Motorcycle,07:36:25.108,-36.22,-4.6,2.5,0.0,scene edge,,
+Pedestrian:105449,Pedestrian,07:36:24.409,-6.78,10.03,1.2,7.21,"interior, unexplained",,
+Motorcycle:7806,Motorcycle,07:36:27.209,-37.51,-0.25,3.9,2.0,scene edge,,
+Pedestrian:105457,Pedestrian,07:36:24.509,-37.13,-3.74,1.1,2.0,scene edge,,
+Cyclist:10225,Cyclist,07:36:25.009,-26.53,8.51,0.9,8.25,"interior, unexplained",,
+Car:11818,Car,07:36:32.409,-36.06,23.25,8.3,2.0,scene edge,,
+Cyclist:10228,Cyclist,07:36:26.709,-31.43,2.16,1.8,4.47,overlap with other object,,Motorcycle 7802
+Pedestrian:105463,Pedestrian,07:36:33.709,13.11,-13.03,8.8,2.0,scene edge,,
+Cyclist:10230,Cyclist,07:36:30.009,-3.31,2.49,4.5,4.47,overlap with other object,,Pedestrian 105519
+Car:11824,Car,07:36:31.809,10.78,-36.08,5.4,2.0,scene edge,Car 11810,
+Pedestrian:105504,Pedestrian,07:36:29.309,-33.37,-0.54,2.7,4.47,"interior, unexplained",,
+Car:11826,Car,07:36:35.109,-36.94,23.43,8.2,2.0,scene edge,,
+Pedestrian:105496,Pedestrian,07:36:41.609,0.38,1.73,14.0,4.0,scene edge,,
+Pedestrian:105519,Pedestrian,07:36:33.509,0.96,-1.69,5.5,5.66,ID switch / fragmentation,,
+Pedestrian:105512,Pedestrian,07:36:32.109,0.82,10.42,3.5,2.0,scene edge,,
+Pedestrian:105506,Pedestrian,07:36:33.209,-24.53,8.84,4.5,10.2,"interior, unexplained",,
+Car:11833,Car,07:36:35.309,-33.95,9.12,6.0,2.83,scene edge,Car 11832,
+Car:11834,Car,07:36:40.609,-34.43,24.69,11.2,0.0,scene edge,,
+Car:11832,Car,07:36:38.509,-37.02,23.3,8.8,2.0,scene edge,,
+Car:11836,Car,07:36:47.509,-31.89,-2.3,16.2,4.47,overlap with other object,,Pedestrian 105628
+Car:11837,Car,07:36:36.209,13.94,-36.02,4.3,2.0,scene edge,Car 11774,
+Car:11838,Car,07:36:40.909,-36.84,22.59,9.0,2.0,scene edge,,
+Car:11839,Car,07:36:57.509,9.48,1.9,24.8,0.0,scene edge,,
+Pedestrian:105548,Pedestrian,07:36:34.909,-21.75,21.04,2.1,4.0,scene edge,,
+Pedestrian:105549,Pedestrian,07:36:36.409,-20.45,19.13,3.4,6.0,overlap with other object,,Pedestrian 105572
+Van:9705,Van,07:36:35.409,-9.48,-16.03,1.8,10.0,ID switch / fragmentation,,
+Cyclist:10245,Cyclist,07:37:54.509,-32.11,0.65,80.2,4.0,scene edge,,
+Car:11843,Car,07:37:19.209,11.28,-0.97,44.7,2.0,scene edge,,
+Pedestrian:105564,Pedestrian,07:36:49.209,18.86,-21.69,14.3,2.83,scene edge,,Motorcycle 7842
+Truck:2169,Truck,07:36:43.009,-34.49,21.55,7.5,2.0,scene edge,,
+Car:11845,Car,07:37:00.009,-36.48,22.95,23.8,2.0,scene edge,,
+Pedestrian:105572,Pedestrian,07:38:00.909,-35.94,0.34,84.7,2.0,scene edge,,
+Pedestrian:105571,Pedestrian,07:36:40.209,9.41,-9.58,3.9,2.83,scene edge,,Pedestrian 105564
+Cyclist:10247,Cyclist,07:36:37.709,-18.51,-27.77,1.3,2.0,scene edge,Car 11848,
+Car:11848,Car,07:36:45.209,-36.11,22.0,8.5,0.0,scene edge,,
+Pedestrian:105575,Pedestrian,07:36:42.009,13.37,-13.32,4.2,2.0,scene edge,,
+Pedestrian:105583,Pedestrian,07:36:53.309,20.43,-21.6,15.3,2.0,scene edge,Car 11769,
+Pedestrian:105576,Pedestrian,07:36:39.809,-24.3,8.82,1.5,10.2,"occluded, no recovery",Truck 2169,
+Car:11851,Car,07:36:47.409,-35.84,21.72,8.7,2.0,scene edge,,
+Pedestrian:105582,Pedestrian,07:36:52.109,-20.72,19.09,13.2,6.0,"interior, unexplained",,
+Car:11852,Car,07:36:49.309,-35.18,21.43,8.8,2.0,scene edge,,
+Car:11854,Car,07:37:22.109,-35.78,21.78,41.4,2.0,scene edge,,
+Pedestrian:105605,Pedestrian,07:36:52.109,22.39,-25.27,10.5,2.0,scene edge,,Cyclist 10273
+Pedestrian:105609,Pedestrian,07:36:44.509,12.95,-13.38,2.1,2.0,scene edge,,
+Pedestrian:105616,Pedestrian,07:36:45.709,0.38,1.73,2.2,4.0,scene edge,,
+Cyclist:10258,Cyclist,07:37:11.509,-18.8,-27.97,27.8,2.0,scene edge,,
+Car:11861,Car,07:36:47.809,12.52,-33.87,3.2,2.83,scene edge,Car 11774,
+Pedestrian:105624,Pedestrian,07:36:49.809,13.32,-13.32,5.2,2.0,scene edge,,Pedestrian 105640
+Cyclist:10262,Cyclist,07:36:47.009,-14.83,20.65,1.8,7.21,"interior, unexplained",,
+Pedestrian:105628,Pedestrian,07:37:18.208,-30.8,-1.81,32.7,6.32,"occluded, no recovery",Truck 2171,
+Motorcycle:7841,Motorcycle,07:37:17.709,-14.01,22.01,31.7,5.66,ID switch / fragmentation,,Cyclist 10320
+Pedestrian:105634,Pedestrian,07:38:54.909,-8.56,-30.69,127.3,2.0,scene edge,,
+Pedestrian:105642,Pedestrian,07:36:49.409,0.39,1.71,1.7,4.0,scene edge,,
+Motorcycle:7842,Motorcycle,07:36:51.609,21.85,-24.39,3.1,2.83,scene edge,,Pedestrian 105605
+Pedestrian:105640,Pedestrian,07:37:00.809,13.02,-13.26,12.1,2.0,scene edge,,
+Cyclist:10273,Cyclist,07:36:53.009,23.87,-26.25,2.5,0.0,scene edge,Car 11769,Pedestrian 105661
+Pedestrian:105637,Pedestrian,07:36:58.009,0.83,10.41,7.4,2.0,scene edge,,
+Car:11865,Car,07:36:54.709,-14.62,-32.99,2.8,2.0,scene edge,,
+Pedestrian:105650,Pedestrian,07:36:57.709,0.41,1.71,5.8,4.0,scene edge,,
+Cyclist:10278,Cyclist,07:36:55.409,6.72,-37.25,3.0,2.0,scene edge,Car 11871,
+Pedestrian:105661,Pedestrian,07:36:53.809,24.78,-26.81,0.9,0.0,scene edge,,
+Car:11871,Car,07:37:02.509,-36.42,22.99,9.0,2.0,scene edge,,
+Pedestrian:105663,Pedestrian,07:36:59.309,-24.28,8.88,4.6,10.2,"occluded, no recovery",Car 11871,
+Car:11874,Car,07:37:07.109,-34.59,24.09,11.3,0.0,scene edge,,
+Car:11876,Car,07:37:00.309,-14.8,-33.02,3.0,2.0,scene edge,Car 11874,
+Pedestrian:105687,Pedestrian,07:37:02.909,0.39,1.7,3.9,4.0,scene edge,,
+Pedestrian:105688,Pedestrian,07:37:20.409,-25.17,-14.28,21.0,2.0,scene edge,Truck 2171,
+Car:11883,Car,07:37:00.809,34.03,29.76,1.1,0.0,scene edge,,
+Car:11884,Car,07:37:04.309,-33.59,-0.87,3.0,4.47,"interior, unexplained",,
+Car:11885,Car,07:37:04.709,2.48,-35.19,2.2,2.0,scene edge,,
+Pedestrian:105702,Pedestrian,07:37:12.609,-18.84,18.63,9.7,6.32,ID switch / fragmentation,,
+Pedestrian:105697,Pedestrian,07:37:15.009,13.33,-13.31,11.6,2.0,scene edge,,
+Car:11887,Car,07:37:10.509,10.37,-36.54,6.5,2.0,scene edge,,
+Car:11889,Car,07:37:10.709,-30.45,-25.03,6.2,0.0,scene edge,,
+Pedestrian:105700,Pedestrian,07:37:05.809,-24.31,8.81,0.9,10.2,"interior, unexplained",,
+Motorcycle:7864,Motorcycle,07:37:06.809,-17.44,17.48,1.7,8.94,"interior, unexplained",,
+Pedestrian:105715,Pedestrian,07:37:16.409,-14.29,26.15,10.8,2.83,scene edge,,
+Pedestrian:105719,Pedestrian,07:37:08.009,-13.9,21.75,2.0,6.32,ID switch / fragmentation,,Motorcycle 7841
+Car:11891,Car,07:37:14.009,13.39,-36.68,7.6,2.0,scene edge,,
+Car:11892,Car,07:37:12.409,-30.81,-23.9,5.7,0.0,scene edge,,
+Motorcycle:7867,Motorcycle,07:37:12.709,-20.55,19.09,5.0,6.0,overlap with other object,,Pedestrian 105572
+Motorcycle:7869,Motorcycle,07:37:12.109,-13.83,18.23,4.4,7.21,overlap with other object,,Cyclist 10310
+Pedestrian:105740,Pedestrian,07:37:37.408,-14.65,19.16,29.2,8.49,overlap with other object,,Cyclist 10357
+Motorcycle:7870,Motorcycle,07:37:14.109,-17.93,17.16,5.8,8.94,ID switch / fragmentation,,Pedestrian 105757
+Car:11895,Car,07:37:17.609,14.71,-37.79,9.3,2.0,scene edge,Car 11843,
+Pedestrian:105747,Pedestrian,07:37:10.709,-13.57,22.1,1.1,6.0,overlap with other object,,Motorcycle 7841
+Cyclist:10310,Cyclist,07:37:56.409,-29.04,1.89,46.6,7.21,ID switch / fragmentation,,
+Motorcycle:7868,Motorcycle,07:37:12.809,-30.7,-1.88,2.8,6.32,ID switch / fragmentation,Car 11898,Pedestrian 105628
+Pedestrian:105751,Pedestrian,07:37:14.209,0.4,1.68,4.0,4.0,scene edge,,
+Car:11896,Car,07:37:15.309,-27.38,-21.79,4.7,2.0,scene edge,,
+Cyclist:10313,Cyclist,07:37:12.309,-14.07,21.62,1.1,7.21,ID switch / fragmentation,,Motorcycle 7841
+Car:11898,Car,07:37:20.409,11.78,-35.31,9.0,4.0,scene edge,,
+Pedestrian:105756,Pedestrian,07:37:22.509,-17.4,-20.55,11.0,2.0,scene edge,Truck 2171,
+Pedestrian:105757,Pedestrian,07:37:22.909,-17.46,17.36,11.1,8.94,overlap with other object,,Cyclist 10319
+Car:11901,Car,07:37:19.309,-22.34,-7.03,6.6,8.25,"occluded, no recovery",Truck 2171,
+Pedestrian:105766,Pedestrian,07:38:04.209,-35.71,0.35,51.4,2.0,scene edge,,
+Car:11899,Car,07:37:15.109,2.49,-35.26,1.7,2.0,scene edge,,
+Pedestrian:105775,Pedestrian,07:37:16.809,-12.1,22.0,3.2,6.0,overlap with other object,,Pedestrian 105783
+Cyclist:10320,Cyclist,07:37:20.209,-14.03,21.7,6.5,7.21,overlap with other object,,Pedestrian 105800
+Motorcycle:7873,Motorcycle,07:37:15.209,-31.57,-1.29,1.0,6.32,overlap with other object,,Pedestrian 105628
+Pedestrian:105783,Pedestrian,07:37:52.109,-16.5,14.43,37.4,10.77,ID switch / fragmentation,,
+Cyclist:10322,Cyclist,07:37:22.708,-18.76,-27.97,7.9,2.0,scene edge,Bus 556,
+Car:11906,Car,07:37:27.009,9.44,-34.75,12.0,4.0,scene edge,,
+Cyclist:10319,Cyclist,07:37:38.709,-17.41,17.47,23.3,8.94,overlap with other object,,Motorcycle 7907
+Truck:2171,Truck,07:37:24.209,7.37,-3.4,8.6,4.0,scene edge,,
+Car:11905,Car,07:37:16.509,-27.89,0.45,0.9,8.94,"occluded, no recovery",Van 9718,
+Pedestrian:105787,Pedestrian,07:37:18.909,0.09,1.71,2.9,4.0,scene edge,,
+Van:9718,Van,07:37:19.909,-7.21,-16.23,3.8,11.31,"occluded, no recovery",Car 11916,Car 11916
+Pedestrian:105779,Pedestrian,07:37:22.309,0.83,10.45,5.1,2.0,scene edge,,
+Pedestrian:105786,Pedestrian,07:37:23.909,13.29,-13.01,5.9,2.0,scene edge,Truck 2171,Pedestrian 105840
+Cyclist:10326,Cyclist,07:37:19.809,-12.63,20.95,1.7,6.32,overlap with other object,,Pedestrian 105783
+Car:11914,Car,07:37:27.609,10.06,-0.37,8.9,2.0,scene edge,,
+Pedestrian:105807,Pedestrian,07:37:49.409,-14.35,26.16,30.2,2.83,scene edge,,
+Pedestrian:105808,Pedestrian,07:37:51.709,-15.84,17.67,32.4,10.0,"interior, unexplained",,
+Pedestrian:105800,Pedestrian,07:37:48.409,-13.91,21.63,28.9,6.32,ID switch / fragmentation,,
+Car:11915,Car,07:37:36.309,13.76,-38.53,16.6,0.0,scene edge,,
+Car:11916,Car,07:37:31.309,11.96,-35.11,11.4,4.0,scene edge,,
+Car:11918,Car,07:37:29.409,9.69,0.08,9.3,0.0,scene edge,,
+Car:11917,Car,07:37:22.909,-14.86,-32.59,2.2,2.0,scene edge,Truck 2171,
+Car:11921,Car,07:37:31.709,-30.72,-22.08,10.8,0.0,scene edge,Car 11931,
+Pedestrian:105818,Pedestrian,07:37:28.409,-30.78,-1.76,6.7,6.32,ID switch / fragmentation,Car 11935,Motorcycle 7895
+Motorcycle:7885,Motorcycle,07:37:23.209,-31.61,-1.29,1.1,6.32,"occluded, no recovery",Car 11918,Pedestrian 105818
+Bus:556,Bus,07:37:23.609,5.14,-4.3,1.4,6.0,"occluded, no recovery",Truck 2171,Truck 2171
+Pedestrian:105825,Pedestrian,07:37:39.209,0.19,1.54,16.8,4.0,scene edge,,
+Car:11928,Car,07:37:24.609,-29.65,-24.79,2.1,2.0,scene edge,Car 11914,
+Pedestrian:105829,Pedestrian,07:37:31.709,-35.82,-2.97,9.1,2.83,scene edge,,
+Car:11929,Car,07:37:31.809,11.01,-0.41,8.9,2.0,scene edge,,
+Car:11930,Car,07:37:38.309,14.75,-37.13,15.2,2.0,scene edge,Car 11958,
+Pedestrian:105839,Pedestrian,07:37:28.109,-31.68,-1.23,4.6,6.32,"occluded, no recovery",Car 11935,Motorcycle 7895
+Pedestrian:105841,Pedestrian,07:37:36.709,-35.9,-2.63,13.0,2.83,scene edge,Car 11959,
+Pedestrian:105840,Pedestrian,07:37:25.009,13.03,-13.29,1.1,2.0,scene edge,,
+Car:11931,Car,07:37:40.608,14.41,-37.75,16.6,2.0,scene edge,Car 11958,
+Car:11934,Car,07:37:33.909,13.59,-37.92,9.7,2.0,scene edge,Car 11954,
+Pedestrian:105824,Pedestrian,07:37:25.709,-12.11,19.44,0.9,7.21,"interior, unexplained",,
+Van:9728,Van,07:37:30.909,11.09,-34.32,6.0,4.0,scene edge,,Car 11916
+Car:11936,Car,07:37:33.809,11.31,0.26,8.7,0.0,scene edge,,
+Car:11935,Car,07:37:33.509,-28.3,-20.88,7.6,2.0,scene edge,,
+Pedestrian:105847,Pedestrian,07:37:30.709,-17.5,17.41,4.6,8.94,overlap with other object,,Cyclist 10319
+Car:11933,Car,07:37:32.308,-14.88,-32.54,6.1,2.0,scene edge,Car 11930,
+Cyclist:10337,Cyclist,07:37:39.009,-18.74,-27.84,12.5,2.0,scene edge,,
+Cyclist:10340,Cyclist,07:37:31.409,-14.59,19.25,4.7,8.49,overlap with other object,,Pedestrian 105740
+Bus:558,Bus,07:37:28.509,30.18,26.14,1.4,2.0,scene edge,,
+Car:11939,Car,07:37:42.009,8.16,-38.65,14.9,0.0,scene edge,Car 11954,
+Car:11938,Car,07:37:35.609,9.86,-0.64,8.4,2.0,scene edge,,
+Car:11937,Car,07:37:28.509,-30.97,2.64,0.9,4.47,"occluded, no recovery",Car 11939,
+Motorcycle:7895,Motorcycle,07:37:29.909,-30.93,-1.8,2.0,6.32,"occluded, no recovery",Car 11938,Pedestrian 105868
+Pedestrian:105868,Pedestrian,07:37:48.409,-30.04,-0.83,18.7,6.32,"interior, unexplained",,
+Car:11947,Car,07:37:42.609,16.45,-39.21,12.7,0.0,scene edge,Car 11958,
+Car:11948,Car,07:37:33.309,-28.96,1.56,2.8,7.21,ID switch / fragmentation,,
+Car:11950,Car,07:37:31.809,32.99,29.1,1.3,2.0,scene edge,,
+Pedestrian:105879,Pedestrian,07:37:58.709,-32.35,6.41,28.2,2.0,scene edge,,
+Pedestrian:105869,Pedestrian,07:37:34.109,-31.73,-1.2,3.4,6.32,"occluded, no recovery",Van 9735,
+Car:11951,Car,07:37:45.209,15.53,-38.61,14.0,2.0,scene edge,Car 11958,
+Car:11952,Car,07:37:33.409,33.34,29.52,1.9,2.0,scene edge,,
+Car:11953,Car,07:37:35.509,-24.83,-20.06,3.5,0.0,scene edge,Car 11939,
+Car:11954,Car,07:38:39.109,-34.21,-25.01,67.1,0.0,scene edge,Car 12047,
+Pedestrian:105872,Pedestrian,07:37:37.109,-12.11,19.46,4.3,7.21,"interior, unexplained",,
+Van:9735,Van,07:37:36.309,-21.64,-10.62,2.7,7.21,"occluded, no recovery",Car 11947,
+Car:11958,Car,07:38:39.709,-37.64,24.13,65.4,2.0,scene edge,Car 12062,
+Car:11957,Car,07:37:35.709,31.76,26.92,1.3,2.0,scene edge,,
+Car:11959,Car,07:37:40.909,-30.31,-24.64,6.4,0.0,scene edge,Car 11951,
+Motorcycle:7907,Motorcycle,07:37:41.109,-17.78,17.19,6.0,8.94,ID switch / fragmentation,,
+Car:11960,Car,07:37:39.109,-29.99,-24.21,3.8,2.0,scene edge,,
+Cyclist:10357,Cyclist,07:37:56.809,-31.95,2.0,20.2,5.66,ID switch / fragmentation,,
+Pedestrian:105895,Pedestrian,07:37:38.209,-20.65,19.09,1.6,6.0,overlap with other object,,Pedestrian 105572
+Car:11962,Car,07:37:37.609,33.17,28.83,0.9,2.0,scene edge,,
+Pedestrian:105903,Pedestrian,07:37:38.309,13.39,-13.31,1.2,2.0,scene edge,,
+Pedestrian:105915,Pedestrian,07:37:48.909,-18.98,19.24,11.7,6.32,ID switch / fragmentation,,
+Car:11965,Car,07:37:43.009,-28.38,-22.82,5.0,2.0,scene edge,,
+Car:11968,Car,07:37:46.709,11.54,-41.31,8.3,0.0,scene edge,Car 11954,
+Car:11966,Car,07:37:39.609,33.88,30.27,1.1,0.0,scene edge,,
+Car:11964,Car,07:37:47.809,-14.8,-33.02,8.8,2.0,scene edge,,
+Pedestrian:105910,Pedestrian,07:37:42.709,-31.67,-1.55,3.6,6.32,"occluded, no recovery",Car 11971,
+Cyclist:10368,Cyclist,07:38:12.009,-18.41,-27.84,31.3,2.0,scene edge,,
+Pedestrian:105932,Pedestrian,07:37:49.709,-20.78,19.1,8.9,6.0,"interior, unexplained",,
+Car:11971,Car,07:37:50.009,16.38,-39.3,9.1,0.0,scene edge,Car 11958,
+Pedestrian:105935,Pedestrian,07:37:43.109,0.53,1.81,1.9,4.0,scene edge,,
+Car:11972,Car,07:37:45.409,-29.67,-24.12,4.1,2.0,scene edge,,
+Pedestrian:105941,Pedestrian,07:37:49.009,-17.58,17.17,7.2,8.94,overlap with other object,,Cyclist 10357
+Cyclist:10367,Cyclist,07:37:43.309,-17.44,17.51,0.9,8.94,overlap with other object,,Pedestrian 105941
+Car:11974,Car,07:37:51.709,15.41,-38.5,8.5,2.0,scene edge,Car 11958,
+Pedestrian:105946,Pedestrian,07:37:46.009,-14.63,19.16,2.8,8.49,overlap with other object,,Cyclist 10357
+Car:11975,Car,07:37:47.709,-26.49,-19.37,4.2,2.83,scene edge,,
+Cyclist:10371,Cyclist,07:37:49.809,-21.45,17.65,5.8,8.0,ID switch / fragmentation,,
+Pedestrian:105942,Pedestrian,07:37:45.108,13.33,-13.32,1.1,2.0,scene edge,,
+Pedestrian:105955,Pedestrian,07:37:49.409,-12.53,23.82,5.3,6.0,ID switch / fragmentation,,Cyclist 10378
+Car:11977,Car,07:37:50.109,-29.86,-24.77,5.5,2.0,scene edge,,
+Pedestrian:105956,Pedestrian,07:37:46.809,-31.68,-1.15,2.1,6.32,"interior, unexplained",,
+Pedestrian:105952,Pedestrian,07:37:46.009,-24.28,8.82,0.9,10.2,"interior, unexplained",,
+Cyclist:10375,Cyclist,07:37:50.909,-12.76,22.13,5.7,6.0,ID switch / fragmentation,,Pedestrian 106009
+Cyclist:10374,Cyclist,07:37:55.009,-30.52,3.81,9.1,4.47,ID switch / fragmentation,,
+Motorcycle:7924,Motorcycle,07:37:46.909,-11.38,23.59,0.9,4.0,scene edge,,Cyclist 10375
+Cyclist:10376,Cyclist,07:37:59.909,-30.54,0.82,13.9,5.66,"interior, unexplained",,
+Motorcycle:7929,Motorcycle,07:37:53.609,-22.82,7.14,5.4,12.0,ID switch / fragmentation,,
+Cyclist:10380,Cyclist,07:37:57.709,-28.5,5.7,9.2,6.0,overlap with other object,,Motorcycle 7957
+Cyclist:10378,Cyclist,07:37:50.309,-12.84,22.94,1.7,6.0,ID switch / fragmentation,,Pedestrian 106009
+Pedestrian:105977,Pedestrian,07:37:52.909,-24.3,8.84,4.3,10.2,ID switch / fragmentation,,Cyclist 10374
+Pedestrian:105995,Pedestrian,07:38:03.809,-33.87,3.39,14.7,2.83,scene edge,,
+Car:11981,Car,07:37:54.909,-34.68,11.2,5.5,2.0,scene edge,,
+Pedestrian:105978,Pedestrian,07:37:53.709,13.29,-13.0,4.0,2.0,scene edge,,
+Pedestrian:106001,Pedestrian,07:37:54.309,-16.07,17.92,4.4,8.94,overlap with other object,,Cyclist 10398
+Pedestrian:106009,Pedestrian,07:37:54.809,-17.45,18.15,4.5,7.21,"interior, unexplained",,
+Pedestrian:106004,Pedestrian,07:37:51.809,-12.32,19.46,1.2,7.21,overlap with other object,,Cyclist 10376
+Motorcycle:7936,Motorcycle,07:37:51.809,-23.77,5.95,0.9,12.0,overlap with other object,,Cyclist 10385
+Motorcycle:7931,Motorcycle,07:37:51.909,-22.39,11.68,0.9,11.66,overlap with other object,,Cyclist 10374
+Car:11982,Car,07:37:59.808,-14.65,-33.02,8.8,2.0,scene edge,,
+Cyclist:10385,Cyclist,07:37:59.609,-8.52,27.69,8.2,2.0,scene edge,,
+Cyclist:10389,Cyclist,07:38:05.109,-31.03,2.27,13.4,4.47,overlap with other object,,Motorcycle 7975
+Pedestrian:106023,Pedestrian,07:38:05.509,-0.17,2.34,13.7,2.83,scene edge,,
+Pedestrian:106031,Pedestrian,07:38:04.009,-20.76,19.1,12.1,6.0,"interior, unexplained",,
+Pedestrian:106038,Pedestrian,07:37:53.109,-14.33,26.12,1.1,2.83,scene edge,,
+Cyclist:10392,Cyclist,07:37:55.909,-27.34,7.05,3.8,8.0,ID switch / fragmentation,,
+Pedestrian:106043,Pedestrian,07:37:55.509,-24.72,5.72,3.3,10.0,"interior, unexplained",,
+Motorcycle:7938,Motorcycle,07:37:55.209,-14.73,19.48,2.5,8.49,ID switch / fragmentation,,Cyclist 10389
+Pedestrian:106059,Pedestrian,07:37:59.009,-37.71,-3.5,6.1,2.0,scene edge,,
+Cyclist:10398,Cyclist,07:38:02.409,-32.14,-0.08,8.4,4.47,overlap with other object,,Motorcycle 7974
+Pedestrian:106082,Pedestrian,07:38:35.609,-14.24,26.16,41.4,2.83,scene edge,,
+Motorcycle:7946,Motorcycle,07:37:55.609,-37.77,-2.24,1.0,2.0,scene edge,,
+Car:11989,Car,07:38:43.509,-36.81,23.39,48.9,2.0,scene edge,,
+Pedestrian:106080,Pedestrian,07:37:56.309,-30.07,3.8,1.7,4.47,ID switch / fragmentation,,Cyclist 10357
+Motorcycle:7948,Motorcycle,07:37:57.009,-14.48,15.37,2.3,11.31,overlap with other object,,Cyclist 10406
+Motorcycle:7943,Motorcycle,07:37:57.109,-22.96,9.09,1.9,12.17,overlap with other object,,Cyclist 10376
+Motorcycle:7952,Motorcycle,07:37:56.209,-35.24,-0.52,1.0,2.83,scene edge,,
+Cyclist:10401,Cyclist,07:37:59.909,-27.04,7.99,4.1,8.0,ID switch / fragmentation,,
+Motorcycle:7955,Motorcycle,07:37:57.709,-19.46,17.1,1.3,8.25,ID switch / fragmentation,,
+Cyclist:10406,Cyclist,07:38:00.909,-8.63,27.34,4.5,2.0,scene edge,,
+Pedestrian:106092,Pedestrian,07:37:57.709,-12.12,19.43,1.3,7.21,"interior, unexplained",,
+Motorcycle:7947,Motorcycle,07:37:59.109,-37.15,-4.29,2.6,0.0,scene edge,,
+Motorcycle:7958,Motorcycle,07:38:03.609,-32.18,2.42,6.8,2.83,scene edge,,
+Motorcycle:7959,Motorcycle,07:37:58.309,-37.89,-2.66,0.9,2.0,scene edge,,
+Pedestrian:106102,Pedestrian,07:37:58.309,13.05,-13.36,0.9,2.0,scene edge,,
+Motorcycle:7957,Motorcycle,07:38:00.009,-35.08,-0.46,2.5,2.83,scene edge,,
+Cyclist:10405,Cyclist,07:38:02.609,-30.03,2.27,4.7,4.47,overlap with other object,,Motorcycle 7971
+Car:11995,Car,07:37:59.808,-35.01,10.73,1.7,2.0,scene edge,,
+Car:11997,Car,07:39:42.809,14.21,-37.24,104.7,2.0,scene edge,Car 12069,
+Pedestrian:106195,Pedestrian,07:37:59.109,-37.67,-1.65,0.9,2.0,scene edge,,
+Cyclist:10413,Cyclist,07:38:00.209,-24.42,12.08,1.1,8.94,"interior, unexplained",,
+Pedestrian:106212,Pedestrian,07:38:00.909,13.08,-13.05,1.4,2.0,scene edge,,
+Car:11998,Car,07:38:09.309,10.86,-27.21,9.2,8.49,"occluded, no recovery",Car 11958,
+Motorcycle:7972,Motorcycle,07:38:16.109,-14.8,17.24,15.8,10.0,overlap with other object,,Pedestrian 106395
+Pedestrian:106233,Pedestrian,07:38:01.809,-35.91,2.52,1.5,2.0,scene edge,,
+Motorcycle:7970,Motorcycle,07:38:05.009,-31.39,-1.21,4.4,6.32,"interior, unexplained",,
+Cyclist:10421,Cyclist,07:38:04.109,-28.62,1.42,3.2,7.21,overlap with other object,,Motorcycle 7970
+Car:11992,Car,07:38:02.109,2.54,-34.94,0.9,2.0,scene edge,,
+Motorcycle:7971,Motorcycle,07:38:05.209,-37.6,-3.66,3.8,2.0,scene edge,,
+Motorcycle:7974,Motorcycle,07:38:04.009,-36.46,-3.5,2.6,2.0,scene edge,,
+Car:12001,Car,07:38:02.809,-34.75,10.49,0.9,2.0,scene edge,,
+Cyclist:10424,Cyclist,07:38:03.709,-14.67,16.5,1.7,10.0,overlap with other object,,Motorcycle 7972
+Motorcycle:7975,Motorcycle,07:38:07.109,-36.37,-2.4,3.9,2.0,scene edge,,
+Car:12009,Car,07:39:05.109,-36.59,20.45,61.0,0.0,scene edge,,
+Car:12006,Car,07:38:11.709,13.48,-37.63,7.3,2.0,scene edge,Car 11958,
+Car:12005,Car,07:38:07.509,2.28,-34.81,2.6,2.0,scene edge,,
+Car:12011,Car,07:38:14.509,-31.99,12.58,9.5,4.47,ID switch / fragmentation,Car 12016,
+Pedestrian:106308,Pedestrian,07:38:09.109,13.06,-13.29,3.7,2.0,scene edge,,
+Car:12014,Car,07:38:14.509,-37.06,23.89,8.7,2.0,scene edge,,
+Pedestrian:106329,Pedestrian,07:38:24.609,-20.78,19.1,18.4,6.0,"interior, unexplained",,
+Pedestrian:106331,Pedestrian,07:38:26.909,0.83,10.43,19.4,2.0,scene edge,,
+Pedestrian:106354,Pedestrian,07:38:10.909,-15.98,17.35,3.3,10.0,overlap with other object,,Motorcycle 7979
+Car:12015,Car,07:38:16.509,-36.61,24.18,8.4,2.0,scene edge,Car 12016,
+Pedestrian:106338,Pedestrian,07:38:11.409,-12.13,19.43,3.0,7.21,"interior, unexplained",,
+Pedestrian:106359,Pedestrian,07:38:09.709,-15.74,18.75,1.2,8.49,ID switch / fragmentation,,
+Pedestrian:106355,Pedestrian,07:38:11.009,-0.16,2.38,2.2,2.83,scene edge,,
+Motorcycle:7979,Motorcycle,07:38:36.809,-17.53,17.16,27.9,8.94,overlap with other object,,Pedestrian 106449
+Car:12016,Car,07:38:19.609,-34.29,24.94,10.6,0.0,scene edge,,
+Pedestrian:106361,Pedestrian,07:38:20.209,-6.54,34.87,11.2,0.0,scene edge,Car 11997,
+Cyclist:10434,Cyclist,07:38:11.409,-12.75,21.02,2.3,6.32,overlap with other object,,Pedestrian 106376
+Pedestrian:106372,Pedestrian,07:38:11.509,-17.61,16.95,1.1,8.94,ID switch / fragmentation,,Motorcycle 7979
+Car:12018,Car,07:38:18.909,-37.63,23.85,8.4,2.0,scene edge,Car 12021,
+Pedestrian:106376,Pedestrian,07:39:06.509,-16.92,15.9,55.8,10.77,"occluded, no recovery",Truck 2176,
+Pedestrian:106377,Pedestrian,07:38:50.909,3.17,0.58,40.2,2.83,scene edge,,
+Car:12020,Car,07:38:39.809,-32.67,-21.56,28.3,0.0,scene edge,Car 12047,
+Pedestrian:106378,Pedestrian,07:38:12.909,-24.5,8.84,1.1,10.2,"interior, unexplained",,
+Car:12021,Car,07:38:21.809,-34.04,24.32,9.8,0.0,scene edge,,
+Pedestrian:106388,Pedestrian,07:38:14.109,-16.68,17.45,2.0,8.94,ID switch / fragmentation,,Motorcycle 7979
+Car:12023,Car,07:38:22.509,-35.74,21.94,9.6,2.0,scene edge,,
+Pedestrian:106379,Pedestrian,07:38:32.909,-14.05,26.24,19.0,2.83,scene edge,,Pedestrian 106082
+Car:12024,Car,07:38:19.909,14.31,-37.78,5.6,2.0,scene edge,Car 12020,
+Pedestrian:106387,Pedestrian,07:38:20.909,13.04,-13.35,6.6,2.0,scene edge,,
+Car:12026,Car,07:39:04.209,12.81,-0.14,49.6,0.0,scene edge,,
+Cyclist:10446,Cyclist,07:38:22.409,-18.82,-28.2,7.4,2.0,scene edge,Car 12038,
+Pedestrian:106395,Pedestrian,07:38:35.909,-14.27,17.55,20.1,10.0,overlap with other object,,Motorcycle 8006
+Car:12028,Car,07:38:59.909,9.77,-35.87,44.0,4.0,scene edge,Car 12066,
+Car:12029,Car,07:38:25.609,-35.8,21.97,9.5,2.0,scene edge,,
+Car:12030,Car,07:38:21.609,11.33,-37.45,5.5,2.0,scene edge,Car 11954,
+Pedestrian:106403,Pedestrian,07:38:19.309,-12.11,19.46,1.0,7.21,"interior, unexplained",,
+Car:12033,Car,07:38:24.609,14.22,-37.49,6.0,2.0,scene edge,Car 12020,
+Car:12034,Car,07:38:27.909,-35.92,21.83,8.7,2.0,scene edge,,
+Pedestrian:106404,Pedestrian,07:38:21.009,0.49,1.77,1.8,4.0,scene edge,,
+Car:12037,Car,07:38:30.509,-33.79,24.35,10.0,0.0,scene edge,,
+Cyclist:10452,Cyclist,07:38:23.809,-21.38,19.36,2.7,6.0,overlap with other object,,Pedestrian 106329
+Car:12038,Car,07:38:29.709,-35.5,21.76,8.6,2.0,scene edge,,
+Pedestrian:106421,Pedestrian,07:38:22.809,-24.32,8.82,1.5,10.2,"interior, unexplained",,
+Car:12043,Car,07:38:33.309,-34.8,21.1,9.8,2.0,scene edge,,
+Car:12046,Car,07:38:28.409,10.85,-37.16,4.4,2.0,scene edge,Car 11954,
+Pedestrian:106449,Pedestrian,07:39:04.309,-17.85,17.26,39.8,8.94,ID switch / fragmentation,,Pedestrian 106597
+Cyclist:10458,Cyclist,07:39:05.909,-19.35,17.81,40.8,8.25,"occluded, no recovery",Truck 2176,Pedestrian 106739
+Pedestrian:106454,Pedestrian,07:38:37.409,-17.53,16.84,12.1,8.94,overlap with other object,,Pedestrian 106554
+Car:12050,Car,07:38:35.109,-35.15,21.39,9.2,2.0,scene edge,,
+Car:12047,Car,07:38:41.309,-32.35,-20.56,15.3,0.0,scene edge,Car 12057,
+Motorcycle:7995,Motorcycle,07:38:36.409,-26.82,-8.19,10.2,4.0,scene edge,Van 9766,Pedestrian 106558
+Pedestrian:106452,Pedestrian,07:38:28.509,6.93,5.65,1.2,0.0,scene edge,,
+Cyclist:10460,Cyclist,07:38:36.809,-18.78,-28.19,9.3,2.0,scene edge,,
+Motorcycle:7998,Motorcycle,07:38:54.509,-12.7,-21.55,26.7,4.47,overlap with other object,,Cyclist 10497
+Pedestrian:106493,Pedestrian,07:38:55.309,-32.33,0.77,27.4,4.0,scene edge,Car 12074,
+Cyclist:10464,Cyclist,07:38:35.409,-28.68,-5.97,5.8,4.47,"occluded, no recovery",Car 11958,Pedestrian 106526
+Pedestrian:106497,Pedestrian,07:38:31.009,13.3,-13.33,1.1,2.0,scene edge,,
+Car:12052,Car,07:38:35.609,-3.23,-4.01,5.6,10.77,ID switch / fragmentation,,
+Truck:2176,Truck,07:39:09.409,-25.76,12.87,39.0,8.94,"occluded, no recovery",Truck 2182,
+Cyclist:10468,Cyclist,07:38:35.709,-19.65,19.14,3.7,6.32,"interior, unexplained",,
+Pedestrian:106507,Pedestrian,07:38:35.409,0.82,10.39,2.5,2.0,scene edge,,
+Pedestrian:106515,Pedestrian,07:38:34.209,13.03,-13.37,1.1,2.0,scene edge,,
+Pedestrian:106531,Pedestrian,07:38:34.509,-12.11,19.47,0.9,7.21,"interior, unexplained",,
+Motorcycle:8006,Motorcycle,07:38:36.209,-14.74,17.19,2.4,10.0,overlap with other object,,Cyclist 10476
+Car:12055,Car,07:38:45.309,-36.94,23.68,11.1,2.0,scene edge,,
+Motorcycle:8008,Motorcycle,07:38:41.109,-16.57,18.49,6.6,7.21,ID switch / fragmentation,,Pedestrian 106612
+Pedestrian:106524,Pedestrian,07:38:38.909,-20.65,19.1,4.4,6.0,ID switch / fragmentation,,
+Pedestrian:106526,Pedestrian,07:38:35.709,-28.67,-6.01,0.9,2.83,scene edge,Car 11958,Motorcycle 7998
+Van:9766,Van,07:38:38.309,-14.88,7.56,2.5,14.0,ID switch / fragmentation,,
+Pedestrian:106563,Pedestrian,07:39:06.209,-18.35,19.79,30.2,6.32,"occluded, no recovery",Truck 2176,
+Cyclist:10476,Cyclist,07:38:47.909,-14.56,17.43,11.8,10.0,overlap with other object,,Pedestrian 106629
+Car:12057,Car,07:38:43.409,-34.95,-23.21,7.3,0.0,scene edge,,
+Pedestrian:106558,Pedestrian,07:38:52.309,-26.75,-8.21,16.1,4.0,scene edge,,
+Van:9770,Van,07:39:52.309,-9.32,-17.29,75.6,10.0,ID switch / fragmentation,,
+Pedestrian:106554,Pedestrian,07:38:38.809,-17.82,16.83,2.1,8.94,ID switch / fragmentation,,Pedestrian 106449
+Pedestrian:106573,Pedestrian,07:39:04.409,-14.04,26.21,27.7,2.83,scene edge,Truck 2176,
+Pedestrian:106567,Pedestrian,07:38:39.909,13.04,-13.36,2.5,2.0,scene edge,,
+Car:12060,Car,07:38:47.809,-37.28,24.22,9.8,2.0,scene edge,,
+Pedestrian:106574,Pedestrian,07:38:43.609,0.82,10.43,5.6,2.0,scene edge,,
+Car:12062,Car,07:38:41.609,-36.79,24.17,2.7,2.0,scene edge,,
+Pedestrian:106597,Pedestrian,07:39:05.609,-17.22,16.88,26.7,8.94,"occluded, no recovery",Truck 2176,Pedestrian 106785
+Cyclist:10480,Cyclist,07:39:11.209,-18.76,-28.18,31.8,2.0,scene edge,,
+Car:12064,Car,07:38:48.909,-36.39,22.76,9.2,2.0,scene edge,,
+Pedestrian:106602,Pedestrian,07:39:02.209,-16.58,17.42,22.5,8.94,ID switch / fragmentation,,Pedestrian 106700
+Pedestrian:106615,Pedestrian,07:38:41.609,-19.35,17.5,1.2,8.25,ID switch / fragmentation,,Cyclist 10458
+Motorcycle:8014,Motorcycle,07:38:45.609,-26.84,-8.16,5.1,4.0,scene edge,,Pedestrian 106558
+Pedestrian:106612,Pedestrian,07:39:05.509,-16.26,18.45,25.0,7.21,"occluded, no recovery",Truck 2176,
+Car:12066,Car,07:40:24.009,-32.12,-21.98,103.3,0.0,scene edge,Car 12240,
+Pedestrian:106598,Pedestrian,07:38:43.109,-24.31,8.82,2.4,10.2,"interior, unexplained",,
+Cyclist:10481,Cyclist,07:38:42.409,-16.45,18.44,1.1,7.21,overlap with other object,,Pedestrian 106612
+Pedestrian:106625,Pedestrian,07:38:56.209,-32.02,-1.37,14.7,4.47,ID switch / fragmentation,Car 12074,
+Cyclist:10484,Cyclist,07:38:43.409,-28.0,-6.93,1.3,2.83,scene edge,Car 12060,Motorcycle 7998
+Pedestrian:106618,Pedestrian,07:38:50.009,-20.67,19.12,7.5,6.0,ID switch / fragmentation,,
+Pedestrian:106617,Pedestrian,07:38:49.409,-16.81,17.15,6.7,8.94,overlap with other object,,Pedestrian 106602
+Pedestrian:106629,Pedestrian,07:38:52.009,-14.43,17.45,8.8,10.0,overlap with other object,,Cyclist 10492
+Car:12069,Car,07:40:17.009,10.31,-27.32,93.6,8.49,"interior, unexplained",,
+Pedestrian:106631,Pedestrian,07:38:51.209,-26.65,-7.17,7.8,4.47,overlap with other object,,Pedestrian 106558
+Pedestrian:106626,Pedestrian,07:38:44.709,13.35,-13.29,0.9,2.0,scene edge,,
+Motorcycle:8024,Motorcycle,07:38:45.409,-1.12,2.04,0.9,2.83,scene edge,,
+Pedestrian:106630,Pedestrian,07:38:45.609,-19.11,17.75,1.0,8.25,overlap with other object,,Cyclist 10458
+Car:12068,Car,07:38:46.709,2.6,-35.34,1.8,2.0,scene edge,,
+Pedestrian:106634,Pedestrian,07:38:48.909,13.39,-13.34,3.8,2.0,scene edge,,
+Pedestrian:106640,Pedestrian,07:38:57.109,0.83,10.75,10.5,2.0,scene edge,,
+Pedestrian:106646,Pedestrian,07:38:56.909,0.26,1.53,9.4,4.0,scene edge,,
+Pedestrian:106648,Pedestrian,07:38:58.209,-19.17,17.62,9.4,8.25,overlap with other object,,Cyclist 10458
+Car:12071,Car,07:38:59.209,-26.48,-17.42,9.6,2.0,scene edge,,
+Pedestrian:106663,Pedestrian,07:39:05.709,-11.78,16.63,15.4,7.21,"occluded, no recovery",Truck 2176,
+Cyclist:10492,Cyclist,07:38:54.509,-14.54,17.41,3.5,10.0,overlap with other object,,Pedestrian 106684
+Pedestrian:106664,Pedestrian,07:38:54.609,-20.74,19.11,3.3,6.0,"interior, unexplained",,
+Motorcycle:8036,Motorcycle,07:39:07.009,-1.16,1.78,14.5,4.47,"interior, unexplained",,
+Motorcycle:8038,Motorcycle,07:38:59.609,-9.83,-24.49,6.7,4.47,overlap with other object,,Cyclist 10513
+Car:12074,Car,07:39:05.109,-29.61,-22.39,11.9,2.0,scene edge,Car 12093,
+Cyclist:10497,Cyclist,07:38:58.209,7.6,-37.98,4.8,2.0,scene edge,Car 12066,
+Car:12075,Car,07:39:01.809,10.4,-35.1,8.3,4.0,scene edge,Car 12066,
+Cyclist:10501,Cyclist,07:38:56.209,-15.24,-22.92,2.5,2.0,scene edge,,
+Pedestrian:106684,Pedestrian,07:39:06.009,-14.52,17.45,11.7,10.0,"occluded, no recovery",Truck 2176,
+Pedestrian:106690,Pedestrian,07:39:05.709,-14.78,20.34,11.0,7.21,"occluded, no recovery",Truck 2176,
+Van:9782,Van,07:39:00.509,-5.33,-18.07,5.2,11.31,"occluded, no recovery",Car 12086,Car 12086
+Pedestrian:106693,Pedestrian,07:39:00.209,-8.56,-30.94,4.7,2.0,scene edge,Van 9782,
+Cyclist:10507,Cyclist,07:39:00.209,-14.55,17.36,3.0,10.0,overlap with other object,,Pedestrian 106684
+Pedestrian:106700,Pedestrian,07:39:06.309,-16.47,17.17,8.7,8.94,"occluded, no recovery",Truck 2176,
+Car:12083,Car,07:39:00.109,-23.0,-1.0,2.3,11.31,"interior, unexplained",,
+Pedestrian:106696,Pedestrian,07:38:59.309,-9.28,21.42,1.5,2.83,scene edge,,
+Motorcycle:8040,Motorcycle,07:39:01.409,-30.18,-7.8,3.5,2.0,scene edge,,
+Pedestrian:106694,Pedestrian,07:39:01.509,13.36,-13.01,3.6,2.0,scene edge,,
+Pedestrian:106717,Pedestrian,07:39:34.709,-26.53,4.89,36.7,8.0,ID switch / fragmentation,,
+Pedestrian:106720,Pedestrian,07:39:01.009,-31.6,-1.14,2.9,6.32,"occluded, no recovery",Car 12089,Motorcycle 8048
+Cyclist:10509,Cyclist,07:39:00.909,-13.53,18.3,2.5,7.21,"occluded, no recovery",Car 12009,
+Cyclist:10513,Cyclist,07:39:03.709,5.9,-36.7,4.6,0.0,scene edge,,
+Pedestrian:106706,Pedestrian,07:39:01.809,-24.3,8.83,2.3,10.2,"interior, unexplained",,
+Pedestrian:106726,Pedestrian,07:39:15.009,0.83,10.41,15.3,2.0,scene edge,,
+Cyclist:10514,Cyclist,07:39:05.409,-13.19,21.15,5.5,6.32,"occluded, no recovery",Truck 2176,
+Car:12086,Car,07:39:02.709,4.55,-28.07,2.7,7.21,"interior, unexplained",,
+Car:12088,Car,07:39:08.409,10.12,-33.83,8.1,4.47,"occluded, no recovery",Car 12066,
+Pedestrian:106730,Pedestrian,07:40:04.909,-8.53,-30.94,64.5,2.0,scene edge,Van 9827,
+Car:12089,Car,07:39:03.209,-26.96,-3.47,2.7,7.21,"interior, unexplained",,
+Car:12090,Car,07:39:07.909,10.87,-39.27,7.3,0.0,scene edge,Car 12066,
+Motorcycle:8048,Motorcycle,07:39:03.609,-31.83,-1.18,2.9,6.32,"occluded, no recovery",Car 12093,Pedestrian 106762
+Pedestrian:106746,Pedestrian,07:39:05.709,-13.49,19.01,4.7,7.21,"occluded, no recovery",Truck 2176,
+Pedestrian:106729,Pedestrian,07:39:02.209,0.25,1.52,0.9,4.0,scene edge,,
+Car:12092,Car,07:39:10.609,-30.06,-23.94,9.1,0.0,scene edge,,
+Pedestrian:106739,Pedestrian,07:39:06.509,-19.1,17.85,4.6,8.25,"occluded, no recovery",Truck 2176,
+Car:12093,Car,07:39:10.509,9.66,-37.28,8.5,2.0,scene edge,Car 12066,
+Pedestrian:106761,Pedestrian,07:39:05.309,-14.34,24.64,2.8,4.47,"occluded, no recovery",Truck 2176,Pedestrian 106794
+Pedestrian:106759,Pedestrian,07:39:05.409,-20.76,19.12,2.3,6.0,"occluded, no recovery",Truck 2176,
+Pedestrian:106762,Pedestrian,07:39:30.109,-31.59,-1.09,26.8,6.32,ID switch / fragmentation,Car 12140,
+Car:12096,Car,07:39:07.609,-28.12,-21.46,4.2,2.0,scene edge,,
+Motorcycle:8059,Motorcycle,07:39:11.209,16.35,-38.74,7.7,0.0,scene edge,Car 12069,
+Pedestrian:106765,Pedestrian,07:39:04.909,-16.81,17.13,1.3,8.94,"occluded, no recovery",Truck 2176,Pedestrian 106700
+Pedestrian:106779,Pedestrian,07:39:07.709,0.22,1.54,3.7,4.0,scene edge,,
+Pedestrian:106785,Pedestrian,07:39:05.609,-17.54,17.45,0.9,8.94,"occluded, no recovery",Truck 2176,Pedestrian 106597
+Car:12099,Car,07:39:14.009,15.86,-38.8,8.7,2.0,scene edge,Car 12120,
+Pedestrian:106794,Pedestrian,07:39:07.009,-14.23,24.62,1.7,4.47,ID switch / fragmentation,,
+Pedestrian:106812,Pedestrian,07:39:08.409,-14.37,24.61,1.3,4.47,ID switch / fragmentation,,
+Car:12106,Car,07:39:16.809,15.43,-39.58,9.2,2.0,scene edge,Car 12069,
+Pedestrian:106791,Pedestrian,07:39:15.809,-24.59,8.76,7.9,10.2,"interior, unexplained",,
+Car:12107,Car,07:39:13.909,-28.3,-21.5,5.8,2.0,scene edge,,
+Pedestrian:106825,Pedestrian,07:39:33.609,-11.33,21.75,25.5,4.47,overlap with other object,,Cyclist 10606
+Car:12108,Car,07:39:15.809,-29.17,-23.66,7.5,2.0,scene edge,,
+Pedestrian:106829,Pedestrian,07:39:34.109,-14.28,26.16,25.7,2.83,scene edge,,
+Cyclist:10536,Cyclist,07:39:43.809,-28.65,3.37,35.3,6.32,overlap with other object,,Motorcycle 8161
+Pedestrian:106830,Pedestrian,07:40:42.609,-14.23,24.84,94.1,4.47,overlap with other object,,Pedestrian 107675
+Pedestrian:106831,Pedestrian,07:40:02.509,3.54,-0.38,53.7,4.47,ID switch / fragmentation,,
+Truck:2182,Truck,07:39:12.609,-38.03,22.93,3.7,0.0,scene edge,,
+Pedestrian:106833,Pedestrian,07:39:35.409,-17.29,18.57,26.5,7.21,ID switch / fragmentation,,
+Pedestrian:106832,Pedestrian,07:39:19.309,-13.09,19.38,10.3,7.21,ID switch / fragmentation,,Cyclist 10566
+Pedestrian:106837,Pedestrian,07:39:33.609,-15.85,18.16,24.3,8.49,overlap with other object,,Pedestrian 106839
+Car:12109,Car,07:39:18.709,16.37,-38.97,9.3,0.0,scene edge,Car 12069,
+Pedestrian:106836,Pedestrian,07:39:17.409,-14.36,17.49,8.0,10.0,overlap with other object,,Cyclist 10546
+Pedestrian:106838,Pedestrian,07:39:33.309,-18.52,19.45,23.8,6.32,"occluded, no recovery",Car 11997,
+Pedestrian:106839,Pedestrian,07:39:34.609,-16.66,17.56,25.1,8.94,"interior, unexplained",,
+Pedestrian:106842,Pedestrian,07:39:42.909,-31.19,3.11,33.2,4.47,ID switch / fragmentation,,
+Cyclist:10548,Cyclist,07:39:36.209,-31.76,3.87,26.1,4.47,"interior, unexplained",,
+Pedestrian:106851,Pedestrian,07:39:32.809,-17.78,17.17,22.5,8.94,"occluded, no recovery",Car 11997,Pedestrian 106871
+Pedestrian:106853,Pedestrian,07:39:36.409,-35.87,-2.87,26.1,2.83,scene edge,,
+Pedestrian:106854,Pedestrian,07:39:16.809,-20.37,19.1,6.1,6.0,ID switch / fragmentation,,
+Pedestrian:106848,Pedestrian,07:39:12.609,-16.83,16.96,1.6,8.94,ID switch / fragmentation,,Pedestrian 106844
+Pedestrian:106844,Pedestrian,07:39:12.709,-16.84,17.16,1.5,8.94,overlap with other object,,Pedestrian 106839
+Motorcycle:8074,Motorcycle,07:39:19.809,14.96,-37.97,8.3,2.0,scene edge,Car 12132,
+Cyclist:10551,Cyclist,07:39:50.609,-5.05,3.81,38.8,5.66,"interior, unexplained",,
+Van:9798,Van,07:39:12.909,10.96,-23.41,1.0,10.0,ID switch / fragmentation,,
+Pedestrian:106841,Pedestrian,07:39:15.409,0.23,1.53,3.5,4.0,scene edge,,
+Cyclist:10546,Cyclist,07:39:32.909,-14.62,17.3,20.2,10.0,ID switch / fragmentation,Car 11997,
+Car:12116,Car,07:39:17.909,-27.43,-21.89,5.2,2.0,scene edge,Car 12124,
+Pedestrian:106861,Pedestrian,07:39:27.209,-17.18,17.24,14.5,8.94,overlap with other object,,Pedestrian 106851
+Car:12118,Car,07:39:21.609,15.82,-39.53,8.6,2.0,scene edge,Car 12069,
+Cyclist:10550,Cyclist,07:39:14.209,-10.46,23.61,1.1,4.0,scene edge,,Pedestrian 106825
+Van:9801,Van,07:40:27.309,-35.29,23.92,73.9,2.0,scene edge,Car 12249,Car 12249
+Car:12120,Car,07:39:15.409,7.69,-20.25,1.6,11.31,"interior, unexplained",,
+Car:12123,Car,07:39:20.309,-28.67,-22.88,5.6,2.0,scene edge,,
+Car:12124,Car,07:39:23.409,14.18,-39.79,8.6,2.0,scene edge,Car 12069,
+Pedestrian:106862,Pedestrian,07:39:15.809,-19.17,17.63,1.0,8.25,overlap with other object,,Cyclist 10548
+Pedestrian:106871,Pedestrian,07:39:34.609,-17.75,16.09,19.6,8.94,ID switch / fragmentation,,
+Car:12125,Car,07:39:29.809,11.37,-19.17,13.9,7.21,overlap with other object,,Van 9801
+Car:12127,Car,07:40:28.909,-36.95,22.79,72.5,2.0,scene edge,Bus 572,
+Motorcycle:8088,Motorcycle,07:39:42.709,-1.11,1.97,25.8,4.47,"interior, unexplained",,
+Cyclist:10559,Cyclist,07:39:21.708,-18.8,-28.08,4.1,2.0,scene edge,Car 12135,
+Car:12133,Car,07:39:22.409,-26.95,-21.55,4.7,2.0,scene edge,Car 12138,
+Car:12135,Car,07:39:25.609,9.09,-35.33,7.7,4.0,scene edge,Car 12066,
+Pedestrian:106877,Pedestrian,07:39:21.409,0.83,10.44,3.3,2.0,scene edge,,
+Pedestrian:106893,Pedestrian,07:39:19.709,-20.74,19.45,1.5,6.0,ID switch / fragmentation,,
+Cyclist:10566,Cyclist,07:39:41.209,-24.1,7.11,22.5,10.0,ID switch / fragmentation,,
+Cyclist:10568,Cyclist,07:39:20.409,-10.45,23.58,1.3,4.0,scene edge,,Pedestrian 106825
+Pedestrian:106901,Pedestrian,07:39:21.609,-19.13,17.74,2.4,8.25,overlap with other object,,Cyclist 10548
+Car:12132,Car,07:39:20.409,8.72,-21.03,0.9,10.0,"interior, unexplained",,
+Car:12137,Car,07:39:34.009,-28.96,-22.01,14.4,2.0,scene edge,,
+Car:12138,Car,07:39:27.709,11.87,-34.59,8.1,4.0,scene edge,Car 12069,
+Pedestrian:106903,Pedestrian,07:39:23.409,-14.51,17.45,3.1,10.0,overlap with other object,,Cyclist 10546
+Car:12134,Car,07:39:21.409,2.59,-34.76,1.0,2.0,scene edge,,
+Pedestrian:106914,Pedestrian,07:39:32.309,-20.65,19.11,11.1,6.0,"interior, unexplained",,
+Car:12139,Car,07:39:30.309,15.36,-39.28,8.9,2.0,scene edge,Car 12069,
+Car:12140,Car,07:39:35.609,-29.71,-22.14,14.0,2.0,scene edge,Car 11997,
+Pedestrian:106917,Pedestrian,07:39:23.609,-24.53,8.81,1.0,10.2,"interior, unexplained",,
+Pedestrian:106910,Pedestrian,07:39:28.309,13.05,-13.0,5.6,2.0,scene edge,,
+Cyclist:10581,Cyclist,07:39:26.209,-11.68,24.32,3.1,4.0,scene edge,,Motorcycle 8098
+Van:9806,Van,07:39:24.809,13.83,-26.47,1.2,7.21,"occluded, no recovery",Car 12125,Car 12127
+Car:12143,Car,07:39:32.409,15.96,-38.84,8.7,2.0,scene edge,Car 12069,
+Motorcycle:8098,Motorcycle,07:39:26.809,-11.43,24.15,2.7,4.0,scene edge,,Pedestrian 106943
+Cyclist:10582,Cyclist,07:39:35.509,-18.75,-28.13,11.4,2.0,scene edge,,
+Car:12141,Car,07:39:27.109,8.86,-21.28,3.0,10.0,"interior, unexplained",,
+Pedestrian:106940,Pedestrian,07:39:28.210,-17.09,27.29,2.9,2.0,scene edge,,
+Car:12144,Car,07:39:34.309,15.71,-38.92,8.6,2.0,scene edge,Car 12069,
+Car:12145,Car,07:40:24.309,8.92,1.07,58.5,0.0,scene edge,,
+Pedestrian:106943,Pedestrian,07:39:28.210,-11.43,24.19,2.0,4.0,scene edge,,
+Pedestrian:106950,Pedestrian,07:39:36.909,-14.95,20.34,10.7,7.21,ID switch / fragmentation,,
+Car:12146,Car,07:39:27.809,-31.82,3.82,1.0,4.47,ID switch / fragmentation,,
+Car:12149,Car,07:39:29.809,-32.4,4.0,1.9,2.83,scene edge,,
+Car:12150,Car,07:39:36.709,15.15,-38.04,8.7,2.0,scene edge,Car 12069,
+Cyclist:10593,Cyclist,07:39:46.009,-31.36,0.75,17.7,5.66,overlap with other object,,Motorcycle 8165
+Pedestrian:106947,Pedestrian,07:39:30.109,0.84,10.75,1.8,2.0,scene edge,,
+Pedestrian:106969,Pedestrian,07:39:31.009,-19.89,24.83,2.1,2.0,scene edge,,
+Pedestrian:106967,Pedestrian,07:39:32.309,-16.82,17.13,2.8,8.94,overlap with other object,,Pedestrian 106871
+Car:12153,Car,07:39:37.009,-29.42,-23.29,7.1,2.0,scene edge,,
+Pedestrian:106973,Pedestrian,07:39:31.609,-14.37,17.51,1.7,10.0,overlap with other object,,Cyclist 10546
+Motorcycle:8116,Motorcycle,07:39:33.009,-31.85,-1.2,2.7,6.32,overlap with other object,,Pedestrian 106987
+Pedestrian:106975,Pedestrian,07:39:37.309,-24.49,8.82,6.8,10.2,overlap with other object,,Pedestrian 106842
+Pedestrian:106987,Pedestrian,07:39:37.209,-26.36,2.87,6.0,8.25,"interior, unexplained",,
+Car:12155,Car,07:39:45.309,-33.49,10.15,14.0,4.0,scene edge,,
+Pedestrian:106997,Pedestrian,07:40:20.909,-22.29,21.32,48.7,4.0,scene edge,,
+Pedestrian:106994,Pedestrian,07:39:34.809,-12.2,22.22,1.9,6.0,overlap with other object,,Cyclist 10593
+Cyclist:10604,Cyclist,07:39:37.009,-31.82,1.83,4.0,5.66,"interior, unexplained",,
+Motorcycle:8126,Motorcycle,07:39:34.209,-15.66,16.38,1.1,10.0,ID switch / fragmentation,,
+Cyclist:10603,Cyclist,07:39:39.109,-33.55,1.44,5.8,4.0,scene edge,,
+Cyclist:10606,Cyclist,07:39:42.209,-23.4,6.35,8.7,12.0,"interior, unexplained",,
+Car:12154,Car,07:39:34.709,11.19,-19.16,1.0,7.21,overlap with other object,,Van 9801
+Cyclist:10610,Cyclist,07:39:40.209,-24.43,7.81,5.9,10.0,ID switch / fragmentation,,
+Pedestrian:107026,Pedestrian,07:39:37.909,-24.87,10.45,3.1,10.0,ID switch / fragmentation,,Cyclist 10608
+Pedestrian:107031,Pedestrian,07:39:41.809,-25.31,8.42,7.0,10.2,overlap with other object,,Cyclist 10622
+Pedestrian:107035,Pedestrian,07:39:36.309,-21.14,8.77,1.2,14.14,ID switch / fragmentation,,
+Cyclist:10608,Cyclist,07:39:40.709,-29.99,5.84,5.3,6.0,overlap with other object,,Pedestrian 107120
+Cyclist:10615,Cyclist,07:39:37.309,-21.6,11.71,1.9,13.42,ID switch / fragmentation,,Motorcycle 8136
+Pedestrian:107042,Pedestrian,07:40:19.009,-20.75,19.11,43.4,6.0,overlap with other object,,Pedestrian 106997
+Pedestrian:107044,Pedestrian,07:40:24.209,-14.33,26.13,48.3,2.83,scene edge,,
+Pedestrian:107023,Pedestrian,07:39:37.708,13.09,-13.01,1.5,2.0,scene edge,,
+Pedestrian:107055,Pedestrian,07:39:53.009,-35.73,-1.83,16.6,2.83,scene edge,,
+Motorcycle:8136,Motorcycle,07:39:39.909,-26.78,7.63,3.0,8.0,"interior, unexplained",,
+Pedestrian:107066,Pedestrian,07:39:38.709,-18.2,18.68,1.5,6.32,ID switch / fragmentation,,
+Motorcycle:8142,Motorcycle,07:39:39.109,-22.55,7.45,1.7,12.0,ID switch / fragmentation,,
+Cyclist:10624,Cyclist,07:39:45.809,-18.75,-28.11,8.0,2.0,scene edge,,
+Pedestrian:107089,Pedestrian,07:39:40.609,-14.11,19.52,2.6,8.49,"interior, unexplained",,
+Pedestrian:107098,Pedestrian,07:39:46.709,-8.65,34.46,8.5,0.0,scene edge,Car 12171,
+Cyclist:10622,Cyclist,07:39:45.509,-29.85,4.8,7.1,6.0,overlap with other object,,Motorcycle 8159
+Car:12162,Car,07:40:04.709,11.31,-19.16,25.9,7.21,overlap with other object,,Van 9801
+Motorcycle:8150,Motorcycle,07:39:40.009,-38.08,-2.74,1.0,0.0,scene edge,,
+Car:12166,Car,07:39:56.609,-31.68,12.55,17.1,4.47,ID switch / fragmentation,,
+Pedestrian:107117,Pedestrian,07:39:48.309,-32.93,0.12,8.8,4.0,scene edge,,
+Cyclist:10630,Cyclist,07:39:45.409,-8.05,27.5,5.7,2.0,scene edge,,
+Pedestrian:107120,Pedestrian,07:39:41.709,-32.01,4.02,1.8,2.0,scene edge,,
+Pedestrian:107133,Pedestrian,07:39:42.309,-31.81,3.47,1.7,4.47,"interior, unexplained",,
+Pedestrian:107135,Pedestrian,07:39:58.808,-7.36,-30.97,18.1,2.83,scene edge,Car 12194,
+Pedestrian:107126,Pedestrian,07:39:48.909,13.37,-13.37,7.8,2.0,scene edge,,
+Pedestrian:107168,Pedestrian,07:39:43.609,-36.99,-0.33,1.8,2.0,scene edge,,
+Cyclist:10638,Cyclist,07:39:43.909,-31.3,-2.53,1.8,4.47,"interior, unexplained",,
+Cyclist:10637,Cyclist,07:39:43.209,-29.97,1.06,0.9,7.21,ID switch / fragmentation,,
+Cyclist:10640,Cyclist,07:39:44.409,-30.66,-1.07,1.5,6.32,"interior, unexplained",,
+Car:12169,Car,07:39:43.909,2.25,-34.89,0.9,2.0,scene edge,,
+Car:12171,Car,07:41:27.108,-34.91,23.19,104.1,2.0,scene edge,,
+Motorcycle:8158,Motorcycle,07:39:45.609,-37.0,-4.09,2.2,0.0,scene edge,,
+Pedestrian:107204,Pedestrian,07:39:45.709,-35.92,4.71,2.3,0.0,scene edge,,
+Motorcycle:8161,Motorcycle,07:39:46.009,-37.29,-2.35,2.3,2.0,scene edge,,
+Motorcycle:8159,Motorcycle,07:39:47.109,-31.69,2.96,3.0,4.47,"interior, unexplained",,
+Motorcycle:8165,Motorcycle,07:39:47.709,-37.95,-2.65,2.2,2.0,scene edge,,
+Cyclist:10649,Cyclist,07:41:50.309,-15.71,16.49,124.0,10.0,ID switch / fragmentation,,
+Bus:572,Bus,07:40:33.709,-35.64,24.69,46.8,0.0,scene edge,,
+Pedestrian:107291,Pedestrian,07:39:48.509,-9.44,31.61,1.4,0.0,scene edge,Car 12171,
+Cyclist:10650,Cyclist,07:39:50.309,-6.42,-31.23,1.6,2.83,scene edge,,Pedestrian 107135
+Cyclist:10651,Cyclist,07:39:50.409,-18.79,-28.2,0.9,2.0,scene edge,,
+Car:12178,Car,07:39:56.109,-33.36,9.92,6.6,2.83,scene edge,Truck 2184,
+Car:12180,Car,07:39:55.509,9.43,-38.61,5.2,0.0,scene edge,Car 12066,
+Motorcycle:8174,Motorcycle,07:39:53.709,-7.22,21.49,2.8,2.0,scene edge,Car 12171,
+Cyclist:10653,Cyclist,07:39:55.409,-31.83,25.87,3.7,0.0,scene edge,,
+Pedestrian:107310,Pedestrian,07:40:08.809,0.5,1.78,17.1,4.0,scene edge,,
+Truck:2184,Truck,07:39:56.909,-22.22,12.79,4.5,10.77,"interior, unexplained",,
+Pedestrian:107334,Pedestrian,07:40:13.209,22.89,-24.79,20.0,2.0,scene edge,,
+Car:12184,Car,07:39:59.509,7.87,-32.97,6.1,4.47,"occluded, no recovery",Car 12066,
+Car:12186,Car,07:40:01.711,-36.99,24.37,7.6,2.0,scene edge,,
+Cyclist:10657,Cyclist,07:39:57.309,-6.56,-30.82,3.1,2.83,scene edge,,Pedestrian 107135
+Pedestrian:107345,Pedestrian,07:40:02.109,-17.35,18.47,7.9,7.21,ID switch / fragmentation,,
+Cyclist:10656,Cyclist,07:39:56.409,8.84,-26.26,2.1,10.0,"interior, unexplained",,
+Pedestrian:107340,Pedestrian,07:40:01.409,13.05,-13.3,6.4,2.0,scene edge,,
+Motorcycle:8183,Motorcycle,07:40:01.809,-7.31,21.28,5.2,2.0,scene edge,Car 12171,
+Van:9822,Van,07:39:58.909,-37.84,24.12,2.2,2.0,scene edge,,
+Car:12190,Car,07:40:03.609,-36.24,23.27,6.9,2.0,scene edge,,
+Car:12194,Car,07:40:08.709,-34.96,23.42,11.7,2.0,scene edge,,
+Cyclist:10660,Cyclist,07:39:59.109,-18.82,-28.16,2.0,2.0,scene edge,Car 12199,
+Car:12198,Car,07:40:29.009,-32.28,13.06,31.3,2.83,scene edge,Bus 572,
+Car:12199,Car,07:40:05.409,-37.28,24.48,7.2,2.0,scene edge,Car 12194,
+Car:12192,Car,07:40:00.009,8.75,-21.07,0.9,10.0,"interior, unexplained",,
+Car:12200,Car,07:40:05.909,13.74,-37.69,6.8,2.0,scene edge,Car 12069,
+Cyclist:10664,Cyclist,07:40:01.711,-6.85,-31.0,1.7,2.83,scene edge,,
+Car:12205,Car,07:40:07.309,-37.26,24.51,7.0,2.0,scene edge,Car 12194,
+Car:12207,Car,07:40:07.609,14.6,-38.04,6.7,2.0,scene edge,Car 12069,
+Cyclist:10666,Cyclist,07:40:04.409,-18.4,-27.8,2.7,2.0,scene edge,Car 12212,
+Car:12208,Car,07:40:10.209,-35.96,22.08,8.3,2.0,scene edge,Van 9827,
+Pedestrian:107372,Pedestrian,07:40:07.409,13.14,-13.02,5.2,2.0,scene edge,,
+Pedestrian:107380,Pedestrian,07:40:03.409,-18.23,18.17,1.1,6.32,ID switch / fragmentation,,
+Van:9827,Van,07:40:13.309,-36.02,24.82,10.2,2.0,scene edge,,
+Car:12212,Car,07:40:10.709,-30.98,18.78,7.0,2.83,scene edge,Van 9827,
+Pedestrian:107389,Pedestrian,07:42:02.909,-35.86,1.71,119.2,2.0,scene edge,,
+Pedestrian:107390,Pedestrian,07:40:06.209,-31.03,-0.15,2.4,6.32,"interior, unexplained",,
+Pedestrian:107392,Pedestrian,07:40:22.409,24.38,-26.54,18.5,0.0,scene edge,Car 12145,
+Pedestrian:107393,Pedestrian,07:40:15.209,-6.87,-31.07,11.3,2.83,scene edge,,Cyclist 10676
+Pedestrian:107396,Pedestrian,07:40:26.809,-2.65,-0.24,22.4,7.21,"interior, unexplained",,
+Motorcycle:8193,Motorcycle,07:40:13.409,-31.93,-0.56,7.3,6.32,"occluded, no recovery",Car 12222,Pedestrian 107411
+Cyclist:10675,Cyclist,07:40:12.609,-18.53,-27.92,5.9,2.0,scene edge,Car 12229,
+Pedestrian:107410,Pedestrian,07:40:28.009,-8.56,-30.77,21.1,2.0,scene edge,,Cyclist 10716
+Car:12215,Car,07:40:15.009,11.33,-19.16,7.7,7.21,overlap with other object,,Van 9801
+Car:12217,Car,07:40:12.809,9.61,-35.23,5.0,4.0,scene edge,Car 12066,
+Pedestrian:107411,Pedestrian,07:40:30.809,-32.02,-0.75,22.4,4.47,"occluded, no recovery",Car 12246,Motorcycle 8232
+Cyclist:10676,Cyclist,07:40:28.009,-6.98,-30.69,19.4,2.83,scene edge,,Cyclist 10716
+Car:12218,Car,07:40:13.909,-33.44,10.09,4.6,4.0,scene edge,Car 12222,
+Car:12222,Car,07:40:17.609,-36.96,23.48,8.3,2.0,scene edge,,
+Motorcycle:8197,Motorcycle,07:40:11.609,-7.28,21.35,2.1,2.0,scene edge,Car 12171,
+Pedestrian:107420,Pedestrian,07:40:17.609,0.19,1.58,7.7,4.0,scene edge,,
+Motorcycle:8202,Motorcycle,07:40:12.009,-1.14,1.91,1.9,4.47,"interior, unexplained",,
+Pedestrian:107416,Pedestrian,07:40:11.809,-24.6,8.76,1.3,10.2,"interior, unexplained",,
+Pedestrian:107424,Pedestrian,07:40:14.509,13.32,-13.28,4.0,2.0,scene edge,,Pedestrian 107435
+Cyclist:10682,Cyclist,07:40:18.109,-32.11,-0.75,6.8,4.47,ID switch / fragmentation,,Pedestrian 107411
+Car:12229,Car,07:40:19.009,-36.36,23.31,6.7,2.0,scene edge,,
+Pedestrian:107435,Pedestrian,07:40:17.809,13.09,-13.01,4.0,2.0,scene edge,,
+Pedestrian:107438,Pedestrian,07:40:17.509,-24.57,8.81,2.5,10.2,"interior, unexplained",,
+Cyclist:10693,Cyclist,07:40:35.809,-16.15,17.82,20.3,8.94,ID switch / fragmentation,,
+Cyclist:10691,Cyclist,07:41:23.209,-18.76,-28.16,67.6,2.0,scene edge,Car 12342,
+Motorcycle:8213,Motorcycle,07:40:50.809,-1.11,1.93,34.8,4.47,"interior, unexplained",,
+Cyclist:10692,Cyclist,07:40:21.009,22.74,-24.89,5.0,2.0,scene edge,,Pedestrian 107392
+Pedestrian:107434,Pedestrian,07:40:17.409,-9.42,21.42,1.2,2.83,scene edge,,
+Pedestrian:107446,Pedestrian,07:40:19.909,-6.93,-30.95,3.5,2.83,scene edge,Van 9801,Cyclist 10676
+Car:12233,Car,07:40:20.909,-33.48,10.13,3.7,4.0,scene edge,,
+Pedestrian:107450,Pedestrian,07:41:52.109,-12.53,19.91,94.4,7.21,"interior, unexplained",,
+Motorcycle:8214,Motorcycle,07:40:36.709,-3.37,-30.16,18.2,4.0,scene edge,,Cyclist 10759
+Pedestrian:107460,Pedestrian,07:40:20.709,-15.04,19.59,2.1,8.49,ID switch / fragmentation,,
+Cyclist:10698,Cyclist,07:40:19.709,-13.56,19.48,1.0,7.21,ID switch / fragmentation,,
+Car:12238,Car,07:40:27.709,-19.06,7.02,8.9,16.0,"occluded, no recovery",Bus 572,
+Car:12240,Car,07:40:26.309,-31.54,-21.66,7.5,0.0,scene edge,Bus 572,
+Pedestrian:107465,Pedestrian,07:40:23.609,-14.43,21.07,4.6,7.21,ID switch / fragmentation,,
+Cyclist:10702,Cyclist,07:40:24.409,-13.47,20.53,4.3,6.32,overlap with other object,,Pedestrian 107513
+Van:9836,Van,07:40:25.909,-36.45,23.14,5.7,2.0,scene edge,Car 12249,
+Truck:2190,Truck,07:40:21.409,14.39,-22.71,0.9,7.21,"occluded, no recovery",Bus 572,
+Cyclist:10707,Cyclist,07:40:23.209,-14.8,18.96,2.1,8.49,ID switch / fragmentation,,Pedestrian 107492
+Cyclist:10703,Cyclist,07:40:25.409,-32.23,-0.76,4.2,4.47,ID switch / fragmentation,,Pedestrian 107411
+Pedestrian:107492,Pedestrian,07:40:45.409,-15.02,19.76,24.1,8.49,overlap with other object,,Cyclist 10799
+Pedestrian:107468,Pedestrian,07:40:22.809,0.18,1.56,1.4,4.0,scene edge,,
+Cyclist:10709,Cyclist,07:40:26.309,-13.34,22.41,4.6,6.0,ID switch / fragmentation,,Pedestrian 107542
+Pedestrian:107509,Pedestrian,07:40:24.809,-27.61,23.21,2.8,2.0,scene edge,,
+Pedestrian:107488,Pedestrian,07:40:24.409,13.07,-13.3,2.3,2.0,scene edge,,
+Pedestrian:107494,Pedestrian,07:40:27.909,-7.23,-30.7,5.3,2.83,scene edge,,Cyclist 10676
+Pedestrian:107517,Pedestrian,07:40:47.009,-14.35,19.41,23.7,8.49,ID switch / fragmentation,,Cyclist 10799
+Car:12245,Car,07:40:38.209,16.25,-38.96,14.8,0.0,scene edge,,
+Pedestrian:107513,Pedestrian,07:41:30.909,-13.62,20.39,67.3,6.32,ID switch / fragmentation,,
+Cyclist:10712,Cyclist,07:40:25.609,-14.89,20.06,1.9,7.21,overlap with other object,,Pedestrian 107492
+Pedestrian:107508,Pedestrian,07:40:34.109,-16.16,17.76,10.4,8.94,overlap with other object,,Cyclist 10693
+Motorcycle:8225,Motorcycle,07:40:24.709,-7.27,21.35,0.9,2.0,scene edge,Car 12171,
+Car:12246,Car,07:40:36.109,-34.9,24.55,12.3,0.0,scene edge,,
+Pedestrian:107529,Pedestrian,07:40:25.609,-20.83,19.41,1.2,6.0,ID switch / fragmentation,,
+Motorcycle:8233,Motorcycle,07:40:27.609,-11.9,21.22,2.8,4.47,overlap with other object,,Pedestrian 107565
+Pedestrian:107537,Pedestrian,07:40:27.009,-12.49,20.93,1.9,6.32,ID switch / fragmentation,,Cyclist 10723
+Pedestrian:107540,Pedestrian,07:41:52.209,-15.26,19.94,87.1,8.49,ID switch / fragmentation,,
+Pedestrian:107531,Pedestrian,07:40:30.909,0.2,1.57,5.4,4.0,scene edge,,
+Pedestrian:107542,Pedestrian,07:41:13.709,-12.63,21.96,48.2,6.32,ID switch / fragmentation,,Pedestrian 107953
+Motorcycle:8232,Motorcycle,07:40:35.609,-31.88,-0.47,10.0,6.32,"occluded, no recovery",Car 12260,Pedestrian 107612
+Pedestrian:107524,Pedestrian,07:40:26.709,13.04,-13.32,1.1,2.0,scene edge,,
+Cyclist:10716,Cyclist,07:40:31.109,-8.84,-29.83,5.3,2.83,scene edge,,
+Car:12249,Car,07:40:27.409,-35.81,24.08,1.5,0.0,scene edge,,
+Pedestrian:107546,Pedestrian,07:41:40.709,-20.44,19.14,74.3,6.0,"interior, unexplained",,
+Cyclist:10723,Cyclist,07:40:27.409,-12.15,21.45,0.9,6.32,overlap with other object,,Motorcycle 8233
+Car:12251,Car,07:40:27.809,30.91,27.29,1.2,2.0,scene edge,,
+Pedestrian:107553,Pedestrian,07:40:47.409,-11.44,21.63,20.6,4.47,ID switch / fragmentation,,Cyclist 10782
+Van:9841,Van,07:40:28.809,-36.7,22.51,1.8,2.0,scene edge,Bus 572,Car 12127
+Pedestrian:107565,Pedestrian,07:40:41.009,-12.11,21.97,13.6,6.32,overlap with other object,,Pedestrian 107553
+Pedestrian:107555,Pedestrian,07:40:28.509,-9.43,21.46,0.9,2.83,scene edge,,
+Pedestrian:107559,Pedestrian,07:40:33.009,13.1,-13.02,3.3,2.0,scene edge,,
+Pedestrian:107579,Pedestrian,07:43:56.409,-2.64,-0.24,206.4,7.21,"interior, unexplained",,
+Car:12254,Car,07:41:05.609,-32.72,13.7,34.8,2.83,scene edge,Bus 587,
+Pedestrian:107570,Pedestrian,07:40:32.909,0.83,10.44,1.8,2.0,scene edge,,
+Car:12253,Car,07:40:38.209,2.6,-34.84,6.9,2.0,scene edge,Car 12255,Cyclist 10759
+Cyclist:10738,Cyclist,07:40:33.609,-32.04,-0.75,2.0,4.47,"occluded, no recovery",Car 12255,Motorcycle 8232
+Car:12255,Car,07:40:40.709,15.23,-37.21,8.6,2.0,scene edge,,
+Pedestrian:107597,Pedestrian,07:40:35.509,-13.64,-24.64,3.3,2.0,scene edge,,
+Car:12257,Car,07:40:37.409,-26.03,-20.1,5.0,2.0,scene edge,,
+Pedestrian:107599,Pedestrian,07:42:10.609,-8.57,-30.69,98.1,2.0,scene edge,Van 9897,
+Pedestrian:107605,Pedestrian,07:40:34.709,-1.97,-31.89,2.0,4.47,overlap with other object,,Cyclist 10754
+Pedestrian:107603,Pedestrian,07:40:37.709,0.21,1.52,4.2,4.0,scene edge,,
+Cyclist:10754,Cyclist,07:40:38.109,-5.42,-29.66,3.9,5.66,"occluded, no recovery",Car 12259,Motorcycle 8244
+Pedestrian:107614,Pedestrian,07:41:16.409,-35.18,3.03,42.2,2.0,scene edge,Car 12332,
+Cyclist:10759,Cyclist,07:40:39.009,6.62,-37.19,4.6,2.0,scene edge,Car 12255,
+Car:12259,Car,07:40:41.609,12.76,-35.91,7.1,2.0,scene edge,,
+Pedestrian:107612,Pedestrian,07:40:36.809,-32.04,-0.72,2.2,4.47,"interior, unexplained",,
+Car:12260,Car,07:40:40.109,-27.57,-21.07,5.0,2.0,scene edge,,
+Cyclist:10767,Cyclist,07:40:39.209,-4.1,-31.91,3.7,4.47,overlap with other object,,Pedestrian 107635
+Motorcycle:8244,Motorcycle,07:40:40.209,-8.33,-28.67,4.0,2.83,scene edge,,
+Cyclist:10762,Cyclist,07:40:39.609,-14.55,19.43,3.4,8.49,overlap with other object,,Pedestrian 107517
+Pedestrian:107626,Pedestrian,07:40:42.909,-16.23,17.56,6.7,8.94,"interior, unexplained",,
+Car:12262,Car,07:40:42.409,-28.28,-23.22,5.9,2.0,scene edge,,
+Pedestrian:107641,Pedestrian,07:40:47.209,-26.05,-13.97,10.3,2.0,scene edge,Car 12273,
+Cyclist:10771,Cyclist,07:40:41.909,-4.82,-31.43,4.7,4.47,ID switch / fragmentation,,Pedestrian 107669
+Car:12263,Car,07:40:44.509,7.69,-37.47,7.0,2.0,scene edge,Car 12266,
+Pedestrian:107622,Pedestrian,07:40:46.808,13.02,-13.31,9.2,2.0,scene edge,,
+Pedestrian:107635,Pedestrian,07:40:42.709,-7.74,-28.81,5.1,4.47,overlap with other object,,Cyclist 10797
+Cyclist:10774,Cyclist,07:40:38.809,-6.66,-30.18,1.0,2.83,scene edge,,Motorcycle 8244
+Pedestrian:107654,Pedestrian,07:40:47.909,-0.17,2.39,10.0,2.83,scene edge,,Pedestrian 107709
+Cyclist:10772,Cyclist,07:40:40.609,-32.27,-0.77,2.2,4.47,"occluded, no recovery",Car 12265,
+Cyclist:10783,Cyclist,07:42:00.209,-26.57,6.74,81.7,8.0,"interior, unexplained",,
+Cyclist:10775,Cyclist,07:40:40.909,-16.07,17.82,2.3,8.94,overlap with other object,,Pedestrian 107626
+Pedestrian:107627,Pedestrian,07:40:39.909,-9.41,21.44,1.3,2.83,scene edge,,
+Car:12265,Car,07:40:44.209,-21.92,-7.94,5.1,10.0,ID switch / fragmentation,,
+Car:12266,Car,07:40:46.309,15.05,-38.01,7.0,2.0,scene edge,,
+Pedestrian:107670,Pedestrian,07:40:42.909,-8.14,-30.04,3.6,2.0,scene edge,Car 12266,Pedestrian 107599
+Pedestrian:107668,Pedestrian,07:41:51.509,-9.88,23.5,72.0,2.0,scene edge,,
+Pedestrian:107669,Pedestrian,07:40:43.409,-6.24,-30.54,3.7,2.83,scene edge,Car 12266,Cyclist 10820
+Cyclist:10795,Cyclist,07:40:48.609,-15.97,-20.94,8.3,2.83,scene edge,,Pedestrian 107614
+Cyclist:10782,Cyclist,07:41:28.509,-10.71,20.73,48.1,4.47,"interior, unexplained",,
+Pedestrian:107674,Pedestrian,07:40:47.509,-32.05,-0.78,6.8,4.47,"interior, unexplained",,
+Cyclist:10798,Cyclist,07:40:43.609,-11.72,-25.61,2.8,2.83,scene edge,,Cyclist 10795
+Car:12267,Car,07:40:42.109,2.54,-34.85,1.0,2.0,scene edge,,
+Pedestrian:107675,Pedestrian,07:40:49.009,-14.27,24.59,7.6,4.47,ID switch / fragmentation,,
+Van:9848,Van,07:40:49.409,16.92,-40.46,7.9,0.0,scene edge,,
+Cyclist:10800,Cyclist,07:40:48.609,-15.39,-21.81,6.4,2.83,scene edge,,Pedestrian 107614
+Cyclist:10797,Cyclist,07:40:50.309,-15.87,-21.99,7.9,2.83,scene edge,,Motorcycle 8268
+Pedestrian:107679,Pedestrian,07:40:43.909,0.2,1.55,1.0,4.0,scene edge,,Pedestrian 107654
+Cyclist:10816,Cyclist,07:40:46.109,-11.88,-25.74,3.1,2.83,scene edge,,Cyclist 10797
+Cyclist:10799,Cyclist,07:40:55.009,-14.54,19.17,11.8,8.49,ID switch / fragmentation,,Pedestrian 107760
+Cyclist:10813,Cyclist,07:41:01.309,-16.07,17.8,18.1,8.94,"interior, unexplained",,
+Cyclist:10820,Cyclist,07:40:48.509,-11.68,-24.7,5.2,2.83,scene edge,,Cyclist 10838
+Pedestrian:107696,Pedestrian,07:40:48.609,-16.85,-18.96,5.2,4.0,scene edge,,
+Car:12271,Car,07:40:52.009,16.13,-39.06,8.2,0.0,scene edge,Car 12285,
+Car:12272,Car,07:40:52.409,-29.61,-23.44,8.5,2.0,scene edge,,
+Cyclist:10804,Cyclist,07:40:46.409,-12.48,21.99,1.6,6.32,ID switch / fragmentation,,Pedestrian 107542
+Cyclist:10824,Cyclist,07:40:47.909,-15.46,-20.44,3.1,2.83,scene edge,,Pedestrian 107715
+Car:12273,Car,07:40:49.509,-29.81,-24.28,4.7,2.0,scene edge,,
+Car:12274,Car,07:40:47.109,-30.94,0.56,1.7,5.66,ID switch / fragmentation,Car 12276,
+Car:12276,Car,07:40:53.509,15.56,-38.43,7.9,2.0,scene edge,,
+Cyclist:10831,Cyclist,07:40:52.409,-14.26,21.14,5.5,7.21,overlap with other object,,Pedestrian 107540
+Pedestrian:107715,Pedestrian,07:40:54.409,-21.8,-14.32,7.1,4.47,ID switch / fragmentation,,Cyclist 10860
+Car:12279,Car,07:41:04.709,-27.28,-20.66,17.3,2.0,scene edge,,
+Cyclist:10840,Cyclist,07:40:49.909,-32.33,-0.75,2.3,4.47,"occluded, no recovery",Car 12279,
+Pedestrian:107709,Pedestrian,07:40:54.809,0.2,1.55,7.1,4.0,scene edge,,Pedestrian 107778
+Pedestrian:107721,Pedestrian,07:40:58.709,-35.67,-1.27,10.9,2.83,scene edge,Car 12280,
+Cyclist:10838,Cyclist,07:40:54.309,-17.91,-19.82,6.1,4.0,scene edge,,
+Pedestrian:107706,Pedestrian,07:40:55.909,-16.24,17.81,7.3,8.94,overlap with other object,,Cyclist 10813
+Pedestrian:107730,Pedestrian,07:40:53.709,-21.52,-15.7,5.0,4.47,"occluded, no recovery",Car 12284,Pedestrian 107715
+Car:12283,Car,07:40:56.809,14.84,-38.03,8.0,2.0,scene edge,Car 12291,
+Pedestrian:107716,Pedestrian,07:40:49.809,13.11,-13.01,0.9,2.0,scene edge,,
+Pedestrian:107739,Pedestrian,07:41:19.109,-14.29,24.66,30.0,4.47,ID switch / fragmentation,,
+Pedestrian:107717,Pedestrian,07:40:52.209,-12.47,21.98,3.0,6.32,overlap with other object,,Pedestrian 107542
+Motorcycle:8268,Motorcycle,07:40:57.309,-23.58,-15.39,7.7,4.0,scene edge,,
+Car:12280,Car,07:41:07.709,-28.66,-22.86,18.0,2.0,scene edge,,
+Cyclist:10844,Cyclist,07:40:50.909,-12.9,21.98,0.9,6.32,ID switch / fragmentation,,Pedestrian 107542
+Pedestrian:107743,Pedestrian,07:41:01.909,-32.04,-0.72,11.9,4.47,ID switch / fragmentation,,
+Pedestrian:107733,Pedestrian,07:40:55.909,-9.17,21.46,5.7,2.83,scene edge,,
+Pedestrian:107747,Pedestrian,07:41:04.209,-31.75,-5.05,14.0,2.83,scene edge,Bus 587,Motorcycle 8298
+Car:12284,Car,07:40:58.609,15.99,-39.02,8.3,2.0,scene edge,Car 12297,
+Car:12285,Car,07:40:56.809,-38.63,27.08,6.0,0.0,scene edge,,
+Cyclist:10845,Cyclist,07:40:52.109,-14.84,19.79,0.9,8.49,overlap with other object,,Cyclist 10799
+Pedestrian:107760,Pedestrian,07:41:46.509,-14.64,19.15,55.0,8.49,ID switch / fragmentation,,Cyclist 11013
+Pedestrian:107761,Pedestrian,07:41:27.909,-15.23,19.79,36.3,8.49,overlap with other object,,Cyclist 10966
+Car:12282,Car,07:40:55.309,2.47,-34.84,3.3,2.0,scene edge,Car 12288,
+Cyclist:10854,Cyclist,07:40:54.209,-32.24,-0.77,1.4,4.47,"occluded, no recovery",Car 12280,Pedestrian 107743
+Van:9853,Van,07:40:56.809,-8.91,-14.13,3.8,11.31,"interior, unexplained",,
+Car:12288,Car,07:41:00.908,-38.09,24.98,7.3,0.0,scene edge,,
+Cyclist:10860,Cyclist,07:40:58.109,-25.87,-11.14,4.3,4.47,"occluded, no recovery",Car 12290,Pedestrian 107806
+Pedestrian:107778,Pedestrian,07:40:55.909,-0.08,2.39,1.7,2.83,scene edge,,
+Motorcycle:8280,Motorcycle,07:41:09.509,-33.34,-2.99,14.9,4.0,scene edge,,
+Cyclist:10859,Cyclist,07:40:56.809,-15.24,19.56,2.1,8.49,overlap with other object,,Pedestrian 107761
+Cyclist:10850,Cyclist,07:40:59.309,-11.92,19.44,4.5,5.66,overlap with other object,,Pedestrian 107450
+Car:12287,Car,07:40:56.809,-35.83,-3.01,1.9,2.83,scene edge,Car 12290,
+Car:12291,Car,07:41:03.209,-37.31,25.51,7.7,2.0,scene edge,,
+Car:12290,Car,07:41:03.609,15.98,-39.41,7.9,2.0,scene edge,,
+Car:12289,Car,07:40:58.209,-30.85,3.1,2.4,4.47,overlap with other object,,Van 9860
+Car:12292,Car,07:41:59.209,15.77,-38.76,63.3,2.0,scene edge,Car 12398,
+Motorcycle:8284,Motorcycle,07:41:15.709,-1.11,1.95,19.6,4.47,ID switch / fragmentation,,
+Pedestrian:107792,Pedestrian,07:41:03.209,-29.54,-5.32,7.0,4.47,"occluded, no recovery",Car 12280,Pedestrian 107806
+Cyclist:10870,Cyclist,07:41:00.908,-14.55,19.36,4.2,8.49,overlap with other object,,Pedestrian 107760
+Pedestrian:107805,Pedestrian,07:41:30.109,-34.54,-0.09,33.2,2.83,scene edge,,
+Car:12296,Car,07:41:05.409,15.92,-38.82,8.3,2.0,scene edge,,
+Cyclist:10873,Cyclist,07:40:58.309,-24.06,-14.26,0.9,2.0,scene edge,Car 12290,
+Van:9860,Van,07:41:00.309,-30.44,2.73,2.8,4.47,ID switch / fragmentation,,
+Pedestrian:107806,Pedestrian,07:41:03.309,-30.1,-5.65,5.7,2.83,scene edge,Car 12280,
+Cyclist:10867,Cyclist,07:41:01.609,-12.58,21.96,3.9,6.32,overlap with other object,,Pedestrian 107542
+Car:12297,Car,07:41:05.109,-37.29,23.97,7.3,2.0,scene edge,,
+Van:9858,Van,07:40:58.809,-10.62,-12.51,0.9,11.66,overlap with other object,,Car 12290
+Motorcycle:8288,Motorcycle,07:41:06.209,-31.02,-6.26,7.8,2.0,scene edge,Van 9862,Pedestrian 107878
+Van:9861,Van,07:41:01.109,14.18,-37.46,2.2,2.0,scene edge,,
+Pedestrian:107800,Pedestrian,07:41:02.709,0.18,1.58,3.8,4.0,scene edge,,
+Pedestrian:107820,Pedestrian,07:41:05.709,-6.69,-28.5,6.7,4.47,"occluded, no recovery",Car 12302,
+Car:12299,Car,07:41:07.309,14.82,-38.25,8.2,2.0,scene edge,,
+Cyclist:10877,Cyclist,07:41:05.509,-14.6,19.32,6.0,8.49,overlap with other object,,Pedestrian 107760
+Van:9859,Van,07:41:05.409,-15.8,-17.89,5.2,6.32,"interior, unexplained",,
+Pedestrian:107812,Pedestrian,07:41:48.509,-9.21,21.46,48.3,2.83,scene edge,,
+Car:12300,Car,07:41:05.509,-24.92,-2.79,5.1,8.49,"interior, unexplained",,
+Bus:587,Bus,07:41:08.009,-30.63,19.28,7.0,2.83,scene edge,,
+Car:12302,Car,07:41:09.109,15.79,-38.78,8.0,2.0,scene edge,,
+Pedestrian:107826,Pedestrian,07:41:04.209,-29.29,-8.0,3.0,2.0,scene edge,Bus 587,Motorcycle 8288
+Pedestrian:107816,Pedestrian,07:41:04.009,13.33,-12.7,2.3,2.0,scene edge,,
+Pedestrian:107847,Pedestrian,07:41:03.509,-33.71,-0.62,1.5,4.47,"occluded, no recovery",Van 9862,
+Van:9862,Van,07:41:08.309,-22.55,-13.16,6.0,4.47,"occluded, no recovery",Van 9863,
+Cyclist:10888,Cyclist,07:41:03.509,-31.97,-0.72,0.9,6.32,"occluded, no recovery",Van 9862,
+Car:12307,Car,07:41:28.409,-34.58,20.87,25.5,2.0,scene edge,,
+Pedestrian:107851,Pedestrian,07:41:10.109,-11.17,21.73,7.0,4.47,overlap with other object,,Cyclist 10782
+Pedestrian:107857,Pedestrian,07:41:06.409,-31.33,-7.07,3.1,2.0,scene edge,Van 9862,
+Motorcycle:8298,Motorcycle,07:41:05.609,-31.95,-4.02,2.1,2.83,scene edge,Van 9862,
+Pedestrian:107852,Pedestrian,07:41:15.309,-16.4,17.81,11.8,8.94,overlap with other object,,Cyclist 10929
+Car:12308,Car,07:41:06.409,-29.19,1.86,2.8,7.21,ID switch / fragmentation,Van 9863,
+Car:12309,Car,07:41:04.809,-21.11,-1.81,1.2,12.81,ID switch / fragmentation,Bus 587,
+Pedestrian:107860,Pedestrian,07:41:04.509,-32.03,-0.77,0.9,4.47,"occluded, no recovery",Bus 587,
+Cyclist:10889,Cyclist,07:41:09.409,-14.48,19.36,5.6,8.49,overlap with other object,,Pedestrian 107760
+Car:12311,Car,07:42:01.409,12.56,-38.3,57.3,0.0,scene edge,Car 12383,
+Cyclist:10891,Cyclist,07:41:07.709,-12.04,21.6,3.5,6.32,overlap with other object,,Cyclist 10782
+Pedestrian:107871,Pedestrian,07:41:06.309,0.18,1.6,0.9,4.0,scene edge,,
+Pedestrian:107878,Pedestrian,07:41:07.609,-32.35,-5.99,2.1,2.0,scene edge,,
+Van:9863,Van,07:41:13.709,15.76,-39.87,8.0,2.0,scene edge,,
+Car:12314,Car,07:41:11.509,12.46,-37.95,5.5,2.0,scene edge,,
+Cyclist:10899,Cyclist,07:41:15.009,-15.37,-18.78,8.7,4.47,"occluded, no recovery",Car 12327,Pedestrian 107935
+Car:12312,Car,07:41:11.709,2.56,-34.77,5.3,2.0,scene edge,,
+Car:12315,Car,07:41:09.409,-36.25,-1.62,2.8,2.0,scene edge,,
+Cyclist:10898,Cyclist,07:41:10.009,-14.91,-21.54,3.2,2.83,scene edge,,Pedestrian 107805
+Cyclist:10895,Cyclist,07:41:15.608,-10.69,20.15,8.5,4.47,ID switch / fragmentation,,
+Pedestrian:107887,Pedestrian,07:41:08.509,-32.01,-0.69,1.4,4.47,ID switch / fragmentation,Car 12318,
+Car:12318,Car,07:41:15.409,11.71,-38.96,8.1,0.0,scene edge,,
+Car:12319,Car,07:41:23.309,11.58,-0.5,15.9,2.0,scene edge,,
+Car:12317,Car,07:41:10.509,-29.34,-24.09,2.9,2.0,scene edge,Car 12318,
+Car:12321,Car,07:41:12.809,-29.6,-23.86,5.2,2.0,scene edge,Car 12324,
+Cyclist:10905,Cyclist,07:41:10.209,-16.22,17.93,1.8,8.94,ID switch / fragmentation,,Pedestrian 107852
+Pedestrian:107913,Pedestrian,07:41:13.609,-35.41,-0.92,5.2,2.83,scene edge,,
+Pedestrian:107883,Pedestrian,07:41:21.609,13.1,-12.99,13.1,2.0,scene edge,Car 12319,
+Cyclist:10912,Cyclist,07:41:10.909,-32.1,-0.72,2.3,4.47,"occluded, no recovery",Van 9869,Pedestrian 107929
+Pedestrian:107898,Pedestrian,07:41:11.509,0.83,10.42,2.9,2.0,scene edge,,
+Car:12323,Car,07:41:15.109,-30.0,-24.9,6.1,2.0,scene edge,,
+Motorcycle:8305,Motorcycle,07:41:10.709,-32.51,-3.98,1.1,4.0,scene edge,Car 12323,
+Van:9869,Van,07:41:14.209,-7.95,-15.02,4.6,12.81,overlap with other object,,Car 12324
+Pedestrian:107911,Pedestrian,07:41:11.609,-35.0,-1.97,2.0,2.83,scene edge,,Pedestrian 107928
+Pedestrian:107928,Pedestrian,07:41:11.609,-34.04,-1.93,1.7,2.83,scene edge,,Pedestrian 107614
+Pedestrian:107929,Pedestrian,07:41:16.409,-32.04,-0.72,6.0,4.47,"interior, unexplained",,
+Pedestrian:107935,Pedestrian,07:41:37.709,-35.39,-3.32,26.6,2.83,scene edge,,
+Car:12324,Car,07:41:16.309,3.45,-26.77,5.1,8.25,"interior, unexplained",,
+Car:12327,Car,07:41:19.009,8.83,-39.01,7.4,0.0,scene edge,,
+Pedestrian:107934,Pedestrian,07:41:13.609,-33.3,-0.45,1.9,4.47,"interior, unexplained",,
+Cyclist:10923,Cyclist,07:41:12.809,-14.28,21.14,0.9,7.21,overlap with other object,,Pedestrian 107540
+Pedestrian:107936,Pedestrian,07:41:14.809,-34.74,-0.43,2.9,2.83,scene edge,Car 12330,
+Cyclist:10917,Cyclist,07:41:19.709,-15.23,19.91,7.7,8.49,ID switch / fragmentation,,Pedestrian 107761
+Cyclist:10921,Cyclist,07:41:13.209,-13.36,20.6,0.9,6.32,overlap with other object,,Pedestrian 107513
+Cyclist:10929,Cyclist,07:41:19.709,-16.24,17.93,7.2,8.94,"interior, unexplained",,
+Pedestrian:107953,Pedestrian,07:41:52.009,-12.91,21.56,38.7,6.32,"interior, unexplained",,
+Cyclist:10933,Cyclist,07:41:15.209,-32.09,-0.73,1.0,4.47,ID switch / fragmentation,Car 12330,Pedestrian 107929
+Car:12330,Car,07:41:27.609,-26.62,-18.93,13.4,2.83,scene edge,,
+Pedestrian:107945,Pedestrian,07:41:18.809,-11.78,21.63,3.9,4.47,overlap with other object,,Cyclist 10782
+Cyclist:10940,Cyclist,07:41:20.309,-14.57,19.32,5.1,8.49,ID switch / fragmentation,,Pedestrian 107760
+Cyclist:10939,Cyclist,07:41:16.809,-13.34,20.47,0.9,6.32,ID switch / fragmentation,,Pedestrian 107513
+Pedestrian:107959,Pedestrian,07:41:17.009,0.83,10.7,1.1,2.0,scene edge,,
+Car:12332,Car,07:41:29.209,-25.07,-17.21,12.8,2.83,scene edge,Car 12356,
+Motorcycle:8314,Motorcycle,07:41:30.709,-32.1,-0.84,14.2,4.47,ID switch / fragmentation,Car 12361,
+Motorcycle:8316,Motorcycle,07:41:35.309,-1.16,2.03,18.3,2.83,scene edge,,
+Car:12335,Car,07:41:23.409,13.84,-39.31,5.5,0.0,scene edge,,
+Car:12336,Car,07:41:26.009,10.37,-0.84,7.8,2.0,scene edge,,
+Car:12338,Car,07:41:25.209,16.59,-39.99,6.8,0.0,scene edge,,
+Cyclist:10942,Cyclist,07:41:19.809,-12.01,19.44,1.1,7.21,overlap with other object,,Pedestrian 107450
+Motorcycle:8319,Motorcycle,07:41:20.309,-21.45,-14.91,1.4,4.47,"occluded, no recovery",Car 12319,Pedestrian 107935
+Car:12339,Car,07:42:01.909,10.98,-39.7,42.8,0.0,scene edge,Car 12383,
+Pedestrian:108016,Pedestrian,07:41:24.709,-32.05,-0.72,5.4,4.47,"occluded, no recovery",Car 12346,Motorcycle 8314
+Motorcycle:8321,Motorcycle,07:41:31.509,-28.62,-23.69,11.9,2.0,scene edge,,
+Cyclist:10946,Cyclist,07:41:21.709,-12.7,22.03,2.1,6.0,"occluded, no recovery",Car 12171,Pedestrian 107953
+Car:12341,Car,07:41:27.809,11.46,0.18,7.6,0.0,scene edge,,
+Car:12342,Car,07:41:27.309,16.52,-39.78,7.0,0.0,scene edge,,
+Cyclist:10949,Cyclist,07:41:21.809,-14.24,21.12,0.9,7.21,"occluded, no recovery",Car 12171,Pedestrian 107540
+Pedestrian:108012,Pedestrian,07:41:24.909,-12.33,21.97,3.5,6.32,ID switch / fragmentation,,Pedestrian 107953
+Cyclist:10953,Cyclist,07:41:22.909,-14.81,19.78,0.9,8.49,ID switch / fragmentation,,Pedestrian 107761
+Pedestrian:108031,Pedestrian,07:41:25.609,-16.25,17.75,3.6,8.94,overlap with other object,,Cyclist 10960
+Car:12346,Car,07:41:29.209,9.88,-1.24,6.7,2.0,scene edge,,
+Pedestrian:108029,Pedestrian,07:41:23.609,-20.46,19.08,0.9,6.0,overlap with other object,,Pedestrian 107546
+Car:12345,Car,07:41:29.209,13.64,-39.13,6.1,0.0,scene edge,,
+Cyclist:10960,Cyclist,07:41:34.409,-16.18,18.02,10.3,7.21,ID switch / fragmentation,,Pedestrian 108058
+Van:9879,Van,07:42:44.709,-36.24,24.04,80.3,2.0,scene edge,,
+Pedestrian:108047,Pedestrian,07:43:00.709,-35.85,-2.81,96.2,2.83,scene edge,Car 12497,
+Car:12350,Car,07:41:32.109,9.4,-0.62,7.4,2.0,scene edge,,
+Car:12351,Car,07:41:26.609,34.1,30.45,1.7,0.0,scene edge,,
+Cyclist:10963,Cyclist,07:41:28.509,-14.2,19.06,3.4,8.49,overlap with other object,,Pedestrian 107760
+Pedestrian:108036,Pedestrian,07:41:33.809,13.07,-13.02,8.7,2.0,scene edge,,
+Cyclist:10959,Cyclist,07:41:28.909,-12.64,22.03,3.6,6.0,overlap with other object,,Pedestrian 107953
+Pedestrian:108050,Pedestrian,07:42:15.809,3.64,-0.33,50.0,4.47,ID switch / fragmentation,,
+Cyclist:10968,Cyclist,07:41:27.009,-32.11,-0.73,0.9,4.47,"occluded, no recovery",Car 12350,Motorcycle 8314
+Cyclist:10966,Cyclist,07:41:31.909,-14.56,19.27,5.6,8.49,overlap with other object,,Pedestrian 107760
+Cyclist:10964,Cyclist,07:43:09.509,-18.74,-28.15,103.1,2.0,scene edge,,
+Pedestrian:108041,Pedestrian,07:41:27.709,-24.28,8.81,0.9,10.2,"interior, unexplained",,
+Car:12355,Car,07:41:33.609,9.5,-0.19,6.6,2.0,scene edge,,
+Cyclist:10969,Cyclist,07:41:29.509,-14.22,21.11,2.4,7.21,ID switch / fragmentation,,Pedestrian 107540
+Car:12349,Car,07:41:30.209,2.2,-34.86,2.9,2.0,scene edge,Car 12350,
+Car:12356,Car,07:41:34.808,9.85,-39.97,7.5,0.0,scene edge,,
+Pedestrian:108060,Pedestrian,07:41:32.309,-11.47,21.6,4.8,4.47,overlap with other object,,Cyclist 10997
+Car:12358,Car,07:41:33.209,-26.47,-21.02,4.6,2.0,scene edge,Car 12361,
+Pedestrian:108054,Pedestrian,07:41:30.109,-32.08,-0.75,1.5,4.47,overlap with other object,,Motorcycle 8314
+Car:12361,Car,07:41:36.109,10.34,-0.94,7.0,2.0,scene edge,,
+Car:12360,Car,07:41:30.409,-25.73,-14.71,0.9,2.0,scene edge,Car 12355,
+Pedestrian:108066,Pedestrian,07:41:33.209,0.2,1.54,3.1,4.0,scene edge,,
+Car:12363,Car,07:41:36.009,-28.04,-23.39,5.8,2.0,scene edge,,
+Pedestrian:108058,Pedestrian,07:41:46.609,-16.24,17.77,15.9,8.94,ID switch / fragmentation,,Cyclist 11019
+Cyclist:10993,Cyclist,07:41:31.809,-32.05,-0.72,0.9,4.47,ID switch / fragmentation,Car 12363,
+Motorcycle:8332,Motorcycle,07:41:32.309,-31.58,-5.94,1.2,2.83,scene edge,Car 12363,Pedestrian 107935
+Cyclist:10995,Cyclist,07:41:35.709,-12.26,21.71,4.6,6.32,overlap with other object,,Pedestrian 108100
+Pedestrian:108079,Pedestrian,07:41:32.709,-13.74,20.35,1.6,6.32,ID switch / fragmentation,,
+Pedestrian:108081,Pedestrian,07:41:32.309,-35.36,3.04,1.1,2.0,scene edge,,
+Car:12364,Car,07:41:37.009,16.04,-38.78,5.7,0.0,scene edge,,
+Pedestrian:108078,Pedestrian,07:41:41.309,-15.26,19.78,9.8,8.49,overlap with other object,,Cyclist 11013
+Cyclist:10997,Cyclist,07:41:51.309,-12.18,20.65,19.7,6.32,ID switch / fragmentation,Car 12292,Pedestrian 107450
+Car:12369,Car,07:41:37.909,-28.89,-22.68,5.3,2.0,scene edge,,
+Motorcycle:8336,Motorcycle,07:41:37.209,-32.05,-0.54,4.2,4.47,ID switch / fragmentation,,
+Pedestrian:108094,Pedestrian,07:41:50.809,-13.69,20.26,17.7,6.32,ID switch / fragmentation,Car 12292,
+Car:12374,Car,07:41:40.209,13.69,-37.82,6.3,2.0,scene edge,,
+Cyclist:11006,Cyclist,07:41:35.209,-33.86,-4.12,0.9,2.0,scene edge,,Pedestrian 107935
+Cyclist:11011,Cyclist,07:41:35.809,-32.3,-0.74,1.3,4.47,overlap with other object,,Motorcycle 8336
+Car:12376,Car,07:41:36.309,33.93,30.26,1.8,0.0,scene edge,,
+Cyclist:11013,Cyclist,07:41:56.209,-24.66,7.21,21.4,10.0,ID switch / fragmentation,,Pedestrian 108313
+Pedestrian:108097,Pedestrian,07:41:35.709,-33.26,-0.2,0.9,4.47,"interior, unexplained",,
+Pedestrian:108103,Pedestrian,07:41:39.709,0.18,1.57,4.8,4.0,scene edge,,
+Pedestrian:108100,Pedestrian,07:41:40.009,-12.41,21.97,4.9,6.32,overlap with other object,,Cyclist 11016
+Cyclist:11014,Cyclist,07:41:42.709,-13.98,20.75,7.1,6.32,ID switch / fragmentation,,Pedestrian 108094
+Cyclist:11016,Cyclist,07:41:43.108,-12.24,21.74,7.4,6.32,overlap with other object,,Cyclist 11032
+Car:12379,Car,07:41:37.709,34.29,30.51,1.7,0.0,scene edge,,
+Car:12380,Car,07:41:40.409,-30.1,-24.83,3.8,0.0,scene edge,,
+Car:12382,Car,07:41:42.009,-26.65,-21.86,4.8,2.0,scene edge,,
+Cyclist:11020,Cyclist,07:41:38.409,-32.12,-0.67,1.1,4.47,ID switch / fragmentation,Car 12382,
+Pedestrian:108120,Pedestrian,07:41:41.509,-21.91,21.15,3.4,4.0,scene edge,,
+Car:12383,Car,07:42:39.109,-31.9,-20.25,60.9,0.0,scene edge,Van 9879,
+Motorcycle:8345,Motorcycle,07:41:45.809,-32.14,-0.77,7.2,4.47,overlap with other object,,Pedestrian 108140
+Cyclist:11022,Cyclist,07:41:43.609,-18.69,24.08,4.8,2.0,scene edge,,Pedestrian 108155
+Pedestrian:108124,Pedestrian,07:41:41.509,-16.87,26.22,2.6,2.0,scene edge,,Cyclist 11022
+Cyclist:11019,Cyclist,07:41:49.209,-16.26,17.83,10.1,8.94,overlap with other object,,Pedestrian 108190
+Car:12384,Car,07:41:40.109,33.52,29.71,0.9,2.0,scene edge,,
+Car:12385,Car,07:41:40.609,2.69,-35.31,1.0,2.0,scene edge,,
+Car:12386,Car,07:41:44.409,-29.76,-24.74,4.6,2.0,scene edge,,
+Cyclist:11030,Cyclist,07:41:50.309,-19.99,20.82,10.2,4.47,overlap with other object,,Pedestrian 108183
+Pedestrian:108144,Pedestrian,07:41:42.409,-12.49,24.98,0.9,5.66,ID switch / fragmentation,,Cyclist 10783
+Cyclist:11028,Cyclist,07:41:43.009,-32.14,-0.75,1.3,4.47,"occluded, no recovery",Car 12388,Pedestrian 108140
+Pedestrian:108149,Pedestrian,07:41:45.209,-22.2,20.79,3.4,4.0,scene edge,,
+Car:12388,Car,07:41:49.409,-30.56,-24.48,7.5,0.0,scene edge,,
+Motorcycle:8350,Motorcycle,07:41:58.909,-1.14,1.85,16.9,4.47,ID switch / fragmentation,,
+Pedestrian:108131,Pedestrian,07:41:50.709,0.82,10.44,8.7,2.0,scene edge,,
+Cyclist:11032,Cyclist,07:41:48.110,-12.55,22.09,5.6,6.0,overlap with other object,,Pedestrian 107953
+Pedestrian:108136,Pedestrian,07:41:47.709,0.19,1.54,5.2,4.0,scene edge,,
+Pedestrian:108155,Pedestrian,07:41:50.009,-19.07,21.54,7.2,4.47,overlap with other object,,Cyclist 11030
+Pedestrian:108138,Pedestrian,07:41:53.309,-24.38,8.82,10.4,10.2,overlap with other object,,Cyclist 11051
+Pedestrian:108140,Pedestrian,07:41:49.409,-31.86,-0.7,6.5,6.32,ID switch / fragmentation,,Cyclist 11042
+Pedestrian:108147,Pedestrian,07:41:43.909,-12.03,24.58,0.9,5.66,overlap with other object,,Cyclist 10783
+Pedestrian:108158,Pedestrian,07:41:51.309,-18.42,17.9,8.3,8.25,ID switch / fragmentation,Car 12292,
+Pedestrian:108159,Pedestrian,07:42:04.809,-35.85,-0.14,21.8,2.83,scene edge,,
+Cyclist:11033,Cyclist,07:41:50.009,-14.82,19.61,5.4,8.49,overlap with other object,,Cyclist 11013
+Pedestrian:108146,Pedestrian,07:41:50.609,13.09,-13.26,5.5,2.0,scene edge,,
+Pedestrian:108183,Pedestrian,07:41:51.409,-20.51,20.81,4.6,4.0,scene edge,Car 12292,
+Pedestrian:108187,Pedestrian,07:42:06.909,-35.79,0.27,20.1,2.0,scene edge,,
+Pedestrian:108181,Pedestrian,07:41:49.109,-12.03,21.94,2.1,6.32,overlap with other object,,Cyclist 10997
+Cyclist:11040,Cyclist,07:41:48.009,-13.7,20.68,0.9,6.32,overlap with other object,,Pedestrian 108094
+Pedestrian:108186,Pedestrian,07:41:51.209,-15.24,18.4,3.6,8.49,ID switch / fragmentation,Car 12292,
+Pedestrian:108190,Pedestrian,07:41:50.309,-16.62,17.18,1.8,8.94,ID switch / fragmentation,,
+Cyclist:11042,Cyclist,07:41:50.009,-31.2,-0.4,1.3,6.32,ID switch / fragmentation,,
+Pedestrian:108192,Pedestrian,07:42:00.209,0.21,1.56,10.4,4.0,scene edge,,
+Cyclist:11051,Cyclist,07:41:55.509,-31.04,3.67,4.9,4.47,overlap with other object,,Motorcycle 8373
+Motorcycle:8357,Motorcycle,07:41:52.309,-23.57,5.84,1.5,12.0,"occluded, no recovery",Car 12292,Cyclist 11052
+Pedestrian:108215,Pedestrian,07:41:55.409,-25.4,4.7,4.6,10.0,overlap with other object,,Cyclist 11071
+Motorcycle:8361,Motorcycle,07:41:53.809,-21.78,7.74,2.9,14.0,ID switch / fragmentation,Car 12311,
+Pedestrian:108226,Pedestrian,07:41:52.708,-14.1,26.19,1.4,2.83,scene edge,Car 12311,
+Pedestrian:108229,Pedestrian,07:41:54.209,-22.46,20.24,2.9,4.0,scene edge,,
+Cyclist:11052,Cyclist,07:41:53.209,-21.11,8.46,1.7,14.14,ID switch / fragmentation,,
+Cyclist:11058,Cyclist,07:41:57.209,-31.55,0.98,5.7,5.66,"interior, unexplained",,
+Pedestrian:108233,Pedestrian,07:42:09.309,-35.83,-0.58,17.8,2.83,scene edge,,
+Pedestrian:108236,Pedestrian,07:41:53.409,-22.02,14.26,1.9,10.0,"occluded, no recovery",Car 12311,
+Pedestrian:108201,Pedestrian,07:41:53.909,-9.25,21.44,2.0,2.83,scene edge,,
+Pedestrian:108227,Pedestrian,07:41:55.509,-22.37,11.09,3.5,11.66,ID switch / fragmentation,Car 12339,
+Cyclist:11062,Cyclist,07:42:02.009,-31.5,0.7,9.8,5.66,ID switch / fragmentation,,
+Motorcycle:8366,Motorcycle,07:41:55.509,-20.25,9.58,3.2,14.14,"occluded, no recovery",Car 12339,Cyclist 11076
+Cyclist:11063,Cyclist,07:41:56.809,-25.32,8.78,4.4,10.2,"interior, unexplained",,
+Pedestrian:108242,Pedestrian,07:41:53.409,-16.45,17.41,0.9,8.94,ID switch / fragmentation,Car 12311,
+Pedestrian:108256,Pedestrian,07:41:55.009,-16.91,16.95,2.5,8.94,"occluded, no recovery",Car 12339,
+Pedestrian:108262,Pedestrian,07:41:54.709,-17.72,17.65,2.0,8.94,ID switch / fragmentation,,
+Cyclist:11065,Cyclist,07:42:03.709,-34.16,-0.71,10.7,2.83,scene edge,,
+Cyclist:11072,Cyclist,07:41:55.908,-18.73,13.21,2.4,12.17,overlap with other object,,Pedestrian 108339
+Cyclist:11075,Cyclist,07:41:58.309,-8.43,28.16,4.7,0.0,scene edge,,
+Pedestrian:108258,Pedestrian,07:41:54.909,-16.52,15.28,1.2,10.77,ID switch / fragmentation,Car 12339,Cyclist 11072
+Cyclist:11068,Cyclist,07:41:59.209,-7.97,28.38,5.2,0.0,scene edge,,
+Pedestrian:108286,Pedestrian,07:43:01.109,-14.35,26.19,66.8,2.83,scene edge,,
+Pedestrian:108294,Pedestrian,07:41:57.509,-25.02,6.54,3.1,10.0,overlap with other object,,Cyclist 11080
+Pedestrian:108302,Pedestrian,07:41:58.409,-26.28,7.11,4.0,8.0,"interior, unexplained",,
+Pedestrian:108264,Pedestrian,07:42:01.009,13.02,-13.34,6.5,2.0,scene edge,,
+Cyclist:11071,Cyclist,07:41:57.709,-22.21,7.29,3.1,12.0,ID switch / fragmentation,,
+Cyclist:11076,Cyclist,07:42:00.909,-8.62,27.89,6.1,2.0,scene edge,,
+Pedestrian:108301,Pedestrian,07:41:55.908,-20.64,19.1,1.1,6.0,"interior, unexplained",,
+Pedestrian:108310,Pedestrian,07:41:57.709,-22.07,20.68,2.8,4.0,scene edge,,
+Pedestrian:108327,Pedestrian,07:41:58.109,-22.72,20.09,2.8,4.0,scene edge,,
+Pedestrian:108330,Pedestrian,07:41:58.909,-26.02,7.06,3.6,8.0,ID switch / fragmentation,,
+Motorcycle:8373,Motorcycle,07:41:57.209,-37.53,-1.45,1.8,2.0,scene edge,,
+Pedestrian:108313,Pedestrian,07:41:57.109,-26.79,4.93,1.7,8.0,"interior, unexplained",,
+Pedestrian:108335,Pedestrian,07:42:11.809,-35.89,-0.12,16.4,2.83,scene edge,,
+Pedestrian:108339,Pedestrian,07:42:00.809,-29.82,2.64,5.2,6.32,"interior, unexplained",,
+Cyclist:11085,Cyclist,07:41:57.509,-34.09,2.15,1.5,2.0,scene edge,,
+Car:12398,Car,07:42:40.708,-37.74,23.98,44.7,2.0,scene edge,,
+Cyclist:11080,Cyclist,07:41:59.108,-30.22,1.71,3.0,5.66,"interior, unexplained",,
+Pedestrian:108368,Pedestrian,07:41:58.709,-24.42,6.15,1.6,10.0,"interior, unexplained",,
+Pedestrian:108381,Pedestrian,07:41:58.309,-27.89,6.03,0.9,8.0,ID switch / fragmentation,,
+Cyclist:11087,Cyclist,07:41:58.709,-32.88,1.06,0.9,4.0,scene edge,,
+Pedestrian:108359,Pedestrian,07:41:59.809,-24.58,8.85,1.6,10.2,"interior, unexplained",,
+Cyclist:11092,Cyclist,07:42:04.809,-9.88,26.49,6.3,2.0,scene edge,,
+Pedestrian:108444,Pedestrian,07:42:12.409,-25.78,9.67,13.5,10.2,"interior, unexplained",,
+Pedestrian:108467,Pedestrian,07:42:01.709,-37.24,-2.37,2.4,2.0,scene edge,,
+Pedestrian:108477,Pedestrian,07:42:06.709,-26.97,9.37,7.2,8.25,ID switch / fragmentation,,
+Cyclist:11095,Cyclist,07:42:01.009,-30.72,0.06,1.4,5.66,"interior, unexplained",,
+Pedestrian:108466,Pedestrian,07:42:02.709,-37.76,-2.19,3.1,2.0,scene edge,,
+Motorcycle:8386,Motorcycle,07:42:02.409,-1.22,2.09,2.0,2.83,scene edge,,
+Pedestrian:108531,Pedestrian,07:43:49.409,-20.44,19.13,108.2,6.0,ID switch / fragmentation,Van 9911,
+Motorcycle:8391,Motorcycle,07:42:03.509,-36.84,-0.96,0.9,2.0,scene edge,,
+Cyclist:11102,Cyclist,07:42:04.709,-22.11,16.91,1.6,8.0,"interior, unexplained",,
+Pedestrian:108587,Pedestrian,07:42:04.209,-0.19,1.99,1.0,4.47,overlap with other object,,Pedestrian 108596
+Pedestrian:108596,Pedestrian,07:42:16.409,0.52,1.82,13.2,4.0,scene edge,,
+Pedestrian:108547,Pedestrian,07:42:05.009,-24.33,8.81,0.9,10.2,"interior, unexplained",,
+Pedestrian:108597,Pedestrian,07:42:06.009,13.38,-13.34,0.9,2.0,scene edge,,
+Motorcycle:8402,Motorcycle,07:42:09.809,-37.77,-3.63,4.5,2.0,scene edge,,
+Pedestrian:108629,Pedestrian,07:42:12.209,-26.46,10.13,4.9,8.49,overlap with other object,,Pedestrian 108444
+Car:12415,Car,07:42:16.309,-37.08,23.73,8.6,2.0,scene edge,,
+Motorcycle:8406,Motorcycle,07:42:14.509,-30.74,-0.57,6.1,6.32,"occluded, no recovery",Car 12420,Pedestrian 108651
+Van:9897,Van,07:42:16.809,12.73,-35.66,7.7,2.0,scene edge,Car 12383,
+Car:12420,Car,07:42:18.609,-37.52,24.41,7.5,2.0,scene edge,,
+Pedestrian:108651,Pedestrian,07:42:34.909,-30.64,-0.55,22.7,6.32,ID switch / fragmentation,,Motorcycle 8427
+Pedestrian:108656,Pedestrian,07:42:14.809,13.1,-13.41,2.1,2.0,scene edge,,
+Car:12423,Car,07:42:21.508,-36.25,25.08,8.7,2.0,scene edge,Car 12427,
+Pedestrian:108665,Pedestrian,07:42:30.009,2.93,-0.53,17.2,4.47,ID switch / fragmentation,,
+Pedestrian:108664,Pedestrian,07:42:51.009,-32.57,0.41,38.0,4.0,scene edge,Car 12483,
+Pedestrian:108667,Pedestrian,07:42:22.409,-8.55,-30.93,9.2,2.0,scene edge,Car 12443,
+Cyclist:11111,Cyclist,07:42:14.409,-26.09,9.78,1.0,8.25,overlap with other object,,Motorcycle 8409
+Car:12427,Car,07:42:23.909,-34.0,24.26,10.1,0.0,scene edge,,
+Car:12426,Car,07:42:23.009,-36.58,22.71,9.1,2.0,scene edge,,
+Motorcycle:8409,Motorcycle,07:42:15.509,-26.27,10.05,1.4,8.49,ID switch / fragmentation,Car 12420,
+Cyclist:11116,Cyclist,07:42:16.509,-26.0,9.79,0.9,8.25,ID switch / fragmentation,,
+Pedestrian:108671,Pedestrian,07:42:16.709,-9.43,21.42,0.9,2.83,scene edge,,
+Pedestrian:108685,Pedestrian,07:42:21.909,-16.88,27.64,5.8,2.0,scene edge,,
+Car:12429,Car,07:42:18.709,-33.56,10.35,2.3,4.0,scene edge,Car 12427,
+Motorcycle:8415,Motorcycle,07:42:21.009,-26.16,9.76,4.4,8.25,"occluded, no recovery",Car 12434,Pedestrian 108711
+Car:12434,Car,07:42:25.009,-35.44,21.04,8.0,2.0,scene edge,Car 12437,
+Pedestrian:108679,Pedestrian,07:42:19.409,-12.1,19.45,2.1,7.21,"interior, unexplained",,
+Pedestrian:108694,Pedestrian,07:42:35.109,22.93,-24.72,17.7,2.0,scene edge,,
+Car:12435,Car,07:42:21.009,11.14,-34.93,3.5,4.0,scene edge,Car 12383,
+Car:12437,Car,07:42:26.809,-35.81,22.2,8.8,2.0,scene edge,,
+Pedestrian:108698,Pedestrian,07:42:44.509,-7.65,-30.64,26.4,2.83,scene edge,,Pedestrian 108732
+Car:12438,Car,07:42:23.309,7.49,-34.77,3.7,2.83,scene edge,Car 12383,
+Car:12442,Car,07:42:29.309,-36.08,22.73,8.7,2.0,scene edge,,
+Pedestrian:108706,Pedestrian,07:42:33.409,0.2,1.57,12.5,4.0,scene edge,,
+Pedestrian:108711,Pedestrian,07:42:26.509,-25.76,9.83,5.5,10.2,"interior, unexplained",,
+Pedestrian:108717,Pedestrian,07:42:26.009,-26.57,9.81,4.8,8.25,"occluded, no recovery",Car 12442,Pedestrian 108711
+Pedestrian:108712,Pedestrian,07:42:24.309,13.03,-13.02,2.9,2.0,scene edge,,
+Car:12443,Car,07:42:27.109,14.93,-37.32,5.1,2.0,scene edge,Car 12398,
+Pedestrian:108722,Pedestrian,07:42:23.809,-19.0,26.19,1.8,0.0,scene edge,,
+Car:12446,Car,07:42:30.809,-35.98,22.62,8.1,2.0,scene edge,Car 12452,
+Car:12447,Car,07:42:28.909,14.35,-37.15,5.8,2.0,scene edge,Car 12398,
+Pedestrian:108732,Pedestrian,07:43:32.809,-8.56,-30.76,68.8,2.0,scene edge,Bus 599,
+Car:12450,Car,07:42:32.709,-36.23,22.72,7.4,2.0,scene edge,Car 12452,
+Pedestrian:108739,Pedestrian,07:42:37.109,-20.25,22.36,11.7,2.0,scene edge,,
+Pedestrian:108737,Pedestrian,07:42:29.609,13.31,-13.25,4.0,2.0,scene edge,,
+Car:12452,Car,07:42:34.109,-35.99,22.81,8.3,2.0,scene edge,Car 12457,
+Motorcycle:8427,Motorcycle,07:42:36.109,-30.73,-0.67,10.1,6.32,ID switch / fragmentation,,
+Car:12451,Car,07:42:30.509,-33.84,10.35,4.5,4.0,scene edge,,
+Cyclist:11130,Cyclist,07:42:32.009,-25.97,9.77,5.2,10.2,overlap with other object,,Motorcycle 8430
+Motorcycle:8431,Motorcycle,07:42:36.509,4.52,-17.92,9.0,10.0,"occluded, no recovery",Van 9879,
+Motorcycle:8430,Motorcycle,07:42:33.509,-26.22,10.11,5.9,8.49,overlap with other object,,Pedestrian 108779
+Car:12457,Car,07:42:37.309,-35.55,22.8,9.3,2.0,scene edge,,
+Cyclist:11134,Cyclist,07:42:29.609,-0.83,2.02,1.5,2.83,scene edge,,Pedestrian 108576
+Pedestrian:108774,Pedestrian,07:42:52.509,24.18,-26.25,20.8,0.0,scene edge,,
+Pedestrian:108779,Pedestrian,07:42:55.409,-25.64,9.85,22.3,10.2,ID switch / fragmentation,,Motorcycle 8481
+Cyclist:11143,Cyclist,07:43:45.708,-14.1,21.99,71.3,7.21,ID switch / fragmentation,,Pedestrian 109264
+Pedestrian:108777,Pedestrian,07:42:36.409,13.18,-13.01,1.9,2.0,scene edge,,
+Van:9911,Van,07:43:53.709,-37.19,22.51,78.6,2.0,scene edge,,
+Car:12462,Car,07:42:38.209,2.18,-34.84,2.9,2.0,scene edge,,
+Pedestrian:108789,Pedestrian,07:43:20.309,0.46,1.75,44.8,4.0,scene edge,,Pedestrian 109052
+Motorcycle:8444,Motorcycle,07:42:36.709,-26.54,10.21,1.0,8.49,overlap with other object,,Pedestrian 108779
+Pedestrian:108800,Pedestrian,07:42:41.809,-30.7,-0.54,5.4,6.32,ID switch / fragmentation,,Motorcycle 8451
+Cyclist:11148,Cyclist,07:42:38.009,13.76,-23.01,0.9,8.49,"interior, unexplained",,
+Car:12471,Car,07:42:41.409,-25.84,11.88,3.8,10.0,"occluded, no recovery",Van 9879,
+Car:12472,Car,07:42:46.709,-36.35,23.48,9.0,2.0,scene edge,,
+Motorcycle:8451,Motorcycle,07:42:42.909,-30.7,-0.61,5.1,6.32,"interior, unexplained",,
+Pedestrian:108823,Pedestrian,07:42:55.309,-26.21,10.46,15.7,8.49,overlap with other object,,Motorcycle 8481
+Pedestrian:108825,Pedestrian,07:42:42.409,13.01,-13.32,2.1,2.0,scene edge,,
+Car:12474,Car,07:42:43.109,2.58,-35.16,1.6,2.0,scene edge,,
+Car:12476,Car,07:42:49.008,-36.96,23.49,7.5,2.0,scene edge,,
+Cyclist:11157,Cyclist,07:42:47.109,-26.13,9.79,5.2,8.25,overlap with other object,,Pedestrian 108823
+Cyclist:11158,Cyclist,07:42:45.409,-23.49,19.25,2.7,6.0,overlap with other object,,Pedestrian 108852
+Pedestrian:108864,Pedestrian,07:42:50.909,-30.74,-0.51,7.9,6.32,ID switch / fragmentation,Car 12483,
+Pedestrian:108851,Pedestrian,07:42:45.309,13.02,-13.27,2.2,2.0,scene edge,,
+Pedestrian:108852,Pedestrian,07:42:45.509,-23.15,19.63,1.7,6.0,ID switch / fragmentation,,
+Van:9915,Van,07:42:46.009,-31.99,13.06,1.5,4.47,"occluded, no recovery",Car 12476,
+Pedestrian:108834,Pedestrian,07:43:02.009,-12.1,19.43,17.3,7.21,ID switch / fragmentation,,
+Car:12478,Car,07:42:52.208,15.85,-39.31,7.2,2.0,scene edge,,
+Cyclist:11163,Cyclist,07:42:57.209,-15.89,17.87,10.9,10.0,overlap with other object,,Pedestrian 108911
+Car:12482,Car,07:42:53.109,-27.59,-23.59,6.6,0.0,scene edge,,
+Motorcycle:8462,Motorcycle,07:42:48.409,-26.54,10.14,1.3,8.49,overlap with other object,,Pedestrian 108823
+Truck:2196,Truck,07:43:38.609,-33.55,14.47,51.3,2.0,scene edge,,
+Pedestrian:108890,Pedestrian,07:42:48.209,-21.55,16.94,0.9,8.0,ID switch / fragmentation,,
+Pedestrian:108887,Pedestrian,07:43:14.809,-35.34,-3.66,27.4,2.83,scene edge,Car 12514,
+Cyclist:11167,Cyclist,07:43:44.908,-14.64,17.65,57.3,10.0,overlap with other object,,Pedestrian 109259
+Pedestrian:108892,Pedestrian,07:42:52.709,13.35,-13.35,4.7,2.0,scene edge,,
+Cyclist:11165,Cyclist,07:42:49.809,-13.29,-24.78,1.0,2.0,scene edge,,Pedestrian 108887
+Car:12483,Car,07:42:55.809,-29.4,-25.51,6.2,2.0,scene edge,,
+Car:12484,Car,07:42:59.409,13.56,-36.8,9.2,2.0,scene edge,,
+Cyclist:11170,Cyclist,07:42:54.009,-0.83,2.05,2.6,2.83,scene edge,,Pedestrian 108576
+Car:12485,Car,07:42:55.309,2.34,-34.92,2.9,2.0,scene edge,,
+Pedestrian:108914,Pedestrian,07:42:55.409,-32.26,0.42,3.0,4.0,scene edge,,
+Van:9922,Van,07:42:55.009,-21.81,-1.5,2.5,12.81,ID switch / fragmentation,,
+Pedestrian:108917,Pedestrian,07:42:54.409,-30.76,-0.57,1.8,6.32,"occluded, no recovery",Car 12489,
+Car:12489,Car,07:42:55.209,-24.55,-3.71,2.4,8.49,"interior, unexplained",,
+Car:12490,Car,07:43:06.709,11.86,-34.76,12.0,4.0,scene edge,,
+Pedestrian:108915,Pedestrian,07:42:56.509,-16.31,17.54,1.4,8.94,overlap with other object,,Cyclist 11163
+Motorcycle:8481,Motorcycle,07:42:58.809,-26.13,10.06,3.5,8.49,overlap with other object,,Pedestrian 108942
+Car:12491,Car,07:43:00.909,5.54,-29.07,5.5,7.21,ID switch / fragmentation,,
+Car:12492,Car,07:42:56.409,-27.71,-0.23,1.0,8.49,"occluded, no recovery",Car 12490,
+Pedestrian:108926,Pedestrian,07:43:19.009,-32.56,0.43,22.8,4.0,scene edge,Bus 599,
+Car:12494,Car,07:43:05.209,-28.83,-21.71,8.7,2.0,scene edge,,
+Pedestrian:108934,Pedestrian,07:43:19.809,-30.74,-0.79,23.1,6.32,"occluded, no recovery",Bus 599,
+Car:12495,Car,07:43:16.009,11.65,-34.92,19.1,4.0,scene edge,,
+Pedestrian:108935,Pedestrian,07:43:21.809,-25.68,9.82,24.6,10.2,"occluded, no recovery",Car 12521,Motorcycle 8519
+Car:12497,Car,07:43:07.809,-28.16,-21.15,10.1,2.0,scene edge,,
+Pedestrian:108942,Pedestrian,07:43:10.709,-26.23,10.43,12.1,8.49,ID switch / fragmentation,,Pedestrian 108935
+Car:12493,Car,07:43:00.609,2.22,-34.68,1.9,2.0,scene edge,,
+Pedestrian:108939,Pedestrian,07:43:00.409,13.12,-13.04,0.9,2.0,scene edge,,
+Car:12500,Car,07:43:19.809,11.91,-35.14,19.9,4.0,scene edge,,
+Van:9936,Van,07:43:02.609,11.34,-34.7,1.5,4.0,scene edge,,
+Cyclist:11187,Cyclist,07:43:03.809,-13.2,19.37,2.7,7.21,ID switch / fragmentation,,Cyclist 11191
+Motorcycle:8489,Motorcycle,07:43:06.109,-12.99,20.35,4.5,6.32,overlap with other object,,Pedestrian 108977
+Pedestrian:108957,Pedestrian,07:43:03.409,-13.48,19.78,1.7,7.21,ID switch / fragmentation,,Cyclist 11191
+Pedestrian:108963,Pedestrian,07:43:06.009,-13.98,26.24,3.7,4.47,"interior, unexplained",,
+Car:12503,Car,07:43:23.709,12.29,-35.23,20.9,2.0,scene edge,,
+Cyclist:11191,Cyclist,07:43:04.009,-13.46,19.48,1.1,7.21,ID switch / fragmentation,,
+Motorcycle:8495,Motorcycle,07:43:06.109,-30.5,-0.76,3.1,6.32,"occluded, no recovery",Car 12507,Pedestrian 108934
+Car:12504,Car,07:43:04.009,12.96,-36.33,0.9,2.0,scene edge,,
+Pedestrian:108968,Pedestrian,07:43:05.609,-12.13,20.33,2.4,6.32,ID switch / fragmentation,,Cyclist 11196
+Pedestrian:108967,Pedestrian,07:43:06.409,13.1,-13.02,2.3,2.0,scene edge,,
+Cyclist:11193,Cyclist,07:43:11.408,-15.89,17.93,7.0,10.0,overlap with other object,,Pedestrian 108911
+Car:12506,Car,07:43:05.809,2.94,-35.32,1.1,2.0,scene edge,Car 12495,
+Car:12507,Car,07:43:26.909,12.74,-35.68,22.2,2.0,scene edge,,
+Pedestrian:108977,Pedestrian,07:43:10.109,-13.05,20.35,5.4,6.32,overlap with other object,,Cyclist 11203
+Cyclist:11196,Cyclist,07:43:06.709,-12.93,20.11,1.4,6.32,overlap with other object,,Pedestrian 108977
+Cyclist:11198,Cyclist,07:43:08.208,-11.51,21.64,2.6,4.47,ID switch / fragmentation,,
+Car:12508,Car,07:43:12.909,-39.69,25.81,7.2,0.0,scene edge,,
+Pedestrian:108991,Pedestrian,07:43:11.109,-13.56,20.15,4.7,6.32,overlap with other object,,Cyclist 11203
+Pedestrian:108992,Pedestrian,07:43:10.809,-12.48,20.12,4.0,6.32,ID switch / fragmentation,,Cyclist 11203
+Car:12509,Car,07:43:30.409,13.35,-36.84,23.5,2.0,scene edge,,
+Cyclist:11199,Cyclist,07:43:08.208,-0.79,1.97,0.9,4.47,overlap with other object,,Pedestrian 108576
+Cyclist:11201,Cyclist,07:43:10.009,-20.86,16.86,1.9,8.0,overlap with other object,,Pedestrian 108901
+Pedestrian:108999,Pedestrian,07:43:16.109,-11.16,22.12,7.8,4.0,scene edge,,Cyclist 11214
+Pedestrian:108993,Pedestrian,07:43:09.609,-13.29,20.38,1.0,6.32,overlap with other object,,Pedestrian 108977
+Pedestrian:109000,Pedestrian,07:43:17.509,-14.35,21.72,8.3,7.21,overlap with other object,,Cyclist 11143
+Car:12514,Car,07:43:32.609,12.61,-36.08,23.1,2.0,scene edge,,
+Cyclist:11203,Cyclist,07:43:18.709,-12.65,20.11,9.1,6.32,ID switch / fragmentation,,Pedestrian 109015
+Motorcycle:8507,Motorcycle,07:43:34.509,13.96,-36.38,23.8,2.0,scene edge,,
+Cyclist:11206,Cyclist,07:43:31.409,-18.74,-28.16,19.5,2.0,scene edge,Bus 599,
+Pedestrian:109011,Pedestrian,07:43:18.309,-26.24,10.36,6.4,8.49,ID switch / fragmentation,,Motorcycle 8519
+Pedestrian:109015,Pedestrian,07:43:23.009,-12.49,20.12,10.4,6.32,overlap with other object,,Cyclist 11220
+Motorcycle:8512,Motorcycle,07:43:39.009,-12.91,20.38,26.3,6.32,overlap with other object,,Cyclist 11263
+Van:9941,Van,07:43:13.609,-15.24,-18.48,0.9,4.47,"occluded, no recovery",Car 12507,
+Cyclist:11210,Cyclist,07:43:16.309,-15.84,17.79,2.7,10.0,overlap with other object,,Pedestrian 108911
+Bus:599,Bus,07:43:38.709,14.18,-37.57,24.7,2.0,scene edge,,
+Motorcycle:8513,Motorcycle,07:43:18.009,-30.69,-0.53,2.7,6.32,overlap with other object,,Pedestrian 108934
+Pedestrian:109027,Pedestrian,07:43:16.409,-14.2,21.69,0.9,7.21,overlap with other object,,Pedestrian 109000
+Pedestrian:109026,Pedestrian,07:43:44.109,-16.23,17.5,28.4,8.94,overlap with other object,,Cyclist 11266
+Motorcycle:8519,Motorcycle,07:43:34.409,-26.1,10.1,18.6,8.49,overlap with other object,,Pedestrian 109190
+Cyclist:11214,Cyclist,07:43:18.009,-11.39,22.05,2.0,4.0,scene edge,,Pedestrian 109036
+Car:12518,Car,07:43:21.409,-39.29,26.33,5.2,0.0,scene edge,,
+Pedestrian:109032,Pedestrian,07:43:19.609,-31.7,-0.58,3.2,6.32,"occluded, no recovery",Bus 599,Pedestrian 108934
+Pedestrian:109025,Pedestrian,07:43:18.909,13.01,-13.36,1.6,2.0,scene edge,,
+Cyclist:11215,Cyclist,07:43:31.709,-20.8,16.88,14.2,8.0,overlap with other object,,Pedestrian 108901
+Pedestrian:109036,Pedestrian,07:43:24.809,-11.12,22.13,7.0,4.0,scene edge,,Cyclist 11230
+Car:12521,Car,07:43:23.809,-39.74,26.59,5.4,0.0,scene edge,,
+Car:12520,Car,07:43:19.909,2.69,-35.32,0.9,2.0,scene edge,Car 12503,
+Motorcycle:8521,Motorcycle,07:43:21.709,-14.05,21.99,2.6,7.21,overlap with other object,,Cyclist 11143
+Pedestrian:109048,Pedestrian,07:43:24.109,-14.65,17.48,4.2,10.0,overlap with other object,,Cyclist 11167
+Pedestrian:109050,Pedestrian,07:43:21.809,-26.29,10.4,1.9,8.49,"occluded, no recovery",Car 12521,Motorcycle 8519
+Pedestrian:109052,Pedestrian,07:43:52.709,0.17,1.55,32.6,4.0,scene edge,,
+Cyclist:11222,Cyclist,07:43:25.809,1.89,-3.94,5.4,7.21,"interior, unexplained",,
+Cyclist:11220,Cyclist,07:43:29.709,-12.72,20.07,8.7,6.32,overlap with other object,,Motorcycle 8512
+Pedestrian:109053,Pedestrian,07:43:29.709,13.37,-13.34,6.0,2.0,scene edge,,
+Cyclist:11227,Cyclist,07:43:25.609,-9.98,-10.23,1.6,14.42,"interior, unexplained",,
+Cyclist:11230,Cyclist,07:43:47.909,-11.12,22.23,23.7,4.0,scene edge,Van 9911,Pedestrian 109269
+Pedestrian:109069,Pedestrian,07:43:41.408,-25.64,9.8,16.4,10.2,ID switch / fragmentation,,Motorcycle 8550
+Pedestrian:109070,Pedestrian,07:43:26.409,-26.24,10.33,1.2,8.49,ID switch / fragmentation,,Motorcycle 8519
+Pedestrian:109103,Pedestrian,07:43:26.909,-9.19,-9.66,0.9,16.12,"interior, unexplained",,
+Car:12525,Car,07:43:27.809,2.35,-34.85,1.5,2.0,scene edge,,
+Pedestrian:109090,Pedestrian,07:43:29.609,-13.57,20.08,2.6,6.32,overlap with other object,,Motorcycle 8512
+Pedestrian:109102,Pedestrian,07:43:32.609,-14.66,17.52,4.8,10.0,overlap with other object,,Cyclist 11167
+Pedestrian:109126,Pedestrian,07:43:29.509,-26.22,10.38,1.5,8.49,overlap with other object,,Motorcycle 8519
+Cyclist:11235,Cyclist,07:43:29.308,-11.42,25.33,0.9,4.0,scene edge,,Pedestrian 109098
+Car:12526,Car,07:43:43.009,14.69,-37.39,14.4,2.0,scene edge,,
+Cyclist:11239,Cyclist,07:43:32.909,7.96,-30.75,2.8,6.32,overlap with other object,,Motorcycle 8507
+Pedestrian:109157,Pedestrian,07:43:36.909,-32.33,0.51,6.8,4.0,scene edge,Car 12543,
+Pedestrian:109165,Pedestrian,07:43:39.009,-32.13,-0.74,8.8,4.47,ID switch / fragmentation,Car 12547,
+Car:12529,Car,07:43:35.708,-25.61,-19.48,5.2,2.0,scene edge,Car 12526,
+Pedestrian:109170,Pedestrian,07:43:39.009,-30.72,-0.75,8.3,6.32,ID switch / fragmentation,Car 12547,
+Cyclist:11241,Cyclist,07:43:34.809,-11.44,25.41,2.2,4.0,scene edge,,Pedestrian 109098
+Pedestrian:109190,Pedestrian,07:43:41.309,-26.12,10.37,8.6,8.49,ID switch / fragmentation,,Motorcycle 8550
+Car:12531,Car,07:43:34.409,2.4,-34.85,1.6,2.0,scene edge,Bus 599,
+Car:12536,Car,07:43:39.409,-28.23,-21.99,6.4,2.0,scene edge,Car 12544,
+Car:12538,Car,07:43:39.109,-36.01,25.36,6.1,2.0,scene edge,,
+Car:12541,Car,07:43:45.609,13.33,-36.04,12.1,2.0,scene edge,,
+Pedestrian:109200,Pedestrian,07:43:40.009,13.07,-13.01,6.5,2.0,scene edge,,
+Cyclist:11245,Cyclist,07:43:34.809,-0.81,2.01,0.9,2.83,scene edge,,Pedestrian 108576
+Cyclist:11249,Cyclist,07:43:35.409,-20.77,16.87,1.2,8.0,overlap with other object,,Pedestrian 108901
+Cyclist:11250,Cyclist,07:43:36.808,-12.76,20.12,1.9,6.32,overlap with other object,,Motorcycle 8512
+Pedestrian:109187,Pedestrian,07:43:40.909,-13.99,22.01,5.8,6.0,ID switch / fragmentation,,Cyclist 11143
+Pedestrian:109224,Pedestrian,07:43:39.609,-14.81,17.21,4.5,10.0,overlap with other object,,Cyclist 11167
+Car:12543,Car,07:43:41.709,-30.64,-25.04,6.1,0.0,scene edge,,
+Car:12544,Car,07:43:47.808,12.81,-35.68,11.7,2.0,scene edge,,
+Pedestrian:109235,Pedestrian,07:43:48.009,-8.58,-30.93,11.9,2.0,scene edge,,
+Pedestrian:109236,Pedestrian,07:43:40.709,-11.11,22.27,4.6,4.0,scene edge,,Cyclist 11230
+Pedestrian:109227,Pedestrian,07:43:38.809,-12.45,20.11,2.6,6.32,overlap with other object,,Cyclist 11263
+Cyclist:11255,Cyclist,07:43:39.309,-18.78,-27.95,1.7,2.0,scene edge,,
+Pedestrian:109241,Pedestrian,07:43:38.809,-32.55,0.44,1.0,4.0,scene edge,Car 12547,
+Pedestrian:109239,Pedestrian,07:43:39.809,-14.63,17.54,1.7,10.0,overlap with other object,,Cyclist 11167
+Car:12547,Car,07:43:45.408,3.02,-33.58,7.1,2.83,scene edge,,
+Cyclist:11263,Cyclist,07:43:43.209,-12.74,20.05,4.4,6.32,overlap with other object,,Motorcycle 8549
+Van:9965,Van,07:43:40.108,-30.22,10.14,1.0,5.66,ID switch / fragmentation,,
+Van:9966,Van,07:43:41.408,-22.85,-9.57,2.1,7.21,"interior, unexplained",,
+Truck:2198,Truck,07:43:44.408,-23.26,1.0,4.0,12.65,"interior, unexplained",,
+Pedestrian:109253,Pedestrian,07:43:43.209,-32.55,0.43,2.8,4.0,scene edge,Truck 2198,
+Cyclist:11266,Cyclist,07:43:48.909,-15.82,18.01,8.4,8.49,ID switch / fragmentation,Van 9911,Pedestrian 108911
+Pedestrian:109255,Pedestrian,07:43:43.509,-30.74,-0.76,2.9,6.32,"occluded, no recovery",Truck 2199,
+Pedestrian:109257,Pedestrian,07:43:43.509,-32.04,-0.71,2.7,4.47,"occluded, no recovery",Truck 2198,
+Motorcycle:8550,Motorcycle,07:43:42.509,-26.11,10.11,1.3,8.49,"interior, unexplained",,
+Car:12549,Car,07:43:44.609,-29.84,-24.95,3.4,2.0,scene edge,,
+Motorcycle:8549,Motorcycle,07:43:49.309,-12.97,20.48,7.4,6.32,ID switch / fragmentation,,Pedestrian 109268
+Truck:2199,Truck,07:43:46.509,-11.96,-11.47,4.0,13.42,"interior, unexplained",,
+Pedestrian:109258,Pedestrian,07:43:44.109,13.09,-12.99,1.5,2.0,scene edge,,
+Pedestrian:109259,Pedestrian,07:43:55.709,-14.64,17.49,13.0,10.0,overlap with other object,,Cyclist 11291
+Cyclist:11269,Cyclist,07:43:47.008,-18.78,-28.01,3.2,2.0,scene edge,,
+Pedestrian:109269,Pedestrian,07:43:51.909,-11.12,22.11,8.0,4.0,scene edge,,Cyclist 11287
+Car:12553,Car,07:43:51.509,12.68,-0.48,6.9,0.0,scene edge,,
+Cyclist:11273,Cyclist,07:43:48.308,-12.71,20.08,2.9,6.32,"occluded, no recovery",Van 9911,Pedestrian 109268
+Pedestrian:109268,Pedestrian,07:43:49.509,-12.72,20.02,3.4,6.32,"interior, unexplained",,
+Cyclist:11275,Cyclist,07:43:54.009,-0.8,2.0,7.5,4.47,overlap with other object,,Pedestrian 108576
+Pedestrian:109288,Pedestrian,07:43:52.409,-32.28,-0.77,5.7,4.47,"occluded, no recovery",Truck 2204,
+Pedestrian:109289,Pedestrian,07:43:52.209,-32.35,0.52,5.5,4.0,scene edge,Truck 2204,
+Pedestrian:109287,Pedestrian,07:43:52.409,-30.73,-0.72,5.6,6.32,"occluded, no recovery",Truck 2204,
+Pedestrian:109277,Pedestrian,07:43:48.709,-9.18,21.56,1.6,2.83,scene edge,,
+Cyclist:11280,Cyclist,07:43:48.209,-13.99,21.97,0.9,6.32,ID switch / fragmentation,Van 9911,Pedestrian 109264
+Car:12557,Car,07:43:49.409,2.53,-34.79,2.0,2.0,scene edge,Car 12553,
+Motorcycle:8556,Motorcycle,07:43:54.809,-26.15,10.14,7.1,8.49,overlap with other object,,Pedestrian 109267
+Cyclist:11279,Cyclist,07:43:48.909,-14.64,17.49,1.1,10.0,"occluded, no recovery",Van 9911,Pedestrian 109259
+Pedestrian:109290,Pedestrian,07:43:51.609,13.11,-13.02,3.0,2.0,scene edge,,
+Truck:2203,Truck,07:43:51.409,12.17,-35.7,1.8,2.0,scene edge,,
+Cyclist:11287,Cyclist,07:43:59.109,-10.96,21.95,9.5,4.47,ID switch / fragmentation,,Pedestrian 109320
+Cyclist:11288,Cyclist,07:43:55.709,-14.11,22.03,5.8,5.66,overlap with other object,,Pedestrian 109264
+Truck:2204,Truck,07:43:56.208,1.58,-6.36,6.0,10.0,"interior, unexplained",,
+Cyclist:11286,Cyclist,07:43:55.509,-18.86,-28.32,4.6,2.0,scene edge,Truck 2204,
+Pedestrian:109313,Pedestrian,07:43:52.608,-20.38,19.14,1.4,6.0,"interior, unexplained",,
+Truck:2207,Truck,07:43:58.709,8.46,-3.02,6.2,2.0,scene edge,,
+Car:12562,Car,07:43:56.709,10.19,-18.84,2.4,7.21,"interior, unexplained",,
+Car:12564,Car,07:43:55.709,-0.64,-22.01,0.9,12.17,ID switch / fragmentation,Truck 2204,
+Pedestrian:109353,Pedestrian,07:43:57.509,-30.73,-0.81,1.4,6.32,ID switch / fragmentation,Van 9980,
+Pedestrian:109354,Pedestrian,07:43:57.309,-32.56,0.42,1.2,4.0,scene edge,Van 9980,
+Pedestrian:109355,Pedestrian,07:43:57.709,-31.91,-0.41,1.6,6.32,ID switch / fragmentation,,
+Car:12565,Car,07:43:58.209,15.99,-39.66,1.3,2.0,scene edge,Truck 2207,
+Pedestrian:109363,Pedestrian,07:43:59.009,9.15,-11.99,1.6,4.0,scene edge,,
+Car:12566,Car,07:43:59.009,-27.8,-23.02,0.9,0.0,scene edge,Van 9980,

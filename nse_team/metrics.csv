@@ -1,17 +1,114 @@
-metric,value,unit
-Total detections,201879,detections
-Unique frames,6000,frames
-Unique tracking IDs,1777,tracks
-Observation duration,599.9,seconds
-Missing confidence,100,percent
-Missing velocity_x,100,percent
-Missing velocity_y,100,percent
-Duplicate records,0,records
-Invalid numeric values,0,values
-Tracks under 1 second,136,tracks
-Tracks under 3 seconds,607,tracks
-Tracks under 5 seconds,868,tracks
-Multiple-class tracking IDs,5,tracks
-Position-jump candidates,26,events
-Minimum implied jump speed,15.13,coordinate units/s
-Maximum implied jump speed,21.36,coordinate units/s
+sensor,section,metric_id,metric,value,unit,definition,notes
+NewSense Engineering (NSE),3. Data quality,files_objectlist,Object-list files covering the window,3,count,JSON files whose frames fall in 07:34-07:44,members of the daily object-list zip
+NewSense Engineering (NSE),3. Data quality,files_raw_pcd,Raw PCD frames in window,6000,count,raw scans with scan time in window,scan time = PCD file name
+NewSense Engineering (NSE),3. Data quality,coverage_s,Actual time coverage,600.0,s,last - first delivered object-list frame in window + 0.1 s,
+NewSense Engineering (NSE),3. Data quality,coverage_pct,Coverage of the 600-s window,100.0,%,coverage_s / 600,
+NewSense Engineering (NSE),3. Data quality,missing_start_s,Missing at window start,0.009,s,first frame - 07:34:00,
+NewSense Engineering (NSE),3. Data quality,frame_entries,Object-list frame entries in window (incl. repeats),6000,count,,
+NewSense Engineering (NSE),3. Data quality,frames_unique,Unique delivered frames (unique timestamps),6000,count,first copy kept for repeated timestamps,
+NewSense Engineering (NSE),3. Data quality,repeated_frames,Repeated frame timestamps,0,count,same frame_timestamp delivered twice,
+NewSense Engineering (NSE),3. Data quality,frames_expected,Expected frames at 10 Hz over coverage,6000,count,coverage_s / 0.1,
+NewSense Engineering (NSE),3. Data quality,frames_delivered_pct,Frames delivered of expected,100.0,%,frames_unique / frames_expected,
+NewSense Engineering (NSE),3. Data quality,effective_hz,Effective frame rate,10.0,Hz,frames_unique / coverage_s,
+NewSense Engineering (NSE),3. Data quality,gaps_count,Timestamp gaps (> 150 ms),0,count,consecutive unique frames > 1.5 x nominal apart,
+NewSense Engineering (NSE),3. Data quality,gaps_missing_s,Time lost in gaps,0.0,s,sum(gap - 0.1 s),
+NewSense Engineering (NSE),3. Data quality,gap_max_s,Largest gap,0.102,s,,
+NewSense Engineering (NSE),3. Data quality,frame_dt_p95_ms,"Frame interval, 95th percentile",100.324,ms,,
+NewSense Engineering (NSE),3. Data quality,detections_raw_entries,Object observations incl. repeated frames,201879,count,,
+NewSense Engineering (NSE),3. Data quality,null_values,Null/missing field values,0,count,over all observations and fields,velocity and score present in the JSON (the older NSE CSV export had them empty)
+NewSense Engineering (NSE),3. Data quality,invalid_values,"Invalid values (non-finite xyz, size <= 0, score outside 0-1)",0,count,,
+NewSense Engineering (NSE),3. Data quality,same_id_twice_in_frame,Same track_id twice in one frame,0,count,,"track key = (class, track_id)"
+NewSense Engineering (NSE),3. Data quality,nse_raw_id_shared_across_classes,Raw NSE track_id values used by more than one class,5,count,NSE-specific: track_id alone is not unique,"0 observations share a raw track_id with another class in the same frame; reason for the (class, track_id) key"
+NewSense Engineering (NSE),3. Data quality,parse_errors,Parsing errors,0,count,,
+NewSense Engineering (NSE),3. Data quality,timestamp_order_violations,Frames out of time order (file order),0,count,timestamp decreases from one entry to the next,
+NewSense Engineering (NSE),3. Data quality,timestamp_local_mismatch,timestamp_local disagrees with frame_timestamp (> 1 ms),0,count,,
+NewSense Engineering (NSE),3. Data quality,raw_lost_lidar_frames,Lost raw LiDAR scans,0,count,missing scans from PCD time gaps > 150 ms,"NSE has no sensor_frame_id; Ouster value uses frame-id jumps (same meaning, different source)"
+NewSense Engineering (NSE),3. Data quality,raw_frames_without_own_objectlist,Raw scans without their own object-list frame,0,count,no object-list frame within 50 ms of the scan time,
+NewSense Engineering (NSE),3. Data quality,raw_nan_points,Non-finite points in raw PCD (frames rendered),0,count,checked while rendering the overlay,
+NewSense Engineering (NSE),3. Data quality,raw_points_median,Points per raw scan (median),101146.5,count,from the overlay render log (6000 scans),
+NewSense Engineering (NSE),4. Detection,detections_total,Total detections (object observations),201879,count,"one object in one unique delivered frame, in window",
+NewSense Engineering (NSE),4. Detection,detections_per_minute,Detections per minute,20187.909,1/min,detections_total / (coverage_s / 60),"denominator = covered time, not 10 min"
+NewSense Engineering (NSE),4. Detection,detections_per_frame,Mean objects per delivered frame,33.647,count,frame-rate independent; use for cross-sensor comparison,
+NewSense Engineering (NSE),4. Detection,objects_per_frame_p95,"Objects per frame, 95th percentile",45.0,count,,
+NewSense Engineering (NSE),4. Detection,detections_Pedestrian,Detections: Pedestrian,104699,count,original NSE label,"51.86 % of detections; includes 9630 observations (9.2 %) of two static objects (pole, sign; evidence N23)"
+NewSense Engineering (NSE),4. Detection,detections_Car,Detections: Car,50110,count,original NSE label,24.82 % of detections
+NewSense Engineering (NSE),4. Detection,detections_Cyclist,Detections: Cyclist,30495,count,original NSE label,15.11 % of detections
+NewSense Engineering (NSE),4. Detection,detections_Motorcycle,Detections: Motorcycle,8860,count,original NSE label,4.39 % of detections
+NewSense Engineering (NSE),4. Detection,detections_Van,Detections: Van,4830,count,original NSE label,2.39 % of detections
+NewSense Engineering (NSE),4. Detection,detections_Truck,Detections: Truck,1631,count,original NSE label,0.81 % of detections
+NewSense Engineering (NSE),4. Detection,detections_Bus,Detections: Bus,1254,count,original NSE label,0.62 % of detections
+NewSense Engineering (NSE),4. Detection,dup_pairs,"Suspected duplicate ID pairs (< 0.3 m, >= 5 frames)",328,count,two IDs with centres < 0.3 m apart in >= 5 frames,primary
+NewSense Engineering (NSE),4. Detection,dup_tracks_pct,Tracks involved in a suspected duplicate (< 0.3 m),26.992,%,,primary
+NewSense Engineering (NSE),4. Detection,dup_frames_pct,Frames containing a suspected duplicate (< 0.3 m),69.9,%,,
+NewSense Engineering (NSE),4. Detection,dup_pairs_0p5m,"Suspected duplicate ID pairs (< 0.5 m, >= 5 frames)",431,count,two IDs with centres < 0.5 m apart in >= 5 frames,sensitivity
+NewSense Engineering (NSE),4. Detection,dup_tracks_pct_0p5m,Tracks involved in a suspected duplicate (< 0.5 m),32.099,%,,sensitivity
+NewSense Engineering (NSE),5. Classification,label_change_events,Label changes inside tracks (all),N/A,-,consecutive observations of one ID with different class_name,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,first_classification_events,Unknown -> known changes (initial classification),N/A,-,,NSE has no Unknown start phase (no Unknown label in the window)
+NewSense Engineering (NSE),5. Classification,known_class_change_events,Changes between two known classes,N/A,-,excludes Unknown/Filler on either side,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,tracks_with_known_change_events,Tracks with >= 1 known->known change event,N/A,-,,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,tracks_known_class_change,Tracks with >= 2 known classes,N/A,-,,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,tracks_known_class_change_pct,Tracks with >= 2 known classes (share of classified tracks),N/A,-,denominator = tracks that ever had a known label,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,tracks_never_classified,Tracks never classified (Unknown/Filler only),0,count,,NSE emits no Unknown/Filler label in this window
+NewSense Engineering (NSE),5. Classification,classification_delay_median_s,Time from track start to first known label (median),N/A,-,tracks that were classified,not comparable: every NSE track carries a class from its first observation
+NewSense Engineering (NSE),5. Classification,tracks_flickering,Tracks with >= 3 label changes,N/A,-,,"not comparable: NSE numbers track IDs per class, so a (class, track_id) track cannot change class (0 by construction; computed value 0)"
+NewSense Engineering (NSE),5. Classification,ground_truth,Classification accuracy,N/A,-,no labelled ground truth available,only plausibility/consistency can be assessed
+NewSense Engineering (NSE),5. Classification,median_speed_moving_Pedestrian,Median reported speed when moving (> 0.3 m/s): Pedestrian,1.238,m/s,plausibility check (walking ~1.3 m/s),
+NewSense Engineering (NSE),5. Classification,median_speed_moving_Cyclist,Median reported speed when moving (> 0.3 m/s): Cyclist,1.465,m/s,plausibility check (walking ~1.3 m/s),
+NewSense Engineering (NSE),5. Classification,median_speed_moving_Car,Median reported speed when moving (> 0.3 m/s): Car,5.319,m/s,plausibility check (walking ~1.3 m/s),
+NewSense Engineering (NSE),6. Tracking,unique_tracks,Unique track IDs,1782,count,IDs observed in window,"track key = (class, track_id); 1777 distinct raw track_id values"
+NewSense Engineering (NSE),6. Tracking,tracks_Pedestrian,Unique tracks: Pedestrian,814,count,main class = most frequent known label of the track,includes 2 static objects (N23)
+NewSense Engineering (NSE),6. Tracking,tracks_Car,Unique tracks: Car,412,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,tracks_Cyclist,Unique tracks: Cyclist,347,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,tracks_Motorcycle,Unique tracks: Motorcycle,146,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,tracks_Van,Unique tracks: Van,41,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,tracks_Truck,Unique tracks: Truck,16,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,tracks_Bus,Unique tracks: Bus,6,count,main class = most frequent known label of the track,
+NewSense Engineering (NSE),6. Tracking,track_duration_mean_s,"Track duration, mean",11.229,s,last - first observation,
+NewSense Engineering (NSE),6. Tracking,track_duration_median_s,"Track duration, median",5.2,s,,
+NewSense Engineering (NSE),6. Tracking,track_duration_p90_s,"Track duration, 90th percentile",24.57,s,,
+NewSense Engineering (NSE),6. Tracking,track_duration_max_s,"Track duration, max",599.9,s,,"set by static Pedestrian 15280 (a pole, N23)"
+NewSense Engineering (NSE),6. Tracking,track_duration_max_excl_N23_s,"Track duration, max (without the two N23 static objects)",217.4,s,NSE-specific sensitivity,N23 = pole and sign reported as pedestrians
+NewSense Engineering (NSE),6. Tracking,track_duration_median_classified_s,"Track duration, median (classified tracks)",5.2,s,excludes never-classified tracks,all NSE tracks are classified
+NewSense Engineering (NSE),6. Tracking,obs_per_track_median,"Observations per track, median",53.0,count,,
+NewSense Engineering (NSE),6. Tracking,obs_per_track_mean,"Observations per track, mean",113.288,count,,
+NewSense Engineering (NSE),6. Tracking,short_tracks_1s,Short tracks (< 1 s),137,count,agreed primary threshold,7.7 % of tracks
+NewSense Engineering (NSE),6. Tracking,short_tracks_1s_pct,Short tracks (< 1 s),7.688,%,,
+NewSense Engineering (NSE),6. Tracking,short_tracks_1s_classified_pct,Short tracks (< 1 s) among classified tracks,7.688,%,excludes never-classified tracks,primary cross-sensor value; all NSE tracks are classified
+NewSense Engineering (NSE),6. Tracking,short_tracks_3s_pct,Short tracks (< 3 s),34.287,%,sensitivity,
+NewSense Engineering (NSE),6. Tracking,short_tracks_3s_classified_pct,Short tracks (< 3 s) among classified tracks,34.287,%,"sensitivity, classified tracks only",
+NewSense Engineering (NSE),6. Tracking,nse_tracks_lt10_obs,Tracks with < 10 observations (NSE-specific),7,count,descriptive,7 of them touch the window start/end; NSE practically never outputs a track shorter than ~10 frames
+NewSense Engineering (NSE),6. Tracking,nse_short_1s_at_10_11_obs,Short tracks (< 1 s) with exactly 10-11 observations (NSE-specific),130,count,descriptive,"130 of 137 short tracks sit at NSE's ~10-frame floor (0.9-1.0 s); 11-observation tracks fall under 1.0 s only through timestamp jitter, so read < 3 s too"
+NewSense Engineering (NSE),6. Tracking,track_continuity_mean,Track continuity (mean),1.0,ratio,observations / delivered frames between first and last observation,
+NewSense Engineering (NSE),6. Tracking,interruptions,Track interruptions (same ID lost >= 3 frames then back),0,count,disappear/reappear with the same ID = recovered,
+NewSense Engineering (NSE),6. Tracking,interrupted_tracks,Tracks with >= 1 interruption,0,count,,
+NewSense Engineering (NSE),6. Tracking,interruption_gap_median_s,"Interruption duration, median",N/A,-,,no interruptions: NSE never re-uses an ID after a gap of >= 3 frames
+NewSense Engineering (NSE),6. Tracking,handover_candidates,"Apparent ID switches / fragmentations (<= 2 s, <= 3 m)",408,count,a track ends and a different ID of a compatible class starts close to its predicted position,upper bound: in dense pedestrian groups a different person can start nearby
+NewSense Engineering (NSE),6. Tracking,handover_candidates_pct,Tracks ending in an apparent ID switch,22.896,%,,
+NewSense Engineering (NSE),6. Tracking,ids_per_object_stitched,Raw IDs per stitched object,1.297,ratio,IDs / (IDs - handovers); 1.0 = no fragmentation,
+NewSense Engineering (NSE),6. Tracking,handover_candidates_strict,"Apparent ID switches, strict (<= 1 s, <= 1.5 m)",143,count,sensitivity,
+NewSense Engineering (NSE),6. Tracking,nse_cross_group_handovers,Handover candidates between different class groups (NSE-specific),185,count,"same <= 2 s / <= 3 m rule, but without the class-compatibility condition; pairs whose classes are in different groups","descriptive only, not in the shared definitions: a class change in NSE can only appear as a new ID"
+NewSense Engineering (NSE),8. Robustness,area_covered_m2,Area with regular detections,2464.0,m2,"2 m cells with >= 20 detections, closed/hole-filled",grid in NSE's own frame
+NewSense Engineering (NSE),8. Robustness,range_p95_m,"Detection range from sensor, 95th percentile",34.078,m,horizontal distance to sensor position,sensor at NSE origin
+NewSense Engineering (NSE),7. Position,units,Coordinate units,metres,-,"confirmed: box sizes (car 4.23 x 1.73 m, pedestrian 0.75 x 0.62 x 1.74 m), rigid fit to the Ouster frame (median 0.18 m, nse_vs_ouster_clock_lag.csv), velocity consistent with displacement",
+NewSense Engineering (NSE),7. Position,coord_system,Coordinate system,"NSE sensor frame, 3D (x, y, z up), sensor at origin",-,"different from the Ouster frame: NSE -> Ouster rotation ~171 deg, shift (-18.16, 4.55) m",
+NewSense Engineering (NSE),7. Position,position_steps,Consecutive position steps evaluated,200097,count,"same ID, consecutive delivered frames, dt <= 0.25 s",
+NewSense Engineering (NSE),7. Position,velocity_ratio_median,"Implied / reported speed (moving), median",1.006,ratio,1.0 = position change matches velocity,
+NewSense Engineering (NSE),7. Position,residual_median_m,"Position step vs. reported velocity, median residual (moving)",0.044,m,|displacement - mean velocity * dt|,
+NewSense Engineering (NSE),7. Position,residual_p99_m,"Position step vs. reported velocity, 99th pct residual (moving)",0.476,m,,
+NewSense Engineering (NSE),7. Position,position_jumps_1m,Position jumps (> 1 m off the reported motion in one step),63,count,,0.031 % of steps
+NewSense Engineering (NSE),7. Position,position_jumps_1m_pct,Position jumps (> 1 m),0.031,% of steps,,
+NewSense Engineering (NSE),7. Position,position_jumps_3m,Steps > 3 m between consecutive frames,0,count,,0.000 % of steps
+NewSense Engineering (NSE),7. Position,implied_speed_outliers,Implied speed above class maximum,130,count,"ped 4, cyclist 12, vehicle/unknown 25 m/s",0.065 % of steps
+NewSense Engineering (NSE),7. Position,heading_flips,"Sudden heading flips > 150 deg (moving, classified)",4246,count,,7.663 % of moving steps
+NewSense Engineering (NSE),7. Position,heading_change_median_deg,"Heading change per step (moving), median",0.982,deg,,
+NewSense Engineering (NSE),7. Position,stopped_car_jitter_median_m,Position noise of stopped cars (median std),0.022,m,"75 stopped segments >= 3 s, speed < 0.2 m/s",
+NewSense Engineering (NSE),7. Position,car_length_cv_median,Car box length variation within track (median CV),0.023,ratio,tracks with >= 20 observations,
+NewSense Engineering (NSE),7. Position,position_accuracy,Absolute position error,N/A,-,no reference positions (RTK/ground truth) available,
+NewSense Engineering (NSE),8. Robustness,track_end_scene_edge,Track ends: scene edge,906,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",51.8 % of ends
+NewSense Engineering (NSE),8. Robustness,track_end_ID_switch,Track ends: ID switch / fragmentation,291,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",16.6 % of ends
+NewSense Engineering (NSE),8. Robustness,track_end_overlap_with_other_object,Track ends: overlap with other object,258,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",14.7 % of ends
+NewSense Engineering (NSE),8. Robustness,track_end_interior,"Track ends: interior, unexplained",179,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",10.2 % of ends
+NewSense Engineering (NSE),8. Robustness,track_end_occluded,"Track ends: occluded, no recovery",116,count,"non-censored track ends, first matching rule: edge <= 4 m > ID switch > occluded > overlap",6.6 % of ends
+NewSense Engineering (NSE),8. Robustness,interruptions_occluded_pct,Interruptions with an occluding vehicle at loss time,N/A,-,line of sight sensor->object crosses another vehicle box,no interruptions (see 6. Tracking)
+NewSense Engineering (NSE),8. Robustness,id_switch_rate_low_density,"ID switches per 1000 observations, low-density periods",1.415,per 1000 obs,10-s bins split into terciles by mean objects per frame,density terciles are sensor-specific (NSE sees fewer objects per frame)
+NewSense Engineering (NSE),8. Robustness,id_switch_rate_high_density,"ID switches per 1000 observations, high-density periods",2.356,per 1000 obs,10-s bins split into terciles by mean objects per frame,density terciles are sensor-specific (NSE sees fewer objects per frame)

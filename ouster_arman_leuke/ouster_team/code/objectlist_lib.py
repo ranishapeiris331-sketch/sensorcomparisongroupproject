@@ -74,14 +74,24 @@ class Loaded:
     parse_errors: list
 
 
+def _read_json(p: str) -> dict:
+    """Plain path, or 'archive.zip::member.json' (read straight from the zip, nothing extracted)."""
+    if "::" in p:
+        import zipfile
+        zp, member = p.split("::", 1)
+        with zipfile.ZipFile(zp) as z:
+            return json.loads(z.read(member))
+    with open(p) as fh:
+        return json.load(fh)
+
+
 def load_object_list(paths: list[str]) -> Loaded:
     rows, frows, finfo, errors = [], [], [], []
     for p in paths:
-        with open(p) as fh:
-            d = json.load(fh)
+        d = _read_json(p)
         fr = d.get("frames", [])
         finfo.append({
-            "file": p.split("/")[-1], "path": p,
+            "file": p.split("::")[-1].split("/")[-1], "path": p,
             "intersection_id": d.get("intersection_id"), "topic": d.get("topic"),
             "aggregation_minutes": d.get("aggregation_minutes"),
             "aggregation_start_local": d.get("aggregation_start_local"),
@@ -96,12 +106,12 @@ def load_object_list(paths: list[str]) -> Loaded:
                 errors.append(f"{p}#{i}: bad frame_timestamp ({e})")
                 continue
             objs = f.get("objects") or []
-            frows.append({"t_ns": t, "file": p.split("/")[-1], "entry": i,
+            frows.append({"t_ns": t, "file": p.split("::")[-1].split("/")[-1], "entry": i,
                           "timestamp_local": f.get("timestamp_local"), "n_objects": len(objs)})
             for o in objs:
                 try:
                     bb = o["bounding_box"]
-                    rows.append((t, p.split("/")[-1], i, o.get("track_id"), o.get("class_name"),
+                    rows.append((t, p.split("::")[-1].split("/")[-1], i, o.get("track_id"), o.get("class_name"),
                                  o.get("score"), bb["position"]["x"], bb["position"]["y"],
                                  bb["position"]["z"], bb.get("yaw"), bb["scale"]["x"],
                                  bb["scale"]["y"], bb["scale"]["z"], o["velocity"]["x"],
@@ -170,7 +180,8 @@ def class_changes(det: pd.DataFrame) -> pd.DataFrame:
     """Every label change inside a track (consecutive observations)."""
     d = det[["track_id", "t_ns", "cls"]].sort_values(["track_id", "t_ns"])
     prev = d.groupby("track_id").cls.shift()
-    ch = d[prev.notna() & (prev != d.cls)].assign(from_cls=prev)
+    m = prev.notna() & (prev != d.cls)
+    ch = d[m].assign(from_cls=prev[m])  # prev[m], not prev: an empty frame would adopt prev's index
     ch = ch.rename(columns={"cls": "to_cls"})
     ch["known_to_known"] = ~ch.from_cls.isin(UNKNOWN_LABELS) & ~ch.to_cls.isin(UNKNOWN_LABELS)
     return ch[["track_id", "t_ns", "from_cls", "to_cls", "known_to_known"]]

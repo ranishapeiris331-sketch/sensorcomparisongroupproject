@@ -1,0 +1,5 @@
+range_band_m,detections,pct_unknown_label,tracks_starting,pct_short_1s
+0-15,29697,0.0,126.0,8.73
+15-30,132692,0.0,1162.0,7.49
+30-45,39471,0.0,494.0,7.89
+45-60,19,0.0,,

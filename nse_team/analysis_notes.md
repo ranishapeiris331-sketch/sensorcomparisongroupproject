@@ -19,6 +19,32 @@
 - Pedestrian occlusion and confirmed ID switches remain unverified unless supported by the specific reviewed evidence.
 - The rendered validation video uses a NewSense bird's-eye-view panel, not camera-projected boxes.
 
+### 2.1 Shared-definition metrics (step C, 2026-11-20)
+
+Computed by `code/run_nse_analysis.py` (same pipeline and definitions as the Ouster analysis, using
+`ouster_arman_leuke/ouster_team/code/objectlist_lib.py`), straight from the object-list zip. Track key =
+`(class, track_id)`. Outputs: `metrics.csv` (Ouster format, join on `metric_id`), `data_dictionary.csv`,
+`comparison_matrix_nse_column.csv`, `tables/`, `figures_and_clips/fig01–fig09`. The older `metrics.csv` and
+`data_dictionary.csv` (CSV export, not on the shared definitions) were replaced. Metrics are computed in NSE's own frame;
+fig05 and fig09 are drawn in the Ouster frame so they can be shown next to the Ouster figures.
+
+- Coverage 600.0 s by the shared definition (last − first + 0.1 s; last − first alone is 599.9 s), 10 Hz, 6,000 frames,
+  0 gaps, 0 repeated timestamps, 0 null/invalid values.
+- 1,782 tracks (5 raw IDs are used by two classes). Short tracks < 1 s: 137 (7.7 %), < 3 s: 34.3 %. **130 of the 137
+  have exactly 10–11 observations**, and only 7 tracks have fewer than 10 (all at the window edges): NSE seems to
+  output a track only once it has about 10 frames, so the 1 s threshold sits right on NSE's floor. Report < 3 s too.
+- Apparent ID switches 408 (22.9 %, 1.30 IDs per object), strict 143; continuity 1.0; 0 interruptions (NSE never
+  resumes an ID after ≥ 3 missing frames; a gap becomes a new ID).
+- Class changes within a track: N/A (0 by construction). Descriptive only: 185 handover candidates between different
+  class groups (mostly Pedestrian ↔ Cyclist/Motorcycle), i.e. class changes that show up as a new ID.
+- Suspected duplicates (< 0.3 m, ≥ 5 frames): 328 pairs, 27.0 % of tracks, 69.9 % of frames (Ouster: 12 pairs, 0.6 %
+  of tracks). Mostly two boxes of different classes on one spot (Cyclist+Pedestrian 197, Cyclist+Motorcycle 52,
+  Motorcycle+Pedestrian 39), about 0.15 m apart. Not yet video-reviewed; the video-confirmed N24 Truck/Bus duplicate
+  only appears at the 0.5 m sensitivity threshold.
+- Position: residual median 0.04 m, jumps > 1 m 0.03 % of steps, steps > 3 m 0, stopped-car jitter 2 cm; but heading
+  flips > 150° in 7.7 % of moving steps (81 % of them about 180°, mostly Pedestrian/Cyclist/Motorcycle boxes).
+- Range p95 34.1 m, regularly covered area 2,464 m² (Ouster 73.2 m, 4,868 m²).
+
 ## 3. Video Validation
 
 ### 3.1 Method

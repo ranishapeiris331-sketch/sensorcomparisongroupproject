@@ -1,17 +1,14 @@
-field,description
-sensor,Sensor name
-timestamp,Detection timestamp with timezone
-track_id,Object tracking identifier
-class_name,Normalised object class
-original_class,Original object class
-confidence,Detection confidence; missing in all records
-x,Object position X
-y,Object position Y
-z,Object position Z
-yaw,Object orientation
-size_x,Object dimension X
-size_y,Object dimension Y
-size_z,Object dimension Z
-velocity_x,Velocity X; missing in all records
-velocity_y,Velocity Y; missing in all records
-source_file,Original NewSense JSON source
+field,meaning,data_type,unit,coordinate_system,missing_invalid_notes
+frames[].frame_timestamp.seconds/.nanosec,"LiDAR frame time (Unix epoch, UTC)","int, int","s, ns",-,"no nulls; 0 repeated timestamps, 0 gaps in window"
+frames[].timestamp_local,"Same frame time as ISO-8601 string, local offset +01:00",string,-,-,consistent with frame_timestamp
+frames[].objects[],Objects reported in this frame,list,-,-,17-59 objects per frame in window
+track_id,"Tracker ID, numbered separately per class",int,-,-,"1777 raw values, 1782 (class, track_id) tracks in window; 5 raw values used by two classes; no nulls. Use (class_name, track_id) as key"
+class_name,Object class label,string,-,-,"7 labels: Pedestrian (104699), Car (50110), Cyclist (30495), Motorcycle (8860), Van (4830), Truck (1631), Bus (1254); no Unknown label"
+score,Detection/classification confidence,float,0-1,-,"range 0.2 to 0.735; 0 % missing; vendor-specific scale, not an accuracy"
+bounding_box.position.x / .y,"Box centre, horizontal",float,m,NSE sensor frame (sensor at origin),"x -39.7 to 34.3, y -41.4 to 34.9; float32 precision"
+bounding_box.position.z,Box centre height,float,m,NSE sensor frame (z up),-2.07 to 0.884
+bounding_box.yaw,Heading of the box around z,float,rad,NSE sensor frame,-3.55 to 3.56
+bounding_box.scale.x / .y / .z,Box length / width / height,float,m,box frame,"L 0.675 to 15.9, W 0.421 to 2.95, H 1.06 to 3.81; 0 zero/negative sizes"
+velocity.x / .y,Velocity vector,float,m/s,NSE sensor frame,"vx -11.2 to 9.8, vy -8.94 to 10; 0 % missing; implied/reported speed when moving, median 1.01"
+"raw zip: <segment>/lidar/<s>.<ns>.pcd x, y, z",Raw point cloud; file name = scan time (epoch),float32,m,NSE sensor frame,median 101146 points per scan; no intensity field
+"raw zip: <segment>/label/<s>.<ns>.json obj_id, obj_type, psr.position/scale/rotation.z",Per-scan copy of the object list (renamed fields),string/float,"m, rad",NSE sensor frame,some label files are empty (scans without objects)

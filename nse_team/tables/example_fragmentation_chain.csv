@@ -1,0 +1,2 @@
+fragmentation_chain_ids,closest_other_track,median_distance_to_it_m,start,end
+Pedestrian:104594 -> Pedestrian:104910 -> Pedestrian:105025 -> Pedestrian:105104 -> Pedestrian:105140 -> Pedestrian:105157 -> Pedestrian:105217,Pedestrian:104753,0.71,07:34:56.409,07:36:21.809
