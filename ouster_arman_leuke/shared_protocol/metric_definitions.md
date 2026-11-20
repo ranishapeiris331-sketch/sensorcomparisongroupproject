@@ -90,11 +90,11 @@ so that Dang only compares values with the same definition. The code is sensor-a
 - **Track key = (class, track_id).** NSE numbers its track IDs separately for each class (e.g. Cyclist
   9515–11292 and Van 9630–9980 overlap), so `track_id` alone joins different objects. Consequence:
   an NSE track cannot change class, so "class changes within a track" is **not comparable** (N/A for NSE).
-- **NSE has no velocity** (fields 100 % empty). The residual-based position jump (> 1 m) would be circular
-  with a position-derived velocity, so it is **N/A for NSE**. The position comparison uses only the
-  measures both sensors support: steps > 3 m, implied-speed outliers, heading flips and stopped jitter
-  (speed derived from positions for both sensors in that comparison).
-- For the ID-switch extrapolation, NSE velocity is taken from its last positions.
+- **NSE velocity and score are available** in the JSON object lists (`velocity.x/y` and `score`, 0 % missing,
+  checked 2026-11-20 on the three window files). Only the earlier NSE CSV export had these columns empty.
+  So all position measures, including the residual-based position jump (> 1 m), and the ID-switch
+  extrapolation use the reported velocity for both sensors, exactly as defined above.
+  (Correction: an earlier version of this section said NSE had no velocity; that was wrong.)
 
 ## Decision rule (fixed 2026-11-20, before the combined matrix was built)
 The weights below were proposed on 2026-11-19 (unchanged since) and fixed as final by Arman on 2026-11-20,
