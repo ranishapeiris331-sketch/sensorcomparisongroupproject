@@ -20,13 +20,35 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 | 1 | Scoring rules fixed (weights, short-track threshold, decision rule) | **Done** (`aea8926`, corrected `c652ed4`) |
 | 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`); NSE duplicate check N25–N28 (Arman) |
 | C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`ca5309d`, `nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
-| D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Next** |
-| E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | Screenshots exist; selection pending |
+| D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Done** 2026-11-20: **no clear overall winner** (fixed NSE 55 / Ouster 45, equal 50 / 50); see "Step D result" |
+| E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | **Next.** Screenshots exist; selection pending |
 | F | Deck (about 9 slides) + dry run | After D + E |
 
 Planned deck: 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
 5 range trade-off; 6 tracking and classification; 7 video evidence (paired scenes); 8 scorecard and recommendation;
 9 limitations and next steps.
+
+## Step D result (verdicts confirmed by Arman, 2026-11-20)
+`combined_results/comparison_matrix.csv` (56 rows; `comparable` = yes / caveat / no / context / video) and
+`combined_results/scorecard.csv`, both rebuilt by the scripts in `combined_results/code/`.
+
+| Criterion (weight) | Verdict | Confidence |
+|---|---|---|
+| Tracking (30) | tie | medium |
+| Detection (20) | Ouster | high |
+| Data quality (20) | NSE | high |
+| Position (15) | NSE | high |
+| Classification (10) | tie | low |
+| Robustness (5) | Ouster | medium |
+
+- Fixed weights NSE 55 / Ouster 45; equal weights 50 / 50 → **"No clear overall winner in this sample"**:
+  NSE delivers cleaner data and more consistent positions; Ouster has fewer multiple-ID problems and twice the range.
+- **Tracking = tie** (first draft said NSE) because of the team's main concern that NSE gives one object multiple
+  IDs. NSE has fewer short tracks, but **IDs per object (ID switches + < 0.3 m duplicate boxes, linked into objects)
+  is NSE 1.65 vs Ouster 1.48** (classified tracks only 1.38). With NSE's 185 class-change IDs as well, NSE is 1.89
+  (Ouster has no equivalent). This combined measure is descriptive (two fixed measures combined, added after the team
+  raised the concern), and duplicates are also scored under Detection.
+- Under the first draft (Tracking = NSE) NSE would have won both weight sets; say this openly if asked.
 
 ## Hard rules
 - Raw data is **read-only**: `/home/arman/Projects/Data29OctVRU/ssdData/`. Never copy raw folders into the repo.
@@ -74,7 +96,8 @@ nse_team/                             <- OFFICIAL NSE deliverables
                                          analysis; its claims are not reliable (see pitfalls)
 final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains the outdated facts listed below)
 ```
-Not created yet: `combined_results/` (step D), the deck (step F).
+combined_results/                     <- step D: comparison_matrix.csv, scorecard.csv, code/ (build scripts)
+Not created yet: the deck (step F).
 
 ## Data facts already established (do not re-derive)
 - **Both sensors use the same JSON object-list schema** (`frames[] → objects[] → track_id, class_name, score,
@@ -127,6 +150,8 @@ Not created yet: `combined_results/` (step D), the deck (step F).
   Ouster's 45.4 % includes tentative Unknown tracks). Use 7.7 % vs 36.5 % (classified, < 1 s).
 - Do **not** claim "NSE has 0 class switches, so better classification" (true by construction, see per-class IDs).
 - Do **not** claim "virtually zero NSE fragmentation" (408 apparent ID switches).
+- Do **not** show NSE's lower ID-switch rate (22.9 vs 32.2 %) alone: it leaves out NSE's duplicate boxes and
+  class-change IDs. Show IDs per object with duplicates (NSE 1.65 vs Ouster 1.48) next to it.
 - Exclude or flag N23's static pedestrians when interpreting NSE pedestrian counts and track durations.
 - Do not count objects beyond NSE's range as NSE misses; do not count full occlusion as a miss for either sensor.
 - Do not present NSE's 7.7 % short tracks as pure tracker quality: NSE practically never outputs tracks under ~10 frames.
@@ -134,8 +159,7 @@ Not created yet: `combined_results/` (step D), the deck (step F).
   common type (Cyclist+Pedestrian) could not be checked on video (N27).
 
 ## Open tasks (in order)
-1. **Step D:** `combined_results/comparison_matrix.csv` with both columns, non-comparable rows marked; scoring with
-   fixed and equal weights.
+1. ~~Step D~~ done (see "Step D result").
 2. **Step E/F:** pick paired screenshots; build the deck; dry run.
 3. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
    old `final_report/NSE_Final_Analysis_Report.md`.

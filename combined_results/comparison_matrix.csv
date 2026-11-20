@@ -1,0 +1,57 @@
+criterion,metric,unit,ouster_value,nse_value,better_if,comparable,favours,note,source
+Data quality,Actual time coverage,s,570.8,600.0,higher,yes,NSE,Ouster starts 29.2 s late (recording starts 07:34:29.2),coverage_s; E01
+Data quality,Coverage of the 600-s window,%,95.1,100.0,higher,yes,NSE,,coverage_pct
+Data quality,Frames delivered of expected (10 Hz),%,88.0,100.0,higher,yes,NSE,,frames_delivered_pct
+Data quality,Effective frame rate,Hz,8.8,10.0,higher,yes,NSE,,effective_hz
+Data quality,Timestamp gaps > 150 ms,count,685,0,lower,yes,NSE,"Ouster gaps come from the perception/export step, not the sensor (only 14 raw scans lost)",gaps_count; E02
+Data quality,Time lost in gaps,s,68.5,0.0,lower,yes,NSE,,gaps_missing_s
+Data quality,Repeated frame timestamps,count,107,0,lower,yes,NSE,first copy kept,repeated_frames
+Data quality,"Null / invalid values, parse errors",count,0,0,lower,yes,tie,,null_values; invalid_values; parse_errors
+Detection,Total detections,count,"275,163","201,879",-,no,-,different coverage and frame rate; use per-frame / per-minute rows,detections_total
+Detection,Detections per covered minute,1/min,"28,924","20,188",-,context,-,depends on covered area (NSE range p95 34 m vs 73 m); more detections is not better without ground truth,detections_per_minute
+Detection,Detections per delivered frame,count,54.8,33.6,-,context,-,same as above; frame-rate independent,detections_per_frame
+Detection,"Suspected duplicates (< 0.3 m, >= 5 frames): pairs",count,12,328,lower,yes,Ouster,"NSE pairs are mostly two classes on one spot (Cyclist+Pedestrian 197, Cyclist+Motorcycle 52)",dup_pairs
+Detection,Suspected duplicates: share of tracks,%,0.6,27.0,lower,yes,Ouster,,dup_tracks_pct
+Detection,Suspected duplicates: share of frames,%,1.3,69.9,lower,yes,Ouster,,dup_frames_pct
+Detection,Suspected duplicates < 0.5 m (sensitivity): share of tracks,%,10.0,32.1,lower,yes,Ouster,0.5 m can include people walking side by side,dup_tracks_pct_0p5m
+Detection,Duplicates checked on video,-,"E09: 1 likely double box (rider + bike), visual check by Claude only","confirmed one road user with two boxes in 2 of 2 checkable pairs (N25, N26); N27/N28 not checkable; N24 Truck+Bus box 1.4 s",-,video,Ouster,do not say all 328 pairs are confirmed,E09; N24-N28
+Detection,Static false tracks,-,none found (longest track 145 s),2 Pedestrian tracks are a pole and a sign (N23; 9.2 % of NSE pedestrian observations),-,video,Ouster,,track_duration_max_s; N23
+Detection,Missed objects,-,not measurable,not measurable,-,no,-,no ground truth; ambulance outside NSE coverage (N07) and full bus occlusion (E16/N16) are not misses,E07/N07; E16/N16
+Classification,Class distribution (display groups),%,"Car 46.4, Pedestrian 37.1, Cyclist 11.0, large 3.0, Unknown 2.4","Pedestrian 51.9, Car 27.2, Cyclist(+Motorcycle) 19.5, large 1.4",-,context,-,different label sets and covered areas; NSE Pedestrian includes static pole/sign (N23),class_counts
+Classification,Tracks with a known-to-known class change,%,9.3,N/A (0 by construction),-,no,-,"NSE IDs are per class, so a track cannot change class (a change becomes a new ID: 185 cross-group handovers, descriptive only)",tracks_known_class_change_pct; nse_cross_group_handovers
+Classification,Classification delay (median),s,0.1,N/A (no Unknown phase),-,no,-,NSE has no Unknown phase,classification_delay_median_s
+Classification,Never-classified tracks,count,494,0,-,no,-,Ouster outputs tentative Unknown tracks; NSE outputs tracks only once classified (design difference),tracks_never_classified; E12
+Classification,"Median moving speed, Cyclist",m/s,3.67,1.47,-,context,-,"plausibility only, not accuracy: NSE Cyclist boxes move at walking speed (cf. Cyclist+Pedestrian duplicates)",median_speed_moving_Cyclist
+Classification,Bus scene: 3 cyclists (E16/N16),-,1 of 3 labelled Cyclist (2 as Pedestrian),0 of 3 labelled Cyclist (Pedestrian/Motorcycle),-,video,Ouster,cyclists per Arman's review; Hammad's first review judged them pedestrians (disagreement recorded),E16; N16
+Classification,Other label errors seen on video,-,ambulance flickers Car/Truck 93 times (E07),both cyclists labelled Motorcycle (N25); brief Car labels on people in VRU group (N03); pole/sign as Pedestrian (N23); van correct (N20),-,video,tie,"examples on both sides, no common denominator",E07; N03; N20; N23; N25
+Tracking,Classified tracks per covered minute,1/min,316.7,178.2,-,context,-,depends on covered area and on fragmentation,unique_tracks; tracks_never_classified; coverage_s
+Tracking,"Short tracks < 1 s (classified, primary)",%,36.5,7.7,lower,caveat,NSE,NSE outputs a track only after ~10 frames (130 of 137 short tracks have 10-11 obs): 1 s sits on NSE's floor,short_tracks_1s_classified_pct; nse_short_1s_at_10_11_obs
+Tracking,"Short tracks < 3 s (classified, sensitivity)",%,55.7,34.3,lower,yes,NSE,Ouster value computed from tables/track_summary.csv (classified tracks); above NSE's ~1 s floor,track_summary.csv; short_tracks_3s_classified_pct
+Tracking,Median track duration (classified),s,2.1,5.2,higher,yes,NSE,NSE is longer despite covering half the area,track_duration_median_classified_s
+Tracking,Apparent ID switches (share of tracks),%,32.2,22.9,lower,caveat,NSE,upper bound; NSE class changes create new IDs that the rule excludes (cross-group). Counting NSE's 185 cross-group handovers too: 33.3 % (about equal to Ouster),handover_candidates_pct; nse_cross_group_handovers
+Tracking,IDs per stitched object,ratio,1.48,1.30,lower,caveat,NSE,same caveat; see the two 'IDs per object' rows below for duplicates and class-change IDs,ids_per_object_stitched
+Tracking,Strict ID switches (share of tracks),%,18.5,8.0,lower,caveat,NSE,strict sensitivity setting; same caveat,handover_candidates_strict / unique_tracks
+Tracking,IDs per object: ID switches + duplicate boxes,ratio,1.48 (classified tracks only: 1.38),1.65,lower,caveat,Ouster,"team concern 'one object, multiple IDs': tracks linked into objects by the handover rule (one after the other) and by the < 0.3 m duplicate pairs (at the same time); same rules for both sensors. Descriptive combination of two fixed measures, added 2026-11-20 (not in metric_definitions.md); duplicates are also scored under Detection",tables/handovers.csv; tables/duplicate_pairs.csv
+Tracking,IDs per object: + NSE class-change IDs,ratio,not computed (Ouster keeps its ID when the class changes),1.89,-,context,-,adds NSE's 185 cross-group handovers (a class change starts a new NSE ID); switches + class-change IDs without duplicates: 1.49,tables/nse_cross_group_handovers.csv
+Tracking,Interruptions (same ID returns after >= 3 frames),count,411,0,-,no,-,"NSE never resumes an ID (a gap becomes a new ID), so 0 by construction",interruptions
+Tracking,Track continuity (mean),ratio,0.98,1.00,-,no,-,1.0 by construction for NSE (same reason),track_continuity_mean
+Tracking,Longest track,s,145.0,599.9,-,context,-,NSE max is a pole (N23); without the two static objects 217.4 s,track_duration_max_s; N23
+Position,"Residual vs reported velocity, median",m,0.057,0.044,lower,yes,NSE,"consistency, not accuracy (no reference positions)",residual_median_m
+Position,"Residual, 99th percentile",m,1.44,0.48,lower,yes,NSE,,residual_p99_m
+Position,Position jumps > 1 m (residual),% of steps,1.04,0.03,lower,yes,NSE,part of Ouster's jumps are parked cars in a parking lot (E11),position_jumps_1m_pct; E10; E11
+Position,Steps > 3 m,% of steps,0.086,0.000,lower,yes,NSE,,position_jumps_3m / position_steps
+Position,Implied-speed outliers,% of steps,2.089,0.065,lower,yes,NSE,,implied_speed_outliers
+Position,Heading flips > 150 deg while moving,% of moving steps,0.51,7.66,lower,yes,Ouster,"NSE: 81 % about 180 deg, mostly on VRU boxes",heading_flips
+Position,Stopped-car jitter (median std),m,0.061,0.022,lower,yes,NSE,328 vs 75 stopped segments,stopped_car_jitter_median_m
+Position,Car length variation within a track (median CV),ratio,0.029,0.023,lower,yes,NSE,tracks with >= 20 observations,car_length_cv_median
+Position,Velocity ratio (displacement / reported velocity),ratio,1.004,1.006,closer to 1,yes,tie,,velocity_ratio_median
+Position,Absolute position error,-,not measurable,not measurable,-,no,-,no reference positions,position_accuracy
+Robustness,Detection range (95th percentile),m,73.2,34.1,higher,yes,Ouster,compare p95 with p95; range gets its own trade-off slide (no extra weight),range_p95_m
+Robustness,Regularly covered area,m2,"4,868","2,464",higher,yes,Ouster,depends also on sensor placement and configuration,area_covered_m2
+Robustness,"ID switches per 1000 obs, low-density bins",per 1000 obs,3.60,1.42,lower,caveat,NSE,terciles are sensor-specific (NSE sees fewer objects per frame); NSE cross-class caveat as in Tracking,id_switch_rate_low_density
+Robustness,"ID switches per 1000 obs, high-density bins",per 1000 obs,4.26,2.36,lower,caveat,NSE,"same caveat; increase low to high: Ouster x1.18, NSE x1.67",id_switch_rate_high_density
+Robustness,Track ends occluded without recovery,% of ends,7.9,6.6,-,context,-,occlusion is judged against each sensor's own vehicle boxes,track_end_occluded
+Robustness,"Track ends inside the scene, unexplained",% of ends,6.9,10.2,-,context,-,,track_end_interior
+Robustness,Full occlusion by a bus (E16/N16),-,"3 cyclists lost 8.5 s, back as new IDs","3 cyclists lost 10.3 s, back as new IDs",-,video,tie,"occlusion, not a miss, for both",E16; N16
+Robustness,ID kept through occlusion,-,Car 52365 recovers its ID after 8.9 s behind another car (E06),not possible by design (NSE never resumes an ID),-,video,Ouster,"E06: data + render check by Claude, not reviewed by a person",E06
+Robustness,"Object beyond NSE coverage (ambulance, E07/N07)",-,tracked (51118),no object (outside coverage),-,video,Ouster,"range difference, not an NSE miss",E07; N07
