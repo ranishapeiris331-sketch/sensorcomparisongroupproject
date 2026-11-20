@@ -1,0 +1,16 @@
+field_name,meaning,data_type,unit,coordinate_system,missing_invalid_notes,sample_value
+frame_timestamp.seconds,NSE sensor object/frame attribute,int64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,1793255400
+frame_timestamp.nanosec,NSE sensor object/frame attribute,int64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,9456833
+timestamp_local,NSE sensor object/frame attribute,object,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,2026-10-29T07:30:00.009457+01:00
+obj.track_id,NSE sensor object/frame attribute,int64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,9003
+obj.class_name,NSE sensor object/frame attribute,object,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,Cyclist
+obj.score,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,0.3558492660522461
+obj.bounding_box.position.x,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,-18.786134719848633
+obj.bounding_box.position.y,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,21.805843353271484
+obj.bounding_box.position.z,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,-0.747866690158844
+obj.bounding_box.yaw,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,1.9967814683914185
+obj.bounding_box.scale.x,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,1.8201287984848022
+obj.bounding_box.scale.y,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,0.7191872596740723
+obj.bounding_box.scale.z,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,1.6916712522506714
+obj.velocity.x,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,-0.0732257217168808
+obj.velocity.y,NSE sensor object/frame attribute,float64,seconds / meters / ID / label,NSE local intersection Cartesian (meters),Nulls in sample: 0/393,0.18888446688652039
