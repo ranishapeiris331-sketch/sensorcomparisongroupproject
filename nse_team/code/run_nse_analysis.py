@@ -1019,8 +1019,9 @@ mx = [
      f"{v('dup_frames_pct'):.1f} % of frames); 0.5 m: {v('dup_pairs_0p5m')} pairs",
      "two IDs with centres < 0.3 m apart in >= 5 frames (0.5 m = sensitivity)",
      f"comparable (same definition); NSE pairs are mostly two boxes of different classes on one spot: {dup_mix} "
-     "(original labels); the video-confirmed N24 Truck/Bus duplicate appears only in the 0.5 m list; the 0.3 m "
-     "pairs are not yet video-reviewed", "tables/duplicate_pairs.csv; N24"),
+     "(original labels). Video check of 4 pairs (Arman): both checkable pairs are one road user with two boxes "
+     "(N25 Cyclist+Motorcycle on one of two cyclists, N26 Car box on a van); Cyclist+Pedestrian (N27) and "
+     "Pedestrian+Pedestrian (N28) not checkable (glare, blur). N24 Truck/Bus duplicate appears only in the 0.5 m list", "tables/duplicate_pairs.csv; N24-N28"),
     ("Class distribution", f"{grp_txt} (display groups; Cyclist incl. Motorcycle, Car incl. Van); no Unknown label",
      "share of detections by display group",
      f"compare only via the display mapping; Pedestrian includes {100 * n23_obs / cc['Pedestrian']:.1f} % static "

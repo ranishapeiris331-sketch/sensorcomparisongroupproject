@@ -39,8 +39,11 @@ fig05 and fig09 are drawn in the Ouster frame so they can be shown next to the O
   class groups (mostly Pedestrian ↔ Cyclist/Motorcycle), i.e. class changes that show up as a new ID.
 - Suspected duplicates (< 0.3 m, ≥ 5 frames): 328 pairs, 27.0 % of tracks, 69.9 % of frames (Ouster: 12 pairs, 0.6 %
   of tracks). Mostly two boxes of different classes on one spot (Cyclist+Pedestrian 197, Cyclist+Motorcycle 52,
-  Motorcycle+Pedestrian 39), about 0.15 m apart. Not yet video-reviewed; the video-confirmed N24 Truck/Bus duplicate
-  only appears at the 0.5 m sensitivity threshold.
+  Motorcycle+Pedestrian 39), about 0.15 m apart. Video check of one pair per type (Arman, N25–N28): the two
+  checkable pairs are one road user with two boxes (N25: two cyclists in the camera, three NSE boxes, two of them on
+  one cyclist, both cyclists labelled Motorcycle; N26: a Car box on a van that has a car next to it). The
+  Cyclist+Pedestrian (N27, sun glare) and Pedestrian+Pedestrian (N28, blurry) pairs could not be checked. The N24
+  Truck/Bus duplicate only appears at the 0.5 m sensitivity threshold.
 - Position: residual median 0.04 m, jumps > 1 m 0.03 % of steps, steps > 3 m 0, stopped-car jitter 2 cm; but heading
   flips > 150° in 7.7 % of moving steps (81 % of them about 180°, mostly Pedestrian/Cyclist/Motorcycle boxes).
 - Range p95 34.1 m, regularly covered area 2,464 m² (Ouster 73.2 m, 4,868 m²).

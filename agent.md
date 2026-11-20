@@ -18,8 +18,8 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 | Step | What | Status |
 |---|---|---|
 | 1 | Scoring rules fixed (weights, short-track threshold, decision rule) | **Done** (`aea8926`, corrected `c652ed4`) |
-| 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`) |
-| C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
+| 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`); NSE duplicate check N25–N28 (Arman) |
+| C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`ca5309d`, `nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
 | D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Next** |
 | E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | Screenshots exist; selection pending |
 | F | Deck (about 9 slides) + dry run | After D + E |
@@ -63,7 +63,7 @@ ouster_arman_leuke/
   ouster_team/code/objectlist_lib.py  <- sensor-agnostic loader + metric functions (use for NSE in step C)
   ouster_team/code/run_ouster_analysis.py  <- Ouster pipeline (adapt for NSE in step C)
 nse_team/                             <- OFFICIAL NSE deliverables
-  evidence_log.csv                    <- N01–N24 (human-reviewed rows are signed)
+  evidence_log.csv                    <- N01–N28 (human-reviewed rows are signed; N25–N28 = duplicate check)
   analysis_notes.md                   <- NSE notes incl. video validation §3
   metrics.csv, data_dictionary.csv    <- shared definitions (step C), same format/metric_ids as Ouster
   comparison_matrix_nse_column.csv, tables/, figures_and_clips/fig01–fig09  <- step C outputs
@@ -97,7 +97,8 @@ Not created yet: `combined_results/` (step D), the deck (step F).
   - **NSE ~10-frame track floor:** 130 of the 137 NSE tracks < 1 s have exactly 10–11 observations; only 7 tracks
     have < 10. The < 1 s threshold sits on NSE's floor → always show < 3 s next to it.
   - **Duplicates:** NSE 328 pairs < 0.3 m (27.0 % of tracks, 69.9 % of frames) vs Ouster 12 (0.6 %). Mostly two
-    classes on one spot (Cyclist+Pedestrian, Cyclist+Motorcycle). Not video-reviewed yet (N24 only at 0.5 m).
+    classes on one spot (Cyclist+Pedestrian, Cyclist+Motorcycle). Video check (Arman, N25–N28): 2 of 2 checkable pairs confirmed as one road user
+    with two boxes (N25 cyclist, N26 van); the Cyclist+Pedestrian and Pedestrian+Pedestrian pairs were not checkable.
   - **Position:** NSE smoother (jumps > 1 m 0.03 % vs 1.04 %; stopped jitter 2 vs 6 cm; residual 0.04 vs 0.06 m), but
     heading flips 7.7 % vs 0.5 % of moving steps (mostly ~180° on VRU boxes).
   - Covered area NSE 2,464 m² vs Ouster 4,868 m²; detections per frame 33.6 vs 54.8.
@@ -116,6 +117,10 @@ Not created yet: `combined_results/` (step D), the deck (step F).
   observations, set NSE's max track duration 599.9 s). Ouster has no such static track (max 145 s).
 - **N24:** NSE Truck 2171 + Bus 556 = duplicate box on one truck for 1.4 s (07:37:22).
 - **N21** (Truck → Bus with same ID) is not supported by the data: unresolved, not used.
+- **NSE duplicate boxes (N25–N28, Arman):** N25 (07:38:29–35): two cyclists in the camera, three NSE boxes; Motorcycle
+  7998 + Cyclist 10464 sit on one cyclist, and both cyclists are labelled Motorcycle. N26 (07:39:38–07:40:04): Car
+  12162 is drawn on Van 9801 (a car stands next to the van in the camera). N27 (Cyclist+Pedestrian, sun glare) and
+  N28 (Pedestrian+Pedestrian, blurry) could not be checked. Screenshots: `newsense_*_dup*.png`.
 
 ## Pitfalls (do not repeat)
 - Do **not** use "0.11 % NSE short tracks vs 45.4 % Ouster" (different definitions: < 5 observations vs < 1 s, and
@@ -125,15 +130,14 @@ Not created yet: `combined_results/` (step D), the deck (step F).
 - Exclude or flag N23's static pedestrians when interpreting NSE pedestrian counts and track durations.
 - Do not count objects beyond NSE's range as NSE misses; do not count full occlusion as a miss for either sensor.
 - Do not present NSE's 7.7 % short tracks as pure tracker quality: NSE practically never outputs tracks under ~10 frames.
-- Do not call the NSE 0.3 m duplicate pairs "confirmed double detections" until someone reviews examples on video.
+- NSE duplicates: say "confirmed in 2 of 2 checkable examples (N25, N26)", not "all 328 pairs confirmed"; the most
+  common type (Cyclist+Pedestrian) could not be checked on video (N27).
 
 ## Open tasks (in order)
-1. (Optional, before D) video-check 2–3 NSE duplicate pairs from `nse_team/tables/duplicate_pairs.csv`, e.g.
-   Van 9801 + Car 12162 (07:39:38–07:40:04), Pedestrian 108901 + Cyclist 11215 (07:43:17–31).
-2. **Step D:** `combined_results/comparison_matrix.csv` with both columns, non-comparable rows marked; scoring with
+1. **Step D:** `combined_results/comparison_matrix.csv` with both columns, non-comparable rows marked; scoring with
    fixed and equal weights.
-3. **Step E/F:** pick paired screenshots; build the deck; dry run.
-4. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
+2. **Step E/F:** pick paired screenshots; build the deck; dry run.
+3. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
    old `final_report/NSE_Final_Analysis_Report.md`.
 
 ## Git notes
