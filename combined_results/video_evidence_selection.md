@@ -31,6 +31,9 @@ Made with `render_overlay.py zoom` (Ouster) and the new matching `render_overlay
    no Cyclist. While the bus is between the LiDAR and the group (bus boxes Ouster 51494, NSE 599 lie across the line of
    sight), neither sensor has a box there (Ouster 8.5 s, NSE 10.3 s) → occlusion, not a miss, for both. Afterwards both
    give only new Pedestrian IDs.
+   Arman (2026-11-20): the cyclists right of the bus in AngleView1 are the waiting cyclists; they get hidden by the bus
+   as it passes. At 07:43:22 they are still visible in the camera panel, so caption the occlusion from the LiDAR's line
+   of sight (box geometry), not as "hidden in the camera".
 3. **Ambulance (07:42:34): range.** Ouster 51118 (labelled Truck in this frame; Car/Truck flicker overall) at
    (−37, −28) m, 38 m from the NSE sensor; NSE has nothing there yet. NSE picks it up 4.5 s later as Van 9911 and tracks
    it for 78.6 s while it stands. **Do not say NSE never sees it.**
