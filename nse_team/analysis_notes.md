@@ -23,7 +23,7 @@
 
 ### 3.1 Method
 
-The NSE overlay video was reviewed alongside its camera views for selected scenes. Visual observations in this section are attributed to Hammad's review on 2026-11-20. Data-derived observations are distinguished from visual observations in the evidence log.
+The NSE overlay video was reviewed alongside its camera views for selected scenes. Visual observations in this section are attributed to Hammad's review on 2026-11-20, except the N16 second review, N23 and N24, which are Arman's review on 2026-11-20. Data-derived observations are distinguished from visual observations in the evidence log.
 
 The review covered:
 - N01 — visual synchronisation
@@ -34,6 +34,8 @@ The review covered:
 - N07 — ambulance and range
 - N20 — Van 9718
 - N21 — long-range vehicle tracking and classification
+- N23 — static pedestrian tracks (Arman)
+- N24 — Truck/Bus duplicate box (Arman)
 
 The review is qualitative. It does not establish ground truth, detection accuracy, or one-to-one correspondence between all camera-visible road users and sensor tracks.
 
@@ -67,6 +69,8 @@ The reviewer confirmed that the three waiting people were correctly classified a
 
 During the interval around 07:43:19–07:43:30, only the people's heads were visible around the bus. Their bodies were substantially occluded. The disappearance of their boxes during this interval is therefore consistent with visual occlusion; it is not sufficient evidence of a detection failure.
 
+**Second review (Arman, 2026-11-20).** All three waiting people are cyclists, which differs from the first review's class assessment above. During the bus passage they are fully hidden; nothing of them is visible in AngleView1. Data: before the bus, NSE has Pedestrian 108926, 108934, 109032 and Motorcycle 8513 (at about the same position as 108934) at the spot, with no Cyclist label. NSE has no box there from 07:43:19.8 to 07:43:30.1 (10.3 s), then only new Pedestrian IDs (109157, 109165, 109170). Conclusion: lost during full occlusion, not a miss; class error and ID loss remain. Ouster behaves similarly (E16: 8.5 s gap, 2 of 3 cyclists labelled Pedestrian, only new Pedestrian IDs afterwards).
+
 #### N08 — Cyclist Through Crowd (07:41:48–07:41:56)
 
 The reviewer observed a cyclist initially visible in the overlay. After a crowd moved into the area, the cyclist disappeared from view. The intermittent visibility may be related to crowd occlusion. The review does not establish whether the track was lost, temporarily occluded, or reacquired under another ID.
@@ -89,13 +93,23 @@ The reviewer observed a vehicle being tracked during movement at longer range, w
 
 This is a qualitative observation. No exact range or timestamp was recorded for the class change, so it should not be used as a quantified range threshold.
 
+**Note (Arman, 2026-11-20).** The data contains no NSE track that changes from Truck to Bus with the same ID, and no Truck track followed by a Bus track at the same place. The only Truck/Bus overlap found is the duplicate in N24 (about 8 m from the sensor, not long range). Because the timestamp was not recorded, N21 stays unresolved and is not used in the comparison.
+
+#### N23 — Static Pedestrian Tracks (07:34:00–07:43:59)
+
+Two NSE Pedestrian tracks never move: Pedestrian 15280 (whole window, 6,000 observations, position spread ≤ 0.05 m, about 7 m from the NSE sensor) and Pedestrian 101947 (07:34:00.0–07:40:02.9, 3,630 observations, spread 0.00 m, about 3 m from the sensor). Arman's review: the camera shows a pole and a sign at these spots, so these are static objects detected as pedestrians (false detections). Together they make up 9,630 of 104,699 NSE pedestrian observations (9.2 %) and set NSE's maximum track duration (599.9 s). Ouster has no comparable static track (its longest track is 145 s).
+
+#### N24 — Truck/Bus Duplicate Box (07:37:22.2–07:37:23.6)
+
+NSE Truck 2171 and Bus 556 are two boxes on one vehicle for 1.4 s (centres 0.1–0.7 m apart over 15 shared frames, both about 9 m long, about 8 m from the NSE sensor). Arman's review: the camera shows one big truck, so the Truck label is right and Bus 556 is a duplicate box.
+
 ### 3.4 Comparison with Ouster Evidence
 
 Comparisons below are limited to scenes or criteria with a meaningful correspondence. Similar timestamps or scene descriptions do not prove that the same physical objects were tracked by both systems.
 
 - **N01 / Ouster E15 — Synchronisation:** Both records concern camera-to-LiDAR synchronisation. NSE's reviewed movements appeared consistent across views. Ouster E15 documents the stated camera offsets and its own visual verification. These are supporting observations, not an independent clock-calibration test of NSE.
 - **N03 / Ouster E03 — Dense VRU group:** Both concern a group of pedestrians and cyclists. NSE review found mostly stable IDs with some flickering and brief class changes. Ouster E03 describes a group moving together and notes that individual people were not matched one-to-one. The reported counts and tracks must not be treated as directly equivalent.
-- **N16 / Ouster E16 — Bus occlusion:** Both concern a bus obstructing people. In the NSE review, the three waiting people were classified as pedestrians and were substantially obscured. Ouster E16 describes three cyclist tracks and two pedestrian tracks, with cyclist boxes absent during bus occlusion. The classifications and track counts differ; no one-to-one object correspondence is established.
+- **N16 / Ouster E16 — Bus occlusion:** Same scene, same three cyclists (second review by Arman for both sensors, 2026-11-20). Both sensors lose them while the bus fully hides them (NSE 10.3 s, Ouster 8.5 s), so neither is counted as a miss. Classification differs: Ouster labels 1 of the 3 as Cyclist before the bus, NSE none (Pedestrian and Motorcycle). Both come back only as new Pedestrian IDs. The first NSE review judged the three as pedestrians; the reviewers disagree on that point.
 - **N08 / Ouster E08 — Cyclist visibility:** Both involve a cyclist track becoming unavailable during a crowded or obstructed scene. NSE's reviewed cyclist disappeared after a crowd moved into the area. Ouster E08 describes a cyclist whose line of sight was blocked by a car. The occluders and circumstances differ, so these are not equivalent track-loss cases.
 - **N14 / Ouster E14 — Normal traffic:** Both records concern the 07:38:00 normal-traffic scene. The NSE reviewer reported no obvious missing road users in the reviewed frame. Ouster E14 reports no contradiction between its stream and the synchronised camera views, while noting that individual objects were not matched. Neither review establishes object-by-object detection completeness.
 - **N07 — Ambulance and range:** No directly corresponding Ouster evidence row has been established for this specific NSE coverage observation. Ouster's larger reported coverage should not be used to imply that it observed the same ambulance.

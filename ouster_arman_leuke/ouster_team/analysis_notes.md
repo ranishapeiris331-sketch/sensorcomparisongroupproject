@@ -74,9 +74,10 @@ Figure: `figures_and_clips/fig01_coverage_timeline.png`. Lists: `tables/frame_ga
 Reviewed examples: a pedestrian box on top of a cyclist (E09, 07:39:43), the dense VRU group (E03, 07:35:30–07:36:45;
 confirmed in AngleView1: about 18–20 pedestrians and cyclists cross at 07:36:20), and the peak load (E04).
 **Misses could not be counted.** There is no ground truth, and the cameras do not show the same area as the LiDAR
-one-to-one. In the reviewed timestamps **one miss was observed** (E16): at 07:43:20–07:43:29, 3 cyclists stay
-visible in AngleView1 while a passing bus hides them from the sensor, and Ouster has no box at that spot for about
-8.5 s. No other road user without a box was seen; the camera resolution is low, so small or distant misses could
+one-to-one. In the reviewed timestamps **no miss of a visible road user was observed**. In the bus scene (E16)
+Ouster has no box for 3 waiting cyclists for about 8.5 s (07:43:20–07:43:29), but a second review (Arman,
+2026-11-20) found them fully hidden behind the bus in AngleView1 during that time, so this is occlusion, not a miss
+(NSE behaves the same, N16). No road user without a box was seen; the camera resolution is low, so small or distant misses could
 go unnoticed.
 Per-minute counts: `tables/per_minute.csv`; class table: `tables/class_counts.csv`; charts: fig02, fig03.
 
@@ -143,7 +144,7 @@ because there are no reference positions. Outlier list: `tables/position_outlier
 - **Occlusion:** 50 % of the 411 recovered interruptions had a vehicle box crossing the sensor's line of sight
   at the moment of loss, so the tracker bridges occlusions with the same ID (E06). 273 track ends (7.9 %)
   were occluded with no recovery. E08: a 103-s cyclist track ends behind a car while the cyclist keeps riding
-  (video-confirmed). E16: 3 waiting cyclists are lost while a bus passes, are not detected for about 8.5 s, and
+  (video-confirmed). E16: 3 waiting cyclists are lost while a bus passes and fully hides them, have no box for about 8.5 s, and
   come back only as short new Pedestrian IDs.
 - **Overlap / groups:** dense pedestrian and cyclist groups at the crossing south of the sensor produce most
   short IDs and suspected duplicates (E03, E05, E09). 7.2 % of track ends overlap another object.
@@ -187,12 +188,13 @@ because there are no reference positions. Outlier list: `tables/position_outlier
   - Cyclist 44883 (E08) keeps riding with the crowd after its track ends: a real track loss.
   - Track 51118 (E07) is an ambulance van.
   - Bus scene (E16): 2 pedestrians in the middle of the street have boxes; of 3 waiting cyclists, 2 are labelled
-    Pedestrian, and all 3 are lost for about 8.5 s while a bus passes, then come back as new Pedestrian IDs.
+    Pedestrian, and all 3 are lost for about 8.5 s while a bus passes and fully hides them (second review
+    2026-11-20), then come back as new Pedestrian IDs.
   - E05 and E11 are outside the camera views. E11 is a parking lot (local knowledge).
   - At 07:38:00 View 1 shows several cyclists and pedestrians crossing while Ouster has a stream of cyclists and
     pedestrians on the diagonal path (E14). Individual objects were not matched one-to-one.
 - Requested examples: normal traffic E14; pedestrian E03; cyclist E09/E08; occlusion/overlap E06/E05;
-  failure cases E05, E08, E10, E16 (miss behind a bus).
+  failure cases E05, E08, E10, E16 (class error and ID loss behind a bus).
 
 ## 10. Conclusion
 
@@ -211,8 +213,8 @@ because there are no reference positions. Outlier list: `tables/position_outlier
   stable tracks.
 - Label instability: Pedestrian↔Cyclist and Car↔Truck swaps in 9.3 % of classified tracks; standing cyclists
   can be labelled Pedestrian (E16).
-- Occlusion by large vehicles can cause real misses: 3 cyclists undetected for about 8.5 s behind a bus, then
-  re-detected with new IDs (E16).
+- Full occlusion by a large vehicle causes ID loss and re-detection under the wrong class: 3 cyclists hidden
+  behind a bus for about 8.5 s come back as new Pedestrian IDs (E16; NSE behaves the same, N16).
 
 **Unresolved:** whether E05-type chains are second persons or duplicates (not visible in the cameras); the
 exact miss rate; the exact camera offsets to better than about ±2 s (−54 s / −79 s, found by watching and

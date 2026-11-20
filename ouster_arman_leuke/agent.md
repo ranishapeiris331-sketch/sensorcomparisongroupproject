@@ -107,9 +107,10 @@ opencv-python-headless). System `python3` has no numpy.
 
 ## OPEN TASKS
 ### Human review: DONE (Arman, 2026-11-19)
-Arman watched the corrected-sync video and reviewed E03, E05, E07, E08, E11 and E15, and found one miss (new row
-**E16**, bus scene 07:43:15–29: 3 cyclists hidden by Bus 51494 for about 8.5 s, then re-detected as new Pedestrian
-IDs). His findings are in `evidence_log.csv` (`reviewed_by` = "Arman (video review 2026-11-19)") and in
+Arman watched the corrected-sync video and reviewed E03, E05, E07, E08, E11 and E15, and added row
+**E16** (bus scene 07:43:15–29: 3 cyclists hidden by Bus 51494 for about 8.5 s, then re-detected as new Pedestrian
+IDs). A second review (Arman, 2026-11-20) found the cyclists fully hidden by the bus during the gap, so E16 is
+occlusion with class error and ID loss, not a miss (NSE behaves the same, N16). His findings are in `evidence_log.csv` (`reviewed_by` = "Arman (video review 2026-11-19)") and in
 `analysis_notes.md` §4–§10. E05 and E11 stay open because those spots are outside the camera views.
 Rows without Arman's name (E01, E02, E04, E06, E09, E10, E12–E14) are data-derived or agent visual checks; do not add
 a person's name to them unless that person says they reviewed them.
