@@ -1,0 +1,8 @@
+cls,Observations,Observation_Pct,Unique_Tracks
+Pedestrian,104699,51.86,814
+Car,50110,24.82,412
+Cyclist,30495,15.11,345
+Motorcycle,8860,4.39,146
+Van,4830,2.39,38
+Truck,1631,0.81,16
+Bus,1254,0.62,6
