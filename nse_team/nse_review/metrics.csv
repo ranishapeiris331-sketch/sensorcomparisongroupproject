@@ -1,0 +1,24 @@
+Metric,NSE
+Sensor,NewSense Engineering (NSE)
+Files in window,3
+Actual start,2026-10-29 07:34:00.009310+01:00
+Actual end,2026-10-29 07:43:59.909029+01:00
+Actual time coverage (seconds),599.9
+Missing duration vs 600s (seconds),0.1
+Unique timestamps,6000
+Timestamp gaps > 1.0s,0
+Max timestamp gap (seconds),0.102
+"Duplicate (time, track_id) records",0
+Null/invalid coordinate records,0
+Total detections (observations),201879
+Detections per minute,20187.9
+Unique tracks,1777
+Mean observations per track,113.61
+Min track duration (seconds),0.0
+Mean track duration (seconds),11.97
+Median track duration (seconds),5.2
+Max track duration (seconds),599.9
+Short/broken tracks (< 5 obs),2
+Tracks with class switches,5
+Consecutive position jumps (> 3.0m),5
+Speed outliers (> 35 m/s),0
