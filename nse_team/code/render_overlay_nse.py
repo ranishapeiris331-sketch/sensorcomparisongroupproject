@@ -31,6 +31,7 @@ Time alignment (reference = LiDAR time)
 Usage (Python env: /home/arman/Projects/Data29OctVRU/.venv/bin/python)
   python render_overlay_nse.py video                         # full 10-min mp4 (parallel)
   python render_overlay_nse.py snap 07:35:20.0 [more...]     # PNG screenshots
+  python render_overlay_nse.py zoom 07:43:17.0 13 0 12 E16   # BEV close-up: time, centre x y, half-size (m), tag
   python render_overlay_nse.py clip 07:36:10 07:36:20 name   # cut a clip from the video
 """
 from __future__ import annotations
@@ -353,6 +354,24 @@ def snaps(times, outdir=None):
         print(fn)
 
 
+def zoom(t, cx, cy, r, tag):
+    """BEV-only close-up (960x960) of a (2r x 2r) m box around (cx, cy) in the Ouster frame.
+    Same call and crop as Ouster's render_overlay.py zoom, so the two close-ups can be paired."""
+    global X0, X1, Y0, Y1, PPM
+    X0, X1, Y0, Y1 = cx - r, cx + r, cy - r, cy + r
+    PPM = BEV / (2 * r)
+    ctx = Ctx()
+    T = hms_to_ns(t)
+    bev, info = render_bev(ctx, T)
+    header(bev, T, info)
+    cv2.putText(bev, f"ZOOM: x {X0:.0f}..{X1:.0f} m, y {Y0:.0f}..{Y1:.0f} m (grid 10 m)", (10, 110),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1, cv2.LINE_AA)
+    outdir = os.path.join(OUT_DIR, "screenshots_overlay")
+    fn = os.path.join(outdir, f"newsense_zoom_{tag}_{t.replace(':', '').replace('.', '_')}.png")
+    cv2.imwrite(fn, bev)
+    print(fn)
+
+
 def clip(a, b, name):
     src = os.path.join(OUT_DIR, "newsense_overlay_0734-0744.mp4")
     ta = (hms_to_ns(a) - WIN_START_NS) / 1e9
@@ -371,5 +390,7 @@ if __name__ == "__main__":
         make_video()
     elif cmd == "snap":
         snaps(sys.argv[2:])
+    elif cmd == "zoom":
+        zoom(sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6])
     elif cmd == "clip":
         clip(*sys.argv[2:5])

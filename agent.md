@@ -21,8 +21,8 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 | 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`); NSE duplicate check N25–N28 (Arman) |
 | C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`ca5309d`, `nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
 | D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Done** 2026-11-20: **no clear overall winner** (fixed NSE 55 / Ouster 45, equal 50 / 50); see "Step D result" |
-| E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | **Next.** Screenshots exist; selection pending |
-| F | Deck (about 9 slides) + dry run | After D + E |
+| E | Paired screenshots for slide 7 | **Done** 2026-11-20: E03/N03, E16/N16 (before + during), E07/N07, and **N25 instead of E08/N08** (no difference between sensors there); full frames + matching zoom crops; captions in `combined_results/video_evidence_selection.md` |
+| F | Deck (about 9 slides) + dry run | **Next** |
 
 Planned deck: 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
 5 range trade-off; 6 tracking and classification; 7 video evidence (paired scenes); 8 scorecard and recommendation;
@@ -90,13 +90,14 @@ nse_team/                             <- OFFICIAL NSE deliverables
   metrics.csv, data_dictionary.csv    <- shared definitions (step C), same format/metric_ids as Ouster
   comparison_matrix_nse_column.csv, tables/, figures_and_clips/fig01–fig09  <- step C outputs
   code/run_nse_analysis.py            <- NSE pipeline (reads the object-list zip directly; ~35 s)
-  code/render_overlay_nse.py          <- NSE overlay video / snap / clip (NSE → Ouster transform R_NO, T_NO)
+  code/render_overlay_nse.py          <- NSE overlay video / snap / zoom / clip (NSE → Ouster transform R_NO, T_NO)
   figures_and_clips/screenshots_overlay/  <- NSE snapshots (matching Ouster ones in ouster_team/.../screenshots/)
   nse_review_final-20261120T002951Z-1-001/  <- Leuke's AI-drafted NSE review: use ONLY its clips and range
                                          analysis; its claims are not reliable (see pitfalls)
 final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains the outdated facts listed below)
 ```
 combined_results/                     <- step D: comparison_matrix.csv, scorecard.csv, code/ (build scripts)
+combined_results/video_evidence_selection.md  <- step E: chosen screenshot pairs, captions, data checks
 Not created yet: the deck (step F).
 
 ## Data facts already established (do not re-derive)
@@ -132,10 +133,15 @@ Not created yet: the deck (step F).
   NSE 10.3 s) → occlusion, **not a miss**, for both. Classification: Ouster labels 1 of 3 as Cyclist, NSE none
   (Pedestrian / Motorcycle). Both come back only as new Pedestrian IDs. Hammad's first review judged them
   pedestrians; Arman's second review: cyclists (disagreement recorded).
-- **Ambulance (E07 / N07, 07:42:30–07:43:58):** Ouster tracks it (51118, Car/Truck flicker); NSE has nothing,
-  because it is outside NSE coverage → range difference, not an NSE miss.
+- **Ambulance (E07 / N07, 07:42:30–07:43:58):** Ouster tracks it (51118, 87.7 s, Car/Truck flicker). **NSE also tracks it
+  (Van 9911, 78.6 s, within 0.1 m while it stands at (−18, −12) m)** but starts about 4.5 s later and ends about 4.6 s earlier, both
+  times while the van is beyond NSE's range → range difference, not an NSE miss. (Corrected 2026-11-20; earlier text said "NSE has nothing".)
 - **Dense VRU group (E03 / N03, 07:35:25–07:36:45):** real group, both sensors track it; NSE mostly stable IDs with
   some flicker and brief Car labels with ID changes. Reviewer head counts differ (18–20 vs 31): do not compare counts.
+- **E08 / N08 (07:41:51):** Ouster Cyclist 44883 ends behind a car; at the same spot NSE Cyclist 10649 ends (07:41:50.3) and
+  new NSE Cyclist IDs 11051 / 11058 start → both sensors renew IDs in the crowd; not a difference between them (dropped from slide 7).
+- **N25 on slide 7 (07:38:32.5):** two cyclists; Ouster one Cyclist box each (41593, 41633); NSE three boxes (Motorcycle 7995;
+  Motorcycle 7998 + Cyclist 10464 stacked on one cyclist).
 - **N23:** NSE Pedestrian 15280 and 101947 are a **pole and a sign** (static false detections, 9.2 % of NSE pedestrian
   observations, set NSE's max track duration 599.9 s). Ouster has no such static track (max 145 s).
 - **N24:** NSE Truck 2171 + Bus 556 = duplicate box on one truck for 1.4 s (07:37:22).
@@ -153,6 +159,7 @@ Not created yet: the deck (step F).
 - Do **not** show NSE's lower ID-switch rate (22.9 vs 32.2 %) alone: it leaves out NSE's duplicate boxes and
   class-change IDs. Show IDs per object with duplicates (NSE 1.65 vs Ouster 1.48) next to it.
 - Exclude or flag N23's static pedestrians when interpreting NSE pedestrian counts and track durations.
+- Do **not** say "NSE never sees the ambulance" (it is Van 9911 for 78.6 s; only the approach and exit are beyond NSE range).
 - Do not count objects beyond NSE's range as NSE misses; do not count full occlusion as a miss for either sensor.
 - Do not present NSE's 7.7 % short tracks as pure tracker quality: NSE practically never outputs tracks under ~10 frames.
 - NSE duplicates: say "confirmed in 2 of 2 checkable examples (N25, N26)", not "all 328 pairs confirmed"; the most
@@ -160,7 +167,7 @@ Not created yet: the deck (step F).
 
 ## Open tasks (in order)
 1. ~~Step D~~ done (see "Step D result").
-2. **Step E/F:** pick paired screenshots; build the deck; dry run.
+2. **Step F:** build the deck (slide 7 images and captions: `combined_results/video_evidence_selection.md`); dry run.
 3. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
    old `final_report/NSE_Final_Analysis_Report.md`.
 
