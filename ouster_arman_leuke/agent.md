@@ -1,14 +1,15 @@
 # agent.md: context for AI agents working in this folder
 
 Read this before changing anything in `ouster_arman_leuke/`. It explains what exists, why, and what
-is still open. Last updated 2026-11-19.
+is still open. Last updated 2026-11-19 (status lines updated 2026-11-20).
+**For the current stage of the whole project (presentation plan, NSE status, next steps), read `../agent.md` first.**
 
 ## Project in one paragraph
 DS3a group project: compare two LiDAR perception systems at intersection K305, **Ouster BlueCity** and
 **NewSense Engineering (NSE)**, on the same fixed window **2026-10-29 07:34:00–07:44:00** (600 s,
 local CET = UTC+01:00). The plan and rules are in `shared_protocol/DS3a_LiDAR_Comparison_Team_Roadmap.pdf`.
-Team split: **Arman + Leuke → Ouster** (done, video review done by Arman 2026-11-19), **Safeer + Hammad → NSE** (not started here),
-**Dang → combine results, comparison matrix, dashboard** (not started here).
+Team split: **Arman + Leuke → Ouster** (done, video review done by Arman 2026-11-19), **Safeer + Hammad → NSE** (video review done 2026-11-20, in `nse_team/`),
+**Dang → combine results, comparison matrix** (not started; dashboard postponed in favour of a compact presentation).
 
 ## Hard rules (from the roadmap, do not break)
 - **Raw data is read-only:** `/home/arman/Projects/Data29OctVRU/ssdData/`. Never edit, move, rename or
@@ -30,12 +31,12 @@ ouster_arman_leuke/            <- everything from the Ouster pair lives here
   .gitignore                   <- excludes the 552 MB full overlay video
   shared_protocol/
     DS3a_LiDAR_Comparison_Team_Roadmap.pdf
-    metric_definitions.md      <- PROPOSED shared definitions (NSE team must confirm)
+    metric_definitions.md      <- shared definitions + scoring rules (fixed 2026-11-20)
   ouster_team/                 <- Arman + Leuke deliverables
     analysis_notes.md          <- the 10 template sections + conclusion
     metrics.csv                <- every metric with id, value, unit, definition
     data_dictionary.csv
-    evidence_log.csv           <- E01–E15 timestamped evidence (roadmap fields + id); E15 = video sync
+    evidence_log.csv           <- E01–E16 timestamped evidence (roadmap fields + id); E15 = video sync, E16 = bus scene
     comparison_matrix_ouster_column.csv   <- Ouster column for Dang's matrix
     tables/                    <- detailed CSVs (gaps, tracks, class changes, ID switches, ...)
     figures_and_clips/         <- fig01–fig09, screenshots/, clips/, full overlay mp4 (not in git; FAUbox link in README)
@@ -118,10 +119,10 @@ a person's name to them unless that person says they reviewed them.
   https://faubox.rrze.uni-erlangen.de/getlink/fiPCetwXu2ZpQcjEz9rP2o/ouster_overlay_0734-0744.mp4 (also linked in `README.md`).
 
 ### Team actions
-- **NSE pair** confirms or edits `shared_protocol/metric_definitions.md` (1 s short-track threshold, duplicate
-  and ID-switch rules, proposed criterion weights). If anything changes, rerun
-  `ouster_team/code/run_ouster_analysis.py` so both teams use the same definitions.
-- **Dang** builds the comparison matrix and dashboard in their own folder, starting from
+- Superseded on 2026-11-20: the definitions and scoring rules are fixed, the NSE video review is done, and the
+  remaining steps (NSE pipeline run, combined matrix, deck) are listed in `../agent.md`.
+- If a definition in `shared_protocol/metric_definitions.md` changes, rerun `ouster_team/code/run_ouster_analysis.py`
+  so both sensors use the same definitions. The combined matrix starts from
   `ouster_arman_leuke/ouster_team/comparison_matrix_ouster_column.csv`.
 
 ### Fine for an agent to do

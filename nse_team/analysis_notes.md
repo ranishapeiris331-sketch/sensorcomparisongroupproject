@@ -7,14 +7,14 @@
 - Raw sensor data is read-only and must not be modified.
 - Detection counts are observations, not counts of unique physical objects.
 - No claims about detection accuracy or ground-truth performance are made.
-- Confidence and velocity fields are 100% empty.
-- Coordinate units and axis orientation are not independently confirmed.
-- Do not interpret implied coordinate displacement rates as physical speeds until units are verified.
+- Confidence (`score`) and velocity (`velocity.x/y`) are present in the NSE JSON object lists (0 % missing, checked 2026-11-20 on the three window files). Only the earlier CSV export used for the first report had these columns empty.
+- Coordinates are in **metres**, z up, in NSE's own local frame (different from the Ouster frame). Evidence: box sizes (median Car 4.23 × 1.73 × 1.51 m, Pedestrian 0.75 × 0.62 × 1.74 m, Bus 11.9 m long), plausible reported speeds (moving pedestrians median 1.24 m/s, cars 5.32 m/s), and a rigid rotation + shift without scaling that maps moving NSE objects onto the Ouster metre frame with a median distance of 0.18 m (`OVERLAY_README.md`, `tables/nse_vs_ouster_clock_lag.csv`).
+- NSE → Ouster frame: rotation about 171°, shift (−18.16, 4.55) m (`code/render_overlay_nse.py`). Use it before any spatial comparison with Ouster.
 
 ## 2. Existing Data Analysis
 
 - Five apparent cyclist-to-van track transitions were previously identified. These must not be interpreted as confirmed class changes or ID reuse: NSE uses class-specific track IDs. Track identity must be considered using the combination `(class, track_id)`.
-- Twenty-six position-jump candidates are not confirmed sensor errors.
+- The earlier 26 position-jump candidates came from the CSV export grouped by `track_id` alone, which joins different objects that share a numeric ID. They are superseded; position checks will be recomputed with the shared definitions, keyed by `(class, track_id)`.
 - Camera evidence includes vehicle overlap and partial bus occlusion.
 - Pedestrian occlusion and confirmed ID switches remain unverified unless supported by the specific reviewed evidence.
 - The rendered validation video uses a NewSense bird's-eye-view panel, not camera-projected boxes.
@@ -112,7 +112,7 @@ Comparisons below are limited to scenes or criteria with a meaningful correspond
 - **N16 / Ouster E16 — Bus occlusion:** Same scene, same three cyclists (second review by Arman for both sensors, 2026-11-20). Both sensors lose them while the bus fully hides them (NSE 10.3 s, Ouster 8.5 s), so neither is counted as a miss. Classification differs: Ouster labels 1 of the 3 as Cyclist before the bus, NSE none (Pedestrian and Motorcycle). Both come back only as new Pedestrian IDs. The first NSE review judged the three as pedestrians; the reviewers disagree on that point.
 - **N08 / Ouster E08 — Cyclist visibility:** Both involve a cyclist track becoming unavailable during a crowded or obstructed scene. NSE's reviewed cyclist disappeared after a crowd moved into the area. Ouster E08 describes a cyclist whose line of sight was blocked by a car. The occluders and circumstances differ, so these are not equivalent track-loss cases.
 - **N14 / Ouster E14 — Normal traffic:** Both records concern the 07:38:00 normal-traffic scene. The NSE reviewer reported no obvious missing road users in the reviewed frame. Ouster E14 reports no contradiction between its stream and the synchronised camera views, while noting that individual objects were not matched. Neither review establishes object-by-object detection completeness.
-- **N07 — Ambulance and range:** No directly corresponding Ouster evidence row has been established for this specific NSE coverage observation. Ouster's larger reported coverage should not be used to imply that it observed the same ambulance.
+- **N07 / Ouster E07 — Ambulance and range:** Same vehicle. Ouster tracks the ambulance as track 51118 (87.7 s, confirmed as the ambulance van in AngleView1 by Arman), with Car/Truck label flicker. NSE has no object there because the spot (−37, −29) m is outside NSE coverage. This is a range difference, not an NSE miss.
 - **N20 — Van 9718:** This is an NSE-specific class/track-ID observation. No directly corresponding Ouster row has been established.
 - **N21 — Long-range Truck-to-Bus change:** This is an NSE-specific qualitative observation. Ouster's larger reported range is relevant as general coverage context, but it does not establish how Ouster classified the same vehicle.
 
@@ -124,9 +124,8 @@ Objects visible beyond NSE's coverage should not automatically be recorded as NS
 
 ### 3.6 Unresolved Questions and Limitations
 
-- Coordinate units and axis orientation remain unconfirmed.
-- Confidence and velocity fields remain empty.
-- Position-jump candidates have not been confirmed as sensor errors.
+- Coordinates are metres in NSE's own frame (see §1); spatial comparison with Ouster needs the NSE → Ouster transform.
+- Position checks with the shared definitions are still pending (the earlier 26 candidates are superseded, see §2).
 - Visual review cannot establish ground-truth object counts or detection accuracy.
 - Intermittent boxes and track disappearance may be caused by occlusion, rendering, tracking behaviour, or other factors; causes must not be asserted without further evidence.
 - The Truck-to-Bus class change in N21 has no recorded exact timestamp or measured range.

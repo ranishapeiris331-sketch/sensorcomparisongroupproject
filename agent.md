@@ -1,0 +1,131 @@
+# agent.md: project status and context for AI agents (whole repo)
+
+Read this first. Last updated **2026-11-20** by Arman (with Claude). Folder-specific context:
+`ouster_arman_leuke/agent.md` (Ouster details, video sync history, pitfalls) and `nse_team/OVERLAY_README.md`.
+
+## Project in one paragraph
+DS3a group project: compare two LiDAR perception systems at intersection K305, **Ouster BlueCity** and
+**NewSense Engineering (NSE)**, on the fixed window **2026-10-29 07:34:00–07:44:00** (600 s, CET = UTC+01:00).
+Original plan: `DS3a_LiDAR_Comparison_Team_Roadmap.pdf`. Team: Arman + Leuke (Ouster), Safeer + Hammad (NSE),
+Dang (comparison). **Arman is now doing most of the remaining work alone.**
+
+## Change of plan (2026-11-19/20)
+Instead of the roadmap's interactive dashboard and full final report, the team delivers a **compact presentation
+(about 9 slides)** comparing both sensors. The dashboard and full report are postponed.
+
+## Current stage
+
+| Step | What | Status |
+|---|---|---|
+| 1 | Scoring rules fixed (weights, short-track threshold, decision rule) | **Done** (`aea8926`, corrected `c652ed4`) |
+| 4 | Human video review of both sensors | **Done.** Ouster E01–E16 (Arman); NSE N01–N24 (Hammad, second review Arman, `a6aa424`) |
+| C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Next.** Not started |
+| D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | After C |
+| E | Paired screenshots for slides: E03/N03, E16/N16, E07/N07, E08/N08 | Screenshots exist; selection pending |
+| F | Deck (about 9 slides) + dry run | After D + E |
+
+Planned deck: 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
+5 range trade-off; 6 tracking and classification; 7 video evidence (paired scenes); 8 scorecard and recommendation;
+9 limitations and next steps.
+
+## Hard rules
+- Raw data is **read-only**: `/home/arman/Projects/Data29OctVRU/ssdData/`. Never copy raw folders into the repo.
+- Use exactly the 07:34–07:44 window; report coverage instead of shifting it.
+- **No accuracy claims** (no ground truth): no precision/recall, no position error.
+- Compare only values with the **same definition, interval, unit and denominator**.
+  Definitions: `ouster_arman_leuke/shared_protocol/metric_definitions.md` (fixed 2026-11-20).
+- Never write what a video shows unless a person said so. Rows get a person's name only if that person reviewed them.
+- Ask the user before committing or pushing. Never commit the full overlay videos (git-ignored) or raw data.
+- Python env: `/home/arman/Projects/Data29OctVRU/.venv/bin/python` (system `python3` has no numpy).
+
+## Scoring rules (fixed, see the end of `metric_definitions.md`)
+- Weights (written 2026-11-19, before results were combined): tracking 30, detection 20, data quality 20,
+  position 15, classification 10, robustness 5 (range and covered area count inside robustness).
+- Per criterion: win = full weight, tie = half each, not comparable = excluded and the rest rescaled; one-sentence
+  reason and a confidence (high / medium / low) per criterion.
+- Sensitivity: also score with equal weights. Same winner under both → "Sensor X is better supported by the
+  available evidence for this 10-minute sample"; otherwise "no clear overall winner" + per-criterion trade-off.
+- Short tracks: **classified tracks only**, < 1 s primary, < 3 s sensitivity.
+- Range gets its own trade-off slide. Common-area analysis, VRU-zone coverage and VRU weights are "next steps" only.
+
+## Where things are
+
+```
+agent.md                              <- this file
+README.md                             <- repo overview (its NSE section is outdated: it names a
+                                         K305_NewSense_Submission_Package/ folder that is not in the repo)
+DS3a_LiDAR_Comparison_Team_Roadmap.pdf
+ouster_arman_leuke/
+  agent.md                            <- Ouster context
+  shared_protocol/metric_definitions.md   <- shared definitions + scoring rules (fixed)
+  ouster_team/                        <- Ouster deliverables: metrics.csv, evidence_log.csv (E01–E16),
+                                         analysis_notes.md, comparison_matrix_ouster_column.csv, tables/, figures
+  ouster_team/code/objectlist_lib.py  <- sensor-agnostic loader + metric functions (use for NSE in step C)
+  ouster_team/code/run_ouster_analysis.py  <- Ouster pipeline (adapt for NSE in step C)
+nse_team/                             <- OFFICIAL NSE deliverables
+  evidence_log.csv                    <- N01–N24 (human-reviewed rows are signed)
+  analysis_notes.md                   <- NSE notes incl. video validation §3
+  metrics.csv, data_dictionary.csv    <- OLD, not on the shared definitions; replace in step C
+  code/render_overlay_nse.py          <- NSE overlay video / snap / clip (NSE → Ouster transform R_NO, T_NO)
+  figures_and_clips/screenshots_overlay/  <- NSE snapshots (matching Ouster ones in ouster_team/.../screenshots/)
+  nse_review_final-20261120T002951Z-1-001/  <- Leuke's AI-drafted NSE review: use ONLY its clips and range
+                                         analysis; its claims are not reliable (see pitfalls)
+final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains the outdated facts listed below)
+```
+Not created yet: `combined_results/` (step D), the deck (step F).
+
+## Data facts already established (do not re-derive)
+- **Both sensors use the same JSON object-list schema** (`frames[] → objects[] → track_id, class_name, score,
+  bounding_box{position, yaw, scale}, velocity`). NSE files: three 5-min JSONs inside
+  `ssdData/K305_data_28_Oct_29_Oct/K305/objectlist/k305_object_list_2026-10-29_aggregation_5min.zip`.
+- **NSE has velocity and score** (0 % missing in the JSON). Only the old NSE CSV export had them empty. Any document
+  saying "NSE velocity/confidence 100 % empty" is outdated.
+- **NSE coordinates are metres** in NSE's own frame. NSE → Ouster: rotation ≈ 171°, shift (−18.16, 4.55) m.
+- **NSE numbers track IDs per class** → key NSE tracks by `(class_name, track_id)` (1,782 tracks, not 1,777).
+  Consequence: an NSE track cannot change class, so "class changes within a track" is **not comparable**.
+- Coverage: Ouster 570.8 s (starts 07:34:29.2, 8.8 Hz, 685 one-frame gaps, 107 repeated timestamps);
+  NSE 599.9 s (10 Hz, 6,000 frames, 0 gaps, 0 repeats).
+- Range (95th percentile): Ouster 73.2 m, NSE 34.1 m. Compare p95 with p95, never NSE max with Ouster p95.
+- Clocks: NSE = Ouster − 0.08 s. Cameras: AngleView1 = LiDAR − 54 s, AngleView2 = LiDAR − 79 s (±2 s).
+  Video position in both overlay videos = LiDAR time − 07:34:00.
+- **Preliminary NSE numbers with the shared definitions** (quick check 2026-11-20, to be replaced by step C output):
+  short tracks < 1 s 7.7 % (137 / 1,782; Ouster classified 36.5 %), < 3 s 34.3 %; apparent ID switches 408
+  (22.9 %, 1.30 IDs per object; Ouster 1,130, 32.2 %, 1.48); strict 143; continuity 1.0.
+
+## Key video findings (for slides)
+- **Bus scene (E16 / N16, 07:43:15–31):** 3 cyclists fully hidden by a bus. Both sensors lose them (Ouster 8.5 s,
+  NSE 10.3 s) → occlusion, **not a miss**, for both. Classification: Ouster labels 1 of 3 as Cyclist, NSE none
+  (Pedestrian / Motorcycle). Both come back only as new Pedestrian IDs. Hammad's first review judged them
+  pedestrians; Arman's second review: cyclists (disagreement recorded).
+- **Ambulance (E07 / N07, 07:42:30–07:43:58):** Ouster tracks it (51118, Car/Truck flicker); NSE has nothing,
+  because it is outside NSE coverage → range difference, not an NSE miss.
+- **Dense VRU group (E03 / N03, 07:35:25–07:36:45):** real group, both sensors track it; NSE mostly stable IDs with
+  some flicker and brief Car labels with ID changes. Reviewer head counts differ (18–20 vs 31): do not compare counts.
+- **N23:** NSE Pedestrian 15280 and 101947 are a **pole and a sign** (static false detections, 9.2 % of NSE pedestrian
+  observations, set NSE's max track duration 599.9 s). Ouster has no such static track (max 145 s).
+- **N24:** NSE Truck 2171 + Bus 556 = duplicate box on one truck for 1.4 s (07:37:22).
+- **N21** (Truck → Bus with same ID) is not supported by the data: unresolved, not used.
+
+## Pitfalls (do not repeat)
+- Do **not** use "0.11 % NSE short tracks vs 45.4 % Ouster" (different definitions: < 5 observations vs < 1 s, and
+  Ouster's 45.4 % includes tentative Unknown tracks). Use 7.7 % vs 36.5 % (classified, < 1 s).
+- Do **not** claim "NSE has 0 class switches, so better classification" (true by construction, see per-class IDs).
+- Do **not** claim "virtually zero NSE fragmentation" (408 apparent ID switches).
+- Exclude or flag N23's static pedestrians when interpreting NSE pedestrian counts and track durations.
+- Do not count objects beyond NSE's range as NSE misses; do not count full occlusion as a miss for either sensor.
+
+## Open tasks (in order)
+1. **Step C:** adapt `run_ouster_analysis.py` (or a copy in `nse_team/code/`) to the NSE zip, keyed by
+   `(class_name, track_id)`, with the same definitions. Outputs into `nse_team/`: metrics.csv (Ouster format),
+   tables/, figures matching fig01–fig09, `comparison_matrix_nse_column.csv`.
+2. **Step D:** `combined_results/comparison_matrix.csv` with both columns, non-comparable rows marked; scoring with
+   fixed and equal weights.
+3. **Step E/F:** pick paired screenshots; build the deck; dry run.
+4. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
+   old `final_report/NSE_Final_Analysis_Report.md`.
+
+## Git notes
+- Repo: `git@lv-gitlab.intern.th-ab.de:s240792/sensorcomparisongroupproject.git`, branch `main`.
+- About 330 MB of NSE review clips (mp4/gif) were committed in `03fc7fb` (`.git` ≈ 600 MB). Do not rewrite history
+  (shared repo); just do not add more large media. Full overlay videos are on FAUbox (links in the READMEs).
+- Hammad's commits show the email `YOUR_GITLAB_EMAIL` (his git config is not set).
