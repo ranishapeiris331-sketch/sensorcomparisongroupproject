@@ -24,8 +24,10 @@ Team split: **Arman + Leuke → Ouster** (done, video review done by Arman 2026-
 ## Folder map
 ```
 sensorcomparisongroupproject/   (GitLab: git@lv-gitlab.intern.th-ab.de:s240792/sensorcomparisongroupproject.git)
-  README.md                    <- repo overview: one top-level folder per team
-ouster_arman_leuke/            <- everything from the Ouster pair lives here
+  README.md                    <- repo overview (sensorComparison/ + nearMisses/)
+sensorComparison/              <- the sensor comparison project (moved here 2026-12-01)
+  README.md                    <- comparison overview: one folder per team
+ouster_arman_leuke/            <- (inside sensorComparison/) everything from the Ouster pair lives here
   agent.md                     <- this file
   README.md                    <- human overview + reproduce commands
   .gitignore                   <- excludes the 552 MB full overlay video
@@ -46,7 +48,7 @@ ouster_arman_leuke/            <- everything from the Ouster pair lives here
       render_overlay.py        <- overlay video / snap / zoom / clip (see README)
       calibrate_video_clock.py <- camera clock phase + documented camera-vs-LiDAR offsets
 ```
-Other teams (NSE: Safeer + Hammad; comparison/dashboard: Dang) use **their own top-level folders**.
+Other teams (NSE: Safeer + Hammad; comparison/dashboard: Dang) use **their own folders in `sensorComparison/`**.
 Do not put their work inside `ouster_arman_leuke/`.
 Python env: `/home/arman/Projects/Data29OctVRU/.venv/bin/python` (pandas, numpy, scipy, matplotlib,
 opencv-python-headless). System `python3` has no numpy.
@@ -129,7 +131,7 @@ a person's name to them unless that person says they reviewed them.
 - Rerun or extend the analysis, add metrics, fix figures. Rerun `run_ouster_analysis.py` and update
   `analysis_notes.md`, `evidence_log.csv` and `comparison_matrix_ouster_column.csv` whenever numbers change.
 - Help the NSE team by pointing `objectlist_lib.load_object_list()` at the NSE files. Their deliverables go in their
-  own top-level folder, not in `ouster_arman_leuke/`.
+  own folder in `sensorComparison/`, not in `ouster_arman_leuke/`.
 - New screenshots or clips: `render_overlay.py snap|zoom|clip` (see README).
 
 ## Git / GitLab

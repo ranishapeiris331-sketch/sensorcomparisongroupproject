@@ -1,6 +1,6 @@
 # Prompt: NewSense video review by eye (give this to your AI assistant)
 
-> **How to use:** open the repo `sensorcomparisongroupproject/` in your AI coding assistant (Claude Code or
+> **How to use:** open the repo `sensorcomparisongroupproject/` (this project is in its `sensorComparison/` folder) in your AI coding assistant (Claude Code or
 > similar), paste everything below the line as your first message, and follow the steps it gives you. The
 > assistant prepares everything. **You** watch the video and say what you see. It records your observations.
 > It must never make up what the video shows.

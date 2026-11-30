@@ -1,4 +1,9 @@
-# agent.md: project status and context for AI agents (whole repo)
+# agent.md: project status and context for AI agents (sensor comparison project)
+
+**Location (since 2026-12-01):** this project lives in `sensorComparison/` inside the repo; all paths below are
+relative to `sensorComparison/`. The repo root also holds `nearMisses/` (a separate, newer project). The move was
+checked: all scripts find their files from their own location, and rerunning the Ouster and NSE pipelines, the
+matrix, the scorecard and the deck reproduced every output unchanged.
 
 Read this first. Last updated **2026-11-20** by Arman (with Claude). Folder-specific context:
 `ouster_arman_leuke/agent.md` (Ouster details, video sync history, pitfalls) and `nse_team/OVERLAY_README.md`.
@@ -98,7 +103,7 @@ final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains th
 ```
 combined_results/                     <- step D: comparison_matrix.csv, scorecard.csv, code/ (build scripts)
 combined_results/video_evidence_selection.md  <- step E: chosen screenshot pairs, captions, data checks
-presentation/                         <- step F: build_deck.py (python-pptx, run from repo root) -> Ouster_vs_NSE_LiDAR_comparison.pptx
+presentation/                         <- step F: build_deck.py (python-pptx, run from sensorComparison/) -> Ouster_vs_NSE_LiDAR_comparison.pptx
 
 ## Data facts already established (do not re-derive)
 - **Both sensors use the same JSON object-list schema** (`frames[] → objects[] → track_id, class_name, score,

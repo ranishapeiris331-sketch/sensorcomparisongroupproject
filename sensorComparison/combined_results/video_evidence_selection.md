@@ -3,7 +3,7 @@
 Selected 2026-11-20 (Claude, from the rendered frames and the object lists; scene choice and the N25 swap agreed with
 Arman). Each pair uses the **same LiDAR time** in both renders. In the full frames the camera panels are identical,
 so only the BEV differs. The zoom pairs use the same crop (Ouster world frame) for both sensors.
-Paths are relative to the repo root:
+Paths are relative to `sensorComparison/`:
 O = `ouster_arman_leuke/ouster_team/figures_and_clips/screenshots/`, N = `nse_team/figures_and_clips/screenshots_overlay/`.
 
 Captions may only state what a person reported on video (signed evidence-log rows) plus data facts.

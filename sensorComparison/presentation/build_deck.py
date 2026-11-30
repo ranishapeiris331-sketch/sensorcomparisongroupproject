@@ -1,6 +1,6 @@
 """Build the compact Ouster vs NSE comparison deck (step F).
 
-Run from the repo root:
+Run from sensorComparison/ (paths are found from this file's location, so any working folder works):
     /home/arman/Projects/Data29OctVRU/.venv/bin/python presentation/build_deck.py
 
 All numbers come from combined_results/comparison_matrix.csv, combined_results/scorecard.csv and the two
