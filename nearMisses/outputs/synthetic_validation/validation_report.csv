@@ -1,0 +1,25 @@
+style,scene,title,expected,detected,result,failed_checks,event_id
+ouster_style,S01,"Car brakes hard, stops 1 m before a pedestrian","serious, Pedestrian - Car, TTC 0.50 s","serious, Pedestrian - Car, TTC 0.55 s",PASS,,synthetic_ouster_style-0001
+ouster_style,S02,"Bus brakes, stops 2.25 m before a waiting cyclist","conflict, Cyclist - Bus, TTC 1.06 s","conflict, Cyclist - Bus, TTC 1.10 s",PASS,,synthetic_ouster_style-0002
+ouster_style,S03,Cyclist crosses 1.2 s in front of a van,"conflict, Cyclist - Van, PET 1.20 s","conflict, Cyclist - Van, PET 1.20 s",PASS,,synthetic_ouster_style-0003
+ouster_style,S04,Pedestrian crosses 3.0 s after a truck passed,"interaction, Pedestrian - Truck, PET 3.00 s","interaction, Pedestrian - Truck, PET 3.00 s",PASS,,synthetic_ouster_style-0004
+ouster_style,S05,Collision course: car arrives 0.3 s after a pedestrian,"serious, Pedestrian - Car, TTC 0.00 s, PET 0.30 s","serious, Pedestrian - Car, TTC 0.00 s, PET 0.30 s",PASS,,synthetic_ouster_style-0005
+ouster_style,S06,Motorcycle crosses 1.2 s in front of a car (separate group),"conflict, Motorcycle - Car, PET 1.20 s","conflict, Motorcycle - Car, PET 1.20 s",PASS,,synthetic_ouster_style-0006
+ouster_style,S07,Car passes a pedestrian at 2.5 m (safe),nothing,nothing,PASS,,
+ouster_style,S08,Same as S01 but 3 m outside the zone,nothing,nothing,PASS,,
+ouster_style,S09,Two pedestrians walk straight into each other,nothing,nothing,PASS,,
+ouster_style,S10,Car and bus cross 1.0 s apart,nothing,nothing,PASS,,
+ouster_style,S11,Tram crosses 1.2 s after a pedestrian,nothing,nothing,PASS,,
+ouster_style,S12,Pedestrian crosses 7 s after a car,nothing,nothing,PASS,,
+nse_style,S01,"Car brakes hard, stops 1 m before a pedestrian","serious, Pedestrian - Car, TTC 0.50 s","serious, Pedestrian - Car, TTC 0.50 s",PASS,,synthetic_nse_style-0001
+nse_style,S02,"Bus brakes, stops 2.25 m before a waiting cyclist","conflict, Cyclist - Bus, TTC 1.06 s","conflict, Cyclist - Bus, TTC 1.10 s",PASS,,synthetic_nse_style-0002
+nse_style,S03,Cyclist crosses 1.2 s in front of a van,"conflict, Cyclist - Van, PET 1.20 s","conflict, Cyclist - Van, PET 1.20 s",PASS,,synthetic_nse_style-0003
+nse_style,S04,Pedestrian crosses 3.0 s after a truck passed,"interaction, Pedestrian - Truck, PET 3.00 s","interaction, Pedestrian - Truck, PET 3.00 s",PASS,,synthetic_nse_style-0004
+nse_style,S05,Collision course: car arrives 0.3 s after a pedestrian,"serious, Pedestrian - Car, TTC 0.00 s, PET 0.30 s","serious, Pedestrian - Car, TTC 0.00 s, PET 0.30 s",PASS,,synthetic_nse_style-0005
+nse_style,S06,Motorcycle crosses 1.2 s in front of a car (separate group),"conflict, Motorcycle - Car, PET 1.20 s","conflict, Motorcycle - Car, PET 1.20 s",PASS,,synthetic_nse_style-0006
+nse_style,S07,Car passes a pedestrian at 2.5 m (safe),nothing,nothing,PASS,,
+nse_style,S08,Same as S01 but 3 m outside the zone,nothing,nothing,PASS,,
+nse_style,S09,Two pedestrians walk straight into each other,nothing,nothing,PASS,,
+nse_style,S10,Car and bus cross 1.0 s apart,nothing,nothing,PASS,,
+nse_style,S11,Tram crosses 1.2 s after a pedestrian,nothing,nothing,PASS,,
+nse_style,S12,Pedestrian crosses 7 s after a car,nothing,nothing,PASS,,

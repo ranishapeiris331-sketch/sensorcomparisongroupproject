@@ -7,3 +7,6 @@ __pycache__/
 
 # raw sensor object lists (175 MB unpacked) - share via the team drive, not git
 K305_NewSense_Submission_Package/04_Cloud_Data_and_Notebooks/K305_Cloud_Analysis_Bundle.zip
+
+# near-miss synthetic validation data (recreated by nearMisses/code/validate_synthetic.py)
+nearMisses/outputs/synthetic_validation/*/data/

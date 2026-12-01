@@ -1,0 +1,84 @@
+{
+  "sensor": "Synthetic test data (nse style)",
+  "config": "/home/arman/Projects/Data29OctVRU/groupProject/sensorcomparisongroupproject/nearMisses/outputs/synthetic_validation/nse_style/config.toml",
+  "window": [
+    "2026-10-29T09:00:00+01:00",
+    "2026-10-29T09:05:00+01:00"
+  ],
+  "files": [
+    "/home/arman/Projects/Data29OctVRU/groupProject/sensorcomparisongroupproject/nearMisses/outputs/synthetic_validation/nse_style/data/synthetic_nse_style.json"
+  ],
+  "coverage": {
+    "frames": 3000,
+    "nominal_dt_s": 0.1,
+    "rate_hz": 10.0,
+    "first_frame_ns": 1793260800000000000,
+    "last_frame_ns": 1793261099900000000,
+    "missing_at_start_s": 0.0,
+    "missing_at_end_s": 0.0,
+    "covered_s": 300.0,
+    "window_s": 300.0,
+    "gaps_over_1s": []
+  },
+  "zone": {
+    "polygon": [
+      [
+        -7.1,
+        8.4
+      ],
+      [
+        13.8,
+        27.7
+      ],
+      [
+        27.0,
+        12.0
+      ],
+      [
+        5.0,
+        -7.7
+      ]
+    ],
+    "buffer_m": 10.0
+  },
+  "thresholds": {
+    "ttc_max_s": 1.5,
+    "pet_near_miss_s": 1.5,
+    "pet_max_s": 5.0,
+    "serious_s": 1.0,
+    "ttc_step_s": 0.05,
+    "event_gap_s": 1.0,
+    "merge_window_s": 3.0,
+    "max_segment_gap_s": 1.0
+  },
+  "roles": {
+    "vru": [
+      "Pedestrian",
+      "Cyclist"
+    ],
+    "vehicle": [
+      "Car",
+      "car with trailer",
+      "Van",
+      "Bus",
+      "Truck",
+      "truck with trailer",
+      "trailer"
+    ],
+    "separate": [
+      "Motorcycle"
+    ],
+    "unknown_labels": [
+      "Unknown",
+      "Filler"
+    ]
+  },
+  "totals": {
+    "events": 6,
+    "near_misses_vru": 4,
+    "near_misses_separate": 1,
+    "interactions": 1
+  },
+  "runtime_s": 0.6,
+  "note": "Version 1: no plausibility filters. Duplicate boxes, ghost tracks and noisy velocities all produce events."
+}

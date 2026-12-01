@@ -1,0 +1,12 @@
+# written by validate_synthetic.py
+name = "synthetic_nse_style"
+label = "Synthetic test data (nse style)"
+files = ["/home/arman/Projects/Data29OctVRU/groupProject/sensorcomparisongroupproject/nearMisses/outputs/synthetic_validation/nse_style/data/synthetic_nse_style.json"]
+window_start = "2026-10-29T09:00:00+01:00"
+window_end = "2026-10-29T09:05:00+01:00"
+track_key = "class_and_track_id"
+
+[transform]
+rotation_deg = 171.17420779740635
+shift = [-18.1603253, 4.5520411]
+sensor_position = [0.0, 0.0]

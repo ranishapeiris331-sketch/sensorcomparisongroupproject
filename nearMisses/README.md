@@ -1,5 +1,7 @@
 # Near-miss analysis, K305 (VRU vs motor vehicle)
 
+**New here? Start with [GUIDE.md](GUIDE.md)**: a step-by-step guide on running it, reading the results, the proof and changing settings.
+
 Finds near misses between **vulnerable road users** (pedestrians, cyclists) and **motor vehicles** (cars, vans,
 buses, trucks) inside the marked zone (`nearMissZone_coordinates.md`). Each run uses **one sensor's data only**.
 Ouster and NSE are never combined or matched. Any future object list in the same JSON format works with a new config.
@@ -15,6 +17,23 @@ $PY run_near_miss.py --sensor ouster      # ~10 s
 $PY run_near_miss.py --sensor nse         # ~12 s
 $PY run_near_miss.py --config ../configs/<new>.toml --start 2026-10-29T08:00:00+01:00 --end 2026-10-29T08:10:00+01:00
 ```
+
+## Proof that it works (synthetic validation)
+```bash
+$PY validate_synthetic.py      # ~5 s, exit code 0 = all pass
+```
+Builds 12 made-up scenes with answers known from simple physics: 6 that must be detected, for example a car
+braking towards a pedestrian (TTC 0.50 s), PET 1.2 s and 3.0 s crossings, a collision course, and a Motorcycle case.
+The other 6 must NOT be detected: a safe pass, the same near miss 3 m outside the zone, pedestrian vs pedestrian,
+car vs bus, a tram (not in the roles), and PET 7 s. They are written in the sensors' JSON format in two styles:
+- **Ouster style:** zone frame, every 9th frame dropped, the track starts as Unknown.
+- **NSE style:** NSE frame, track IDs per class.
+
+Both are run through the **unchanged** pipeline. Result: **24 of 24 checks pass**
+(`outputs/synthetic_validation/validation_report.md`, picture: `scene_gallery.png`).
+Tolerance ±0.1 s: TTC is computed in 0.05 s steps on 10 Hz frames. In Ouster style, S01 gives 0.55 s instead of
+0.50 s because the frame at the exact minimum is one of the dropped frames.
+Counter-check: with TTC limit 0.4 s and PET limit 2 s the validation correctly reports FAIL for S01, S02 and S04.
 
 ## Method
 | Measure | Meaning | Near miss if |
@@ -76,11 +95,13 @@ Ouster `ouster-0035` (Cyclist–Bus 51494, 07:43:13) is the bus scene reviewed i
 ## Files
 ```
 nearMisses/
+  GUIDE.md                       step-by-step user guide
   README.md                      this file
   nearMissZone_coordinates.md    zone definition and context
   configs/analysis.toml          zone, thresholds, class roles (shared)
   configs/ouster.toml, nse.toml  files, window, track key, frame transform, camera clock offsets
   code/nearmiss_lib.py           loading, zone, TTC, PET, events (no sensor-specific code)
   code/run_near_miss.py          command line, tables, charts
+  code/validate_synthetic.py     proof: made-up scenes with known answers through the same pipeline
   outputs/<sensor>/              results
 ```

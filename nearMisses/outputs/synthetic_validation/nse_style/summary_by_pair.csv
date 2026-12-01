@@ -1,0 +1,8 @@
+group,pair_type,serious,conflict,interaction,near_misses,all_events
+VRU vs vehicle,Pedestrian - Car,2,0,0,2,2
+VRU vs vehicle,Cyclist - Bus,0,1,0,1,1
+VRU vs vehicle,Cyclist - Van,0,1,0,1,1
+VRU vs vehicle,Pedestrian - Truck,0,0,1,0,1
+separate: Motorcycle vs vehicle,Motorcycle - Car,0,1,0,1,1
+VRU vs vehicle,ALL,2,2,1,4,5
+separate: Motorcycle vs vehicle,ALL,0,1,0,1,1

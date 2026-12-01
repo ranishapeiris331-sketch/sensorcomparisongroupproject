@@ -1,0 +1,6 @@
+minute,frames,data_seconds,near_misses_vru,near_misses_separate,interactions,near_misses_vru_per_data_minute
+09:00,600,60.0,3,0,0,3.0
+09:01,600,60.0,1,1,1,1.0
+09:02,600,60.0,0,0,0,0.0
+09:03,600,60.0,0,0,0,0.0
+09:04,600,60.0,0,0,0,0.0

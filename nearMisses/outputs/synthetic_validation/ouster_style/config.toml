@@ -1,0 +1,12 @@
+# written by validate_synthetic.py
+name = "synthetic_ouster_style"
+label = "Synthetic test data (ouster style)"
+files = ["/home/arman/Projects/Data29OctVRU/groupProject/sensorcomparisongroupproject/nearMisses/outputs/synthetic_validation/ouster_style/data/synthetic_ouster_style.json"]
+window_start = "2026-10-29T09:00:00+01:00"
+window_end = "2026-10-29T09:05:00+01:00"
+track_key = "track_id"
+
+[transform]
+rotation_deg = 0.0
+shift = [0.0, 0.0]
+sensor_position = [-18.0, 3.5]
