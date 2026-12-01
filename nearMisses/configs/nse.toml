@@ -1,0 +1,25 @@
+# NewSense Engineering (NSE) object list, K305, 2026-10-29.
+name = "nse"
+label = "NewSense Engineering (NSE)"
+
+# Glob patterns. A zip member can be given as "archive.zip::member_pattern.json".
+files = ["/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/K305/objectlist/k305_object_list_2026-10-29_aggregation_5min.zip::k305_object_list_2026-10-29_07-*.json"]
+
+window_start = "2026-10-29T07:34:00+01:00"
+window_end = "2026-10-29T07:44:00+01:00"
+
+# NSE numbers track IDs per class, so a track is (class, id).
+track_key = "class_and_track_id"
+
+# NSE frame -> zone frame (Ouster world frame), from the sensor comparison
+# (sensorComparison/nse_team/code/render_overlay_nse.py: R_NO, T_NO). Only used to place
+# NSE data in the zone; NSE data is never combined with Ouster data.
+[transform]
+rotation_deg = 171.17420779740635   # = atan2(0.15343068, -0.98815941)
+shift = [-18.1603253, 4.5520411]
+sensor_position = [0.0, 0.0]
+
+# NSE clock = Ouster clock - 0.08 s, so the camera offsets below are the same to within the +/- 2 s accuracy.
+[video_clocks]
+AngleView1 = -54.0
+AngleView2 = -79.0

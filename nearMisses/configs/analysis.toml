@@ -1,0 +1,32 @@
+# Shared settings for every near-miss run (any sensor).
+# A sensor config (e.g. ouster.toml) can override any section below by repeating it.
+
+# ---------------------------------------------------------------------------------------------
+# Zone: the marked area (red rectangle in groupProject/Extras/areaOfcompariosnOnSensor.png).
+# Corners in the ZONE FRAME = Ouster world frame, metres. See ../nearMissZone_coordinates.md.
+[zone]
+polygon = [[-7.1, 8.4], [13.8, 27.7], [27.0, 12.0], [5.0, -7.7]]
+# Road users within this distance of the zone are kept, so approach paths are not cut off.
+# An event only counts if its conflict point lies INSIDE the polygon.
+buffer_m = 10.0
+
+# ---------------------------------------------------------------------------------------------
+# Thresholds (surrogate safety measures; defaults follow the FHWA SSAM tool)
+[thresholds]
+ttc_max_s = 1.5            # Time-to-Collision: near miss if TTC <= this
+pet_near_miss_s = 1.5      # Post-Encroachment Time: near miss if PET <= this
+pet_max_s = 5.0            # PET above pet_near_miss_s and up to this = "interaction" (logged, not a near miss)
+serious_s = 1.0            # min(TTC, PET) below this = "serious"
+ttc_step_s = 0.05          # time step used to project the boxes forward when computing TTC
+event_gap_s = 1.0          # TTC frames of the same pair less than this apart belong to one event
+merge_window_s = 3.0       # a PET and a TTC hit of the same pair this close in time = one event
+max_segment_gap_s = 1.0    # PET: do not draw a path segment across a gap in a track longer than this
+
+# ---------------------------------------------------------------------------------------------
+# Roles. Each track gets ONE class (its most common label, ignoring unknown_labels).
+# Classes not listed anywhere are ignored (e.g. Ouster "tram").
+[roles]
+vru = ["Pedestrian", "Cyclist"]
+vehicle = ["Car", "car with trailer", "Van", "Bus", "Truck", "truck with trailer", "trailer"]
+separate = ["Motorcycle"]  # treated like a VRU, but reported as its own group (NSE labels many cyclists Motorcycle)
+unknown_labels = ["Unknown", "Filler"]

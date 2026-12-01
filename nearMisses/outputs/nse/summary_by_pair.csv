@@ -1,0 +1,5 @@
+group,pair_type,serious,conflict,interaction,near_misses,all_events
+VRU vs vehicle,Pedestrian - Car,4,1,12,5,17
+separate: Motorcycle vs vehicle,Motorcycle - Car,4,2,14,6,20
+VRU vs vehicle,ALL,4,1,12,5,17
+separate: Motorcycle vs vehicle,ALL,4,2,14,6,20

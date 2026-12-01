@@ -1,0 +1,26 @@
+# Ouster BlueCity object list, K305, 2026-10-29.
+name = "ouster"
+label = "Ouster BlueCity"
+
+# Glob patterns. A zip member can be given as "archive.zip::member_pattern.json".
+files = ["/home/arman/Projects/Data29OctVRU/ssdData/K305_data_28_Oct_29_Oct/ouster_data/objectlist_ouster/*.json"]
+
+# Analysis window (local time with UTC offset). Ouster data only starts at 07:34:29.2, so the first
+# ~29 s are not covered; the run reports the real coverage instead of shifting the window.
+window_start = "2026-10-29T07:34:00+01:00"
+window_end = "2026-10-29T07:44:00+01:00"
+
+# "track_id" = the ID is unique on its own. "class_and_track_id" = IDs are numbered per class.
+track_key = "track_id"
+
+# Sensor frame -> zone frame (Ouster world frame): p_zone = R(rotation_deg) * p_sensor + shift
+[transform]
+rotation_deg = 0.0
+shift = [0.0, 0.0]
+sensor_position = [-18.002, 3.502]   # sensor location in the SENSOR frame (for the map)
+
+# Optional: extra time columns in events.csv to find the event in videos.
+# Camera clock = LiDAR time + offset_s (offsets found in the sensor comparison, +/- 2 s).
+[video_clocks]
+AngleView1 = -54.0
+AngleView2 = -79.0
