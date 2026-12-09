@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import pandas as pd
@@ -52,12 +53,13 @@ def connect_db():
 
 
 def get_reviews():
-    with connect_db() as connection:
+    # closing() closes the connection; sqlite3's own context manager only commits.
+    with closing(connect_db()) as connection:
         return pd.read_sql_query("SELECT * FROM reviews", connection)
 
 
 def save_review(event_id, sensor, decision, reviewer, notes):
-    with connect_db() as connection:
+    with closing(connect_db()) as connection:
         connection.execute("""
             INSERT INTO reviews
                 (event_id, sensor, decision, reviewer, notes, updated_at)
@@ -178,15 +180,25 @@ st.dataframe(summary, width="stretch", hide_index=True)
 # Review decision summary
 st.subheader("Review progress")
 
-if reviews.empty:
+# Count only reviews that match an event in the loaded CSVs, so saved reviews of
+# events that are no longer in the data (e.g. after a re-run) are not counted.
+if reviewed == 0:
     st.info("No events have been manually reviewed yet.")
 else:
     decision_counts = (
-        reviews["decision"].value_counts()
+        data.loc[data["review_decision"] != "Not reviewed", "review_decision"]
+        .value_counts()
         .rename_axis("Decision")
         .reset_index(name="Events")
     )
     st.dataframe(decision_counts, width="stretch", hide_index=True)
+
+stale_reviews = len(reviews) - reviewed
+if stale_reviews > 0:
+    st.caption(
+        f"{stale_reviews} saved review(s) refer to events that are not in the "
+        "current event data; they are kept in Review Records but not counted here."
+    )
 
 # --------------------------------------------------
 # Filters
@@ -395,6 +407,12 @@ else:
 
 st.subheader("Manual verification decision")
 
+# A message set before st.rerun() is lost with the old page, so it is kept in
+# session state and shown once on the next run.
+saved_message = st.session_state.pop("review_saved_message", None)
+if saved_message:
+    st.success(saved_message)
+
 current_decision = event["review_decision"]
 current_reviewer = event["reviewer"]
 current_notes = event["review_notes"]
@@ -443,7 +461,9 @@ with st.form("event_review_form"):
                 reviewer.strip(),
                 notes.strip(),
             )
-            st.success("Review saved successfully.")
+            st.session_state["review_saved_message"] = (
+                f"Review saved for {event_id} | {sensor}."
+            )
             st.rerun()
 
 # --------------------------------------------------
