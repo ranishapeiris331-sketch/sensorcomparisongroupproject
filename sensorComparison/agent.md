@@ -36,10 +36,12 @@ Read this first. Last updated **2026-12-09** by Arman (with Claude). Folder-spec
     boxes and N23 static pedestrians, cut at NSE range when results are put side by side).
 
 ## Project documents (written 2026-12-09)
-Five documents cover both projects. The four written ones are in the GitLab wiki
+Five documents cover both projects. Repo copies are in `../docs/` (index `docs/README.md`; the deck as
+`docs/presentation/K305_team_presentation.pptx`, built by `docs/presentation/build_team_deck.py`). The four written
+ones are also in the GitLab wiki
 (https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/home). The originals are Claude
 docs/artifacts owned by Arman (private unless shared); the wiki copies are the team's version. When code or results
-change, update the wiki page as well (the wiki is its own git repo: `sensorcomparisongroupproject.wiki.git`).
+change, update the `docs/` copy and the wiki page as well (the wiki is its own git repo: `sensorcomparisongroupproject.wiki.git`).
 
 | Document | Wiki page | Original (Claude) | Content |
 |---|---|---|---|

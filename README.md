@@ -9,7 +9,7 @@ Intersection K305, data of 2026-10-29. This repo holds two projects:
 
 ## Documents (wiki)
 
-The project documents are in the [GitLab wiki](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/home) (as of 2026-12-09):
+The project documents are in [`docs/`](docs/README.md) and in the [GitLab wiki](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/home) (as of 2026-12-09):
 
 | Document | What it is for |
 |---|---|
@@ -17,7 +17,7 @@ The project documents are in the [GitLab wiki](https://lv-gitlab.intern.th-ab.de
 | [Team Contributions](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Team-Contributions) | What we did from the start to now, and each member's contribution |
 | [Dashboard User Guide](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Dashboard-User-Guide) | How to start the near-miss dashboard and review events |
 | [Near-Miss Analysis Report](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Near-Miss-Analysis-Report) | Method, proof on clean data (24 / 24 checks), results on real data, data quality and filters |
-| [Team Presentation](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Team-Presentation) | Outline and link of the 95-minute team presentation draft |
+| [Team Presentation](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Team-Presentation) | Outline of the 95-minute team presentation draft; the PowerPoint file is `docs/presentation/K305_team_presentation.pptx` |
 
 Moved on 2026-12-01: everything that was at the repo root before is now in `sensorComparison/`, with the same
 structure inside. Scripts find their files from their own location, so they run unchanged.
