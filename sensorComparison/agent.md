@@ -23,9 +23,14 @@ Read this first. Last updated **2026-12-09** by Arman (with Claude). Folder-spec
     `b1097e7`, `9eadeb3`): shows the events from `nearMisses/outputs/{nse,ouster}/events.csv`, plays the overlay
     video at `worst_s_from_window_start`, and stores a human decision per event in `nearMisses/app/data/reviews.db`
     (SQLite, git-ignored). Run: `cd nearMisses/app && /home/arman/Projects/Data29OctVRU/.venv/bin/streamlit run
-    dashboard.py` (streamlit 1.67 is in the venv). It expects the videos in `nearMisses/videos/`, which does not
-    exist yet: the files are `nse_team/figures_and_clips/newsense_overlay_0734-0744.mp4` and
-    `ouster_arman_leuke/ouster_team/figures_and_clips/ouster_overlay_0734-0744.mp4` (git-ignored; copy or link them).
+    dashboard.py` (streamlit 1.67 is in the venv). It plays the overlay videos from `nearMisses/videos/`. The videos
+    are git-ignored, so each machine needs its own links (Arman's are made, 2026-12-09). From the repo root:
+    ```bash
+    mkdir -p nearMisses/videos && cd nearMisses/videos
+    ln -s ../../sensorComparison/nse_team/figures_and_clips/newsense_overlay_0734-0744.mp4 .
+    ln -s ../../sensorComparison/ouster_arman_leuke/ouster_team/figures_and_clips/ouster_overlay_0734-0744.mp4 .
+    ```
+    The overlay videos themselves come from FAUbox if they are not in `figures_and_clips/` yet.
   - **Next:** review the events on video in the dashboard, then add plausibility filters (ideas in
     `nearMisses/README.md`: `overlap_now`, minimum track duration, minimum vehicle / closing speed, NSE duplicate
     boxes and N23 static pedestrians, cut at NSE range when results are put side by side).
