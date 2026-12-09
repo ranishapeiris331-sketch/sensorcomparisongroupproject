@@ -5,8 +5,30 @@ relative to `sensorComparison/`. The repo root also holds `nearMisses/` (a separ
 checked: all scripts find their files from their own location, and rerunning the Ouster and NSE pipelines, the
 matrix, the scorecard and the deck reproduced every output unchanged.
 
-Read this first. Last updated **2026-11-20** by Arman (with Claude). Folder-specific context:
+Read this first. Last updated **2026-12-09** by Arman (with Claude). Folder-specific context:
 `ouster_arman_leuke/agent.md` (Ouster details, video sync history, pitfalls) and `nse_team/OVERLAY_README.md`.
+
+## Repo status (2026-12-09)
+- **This project (sensor comparison) is finished.** Deck, two summary PDFs and future-improvement notes are
+  committed (last change `774a70e`, 2026-11-23). Nothing here is being changed at the moment.
+- **Active work: `../nearMisses/`** (started 2026-12-01). Start with `nearMisses/README.md` (method, results) and
+  `nearMisses/GUIDE.md` (step by step). Short status:
+  - Version 1 done (`b792df3`): TTC ≤ 1.5 s / PET ≤ 1.5 s (FHWA SSAM defaults), one sensor per run, only inside the
+    marked zone (`nearMisses/nearMissZone_coordinates.md`), **no plausibility filters yet**. Run:
+    `nearMisses/code/run_near_miss.py --sensor ouster|nse`. Results 07:34–07:44: Ouster 12 VRU near misses,
+    NSE 5 (+ 6 Motorcycle–Car, reported separately); interactions 28 / 26. Do not compare these counts as
+    "which sensor sees more" yet (no filters, NSE labels most cyclists Motorcycle, Ouster misses the first 29 s).
+  - Synthetic validation (`8328199`): `validate_synthetic.py`, 12 scenes × 2 styles, **24 / 24 pass**.
+  - **Verification dashboard** `nearMisses/app/dashboard.py` (Streamlit, by Hammad, `73e9e51`; fixed by Arman
+    `b1097e7`, `9eadeb3`): shows the events from `nearMisses/outputs/{nse,ouster}/events.csv`, plays the overlay
+    video at `worst_s_from_window_start`, and stores a human decision per event in `nearMisses/app/data/reviews.db`
+    (SQLite, git-ignored). Run: `cd nearMisses/app && /home/arman/Projects/Data29OctVRU/.venv/bin/streamlit run
+    dashboard.py` (streamlit 1.67 is in the venv). It expects the videos in `nearMisses/videos/`, which does not
+    exist yet: the files are `nse_team/figures_and_clips/newsense_overlay_0734-0744.mp4` and
+    `ouster_arman_leuke/ouster_team/figures_and_clips/ouster_overlay_0734-0744.mp4` (git-ignored; copy or link them).
+  - **Next:** review the events on video in the dashboard, then add plausibility filters (ideas in
+    `nearMisses/README.md`: `overlap_now`, minimum track duration, minimum vehicle / closing speed, NSE duplicate
+    boxes and N23 static pedestrians, cut at NSE range when results are put side by side).
 
 ## Project in one paragraph
 DS3a group project: compare two LiDAR perception systems at intersection K305, **Ouster BlueCity** and
@@ -27,9 +49,10 @@ Instead of the roadmap's interactive dashboard and full final report, the team d
 | C | Run the shared analysis pipeline on NSE (same definitions as Ouster) → NSE metrics, matrix column, figures | **Done** 2026-11-20 (`ca5309d`, `nse_team/code/run_nse_analysis.py`); findings in `nse_team/analysis_notes.md` §2.1 |
 | D | Combined matrix + scoring (fixed weights and equal weights) in `combined_results/` | **Done** 2026-11-20: **no clear overall winner** (fixed NSE 55 / Ouster 45, equal 50 / 50); see "Step D result" |
 | E | Paired screenshots for slide 7 | **Done** 2026-11-20: E03/N03, E16/N16 (before + during), E07/N07, and **N25 instead of E08/N08** (no difference between sensors there); full frames + matching zoom crops; captions in `combined_results/video_evidence_selection.md` |
-| F | Deck + summary for the professor | **Draft done** 2026-11-20: `presentation/Ouster_vs_NSE_LiDAR_comparison.pptx` (11 slides, built by `presentation/build_deck.py`); read-me-first summary as a Claude Doc (link with Arman). Awaiting Arman's review |
+| F | Deck + summary for the professor | **Done** 2026-11-20: `presentation/Ouster_vs_NSE_LiDAR_comparison.pptx` (11 slides, built by `presentation/build_deck.py`, `279f375`); read-me-first summary PDF (`5a1dd6f`) and 2-page quick summary PDF (`7fa9f2d`) in `presentation/` |
+| G | Notes after the presentation | **Done** 2026-11-23 (`774a70e`): `presentation/futureImptovements/tracking_verdict.md` (should Tracking stay a tie?) and `professor_questions_and_answers.md` (professor's review questions with prepared answers and next-step priorities). Deck not changed |
 
-Planned deck: 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
+Planned deck (first plan; the final deck has 11 slides): 1 question and definition of "better"; 2 data and setup; 3 comparison matrix; 4 data quality;
 5 range trade-off; 6 tracking and classification; 7 video evidence (paired scenes); 8 scorecard and recommendation;
 9 limitations and next steps.
 
@@ -100,11 +123,13 @@ nse_team/                             <- OFFICIAL NSE deliverables
   nse_review_final-20261120T002951Z-1-001/  <- Leuke's AI-drafted NSE review: use ONLY its clips and range
                                          analysis; its claims are not reliable (see pitfalls)
 final_report/NSE_Final_Analysis_Report.md  <- older NSE-only report (contains the outdated facts listed below)
-```
 combined_results/                     <- step D: comparison_matrix.csv, scorecard.csv, code/ (build scripts)
 combined_results/video_evidence_selection.md  <- step E: chosen screenshot pairs, captions, data checks
-presentation/                         <- step F: build_deck.py (python-pptx, run from sensorComparison/) -> Ouster_vs_NSE_LiDAR_comparison.pptx
-
+presentation/                         <- step F: build_deck.py (python-pptx, run from sensorComparison/)
+  Ouster_vs_NSE_LiDAR_comparison.pptx <- the deck (11 slides)
+  Ouster vs NSE LiDAR comparison read-me-first summary.pdf, ... quick summary.pdf
+  futureImptovements/                 <- step G: tracking_verdict.md, professor_questions_and_answers.md
+```
 ## Data facts already established (do not re-derive)
 - **Both sensors use the same JSON object-list schema** (`frames[] → objects[] → track_id, class_name, score,
   bounding_box{position, yaw, scale}, velocity`). NSE files: three 5-min JSONs inside
@@ -170,14 +195,16 @@ presentation/                         <- step F: build_deck.py (python-pptx, run
 - NSE duplicates: say "confirmed in 2 of 2 checkable examples (N25, N26)", not "all 328 pairs confirmed"; the most
   common type (Cyclist+Pedestrian) could not be checked on video (N27).
 
-## Open tasks (in order)
-1. ~~Step D~~ done (see "Step D result").
-2. **Step F:** build the deck (slide 7 images and captions: `combined_results/video_evidence_selection.md`); dry run.
-3. Later / next-steps slide: common-area comparison, VRU-zone coverage, VRU-specific weights, update README and the
-   old `final_report/NSE_Final_Analysis_Report.md`.
+## Open tasks
+Steps 1–G are done. Optional follow-ups, only if the comparison is picked up again (priorities in
+`presentation/futureImptovements/professor_questions_and_answers.md`):
+- Reconsider the Tracking verdict (`futureImptovements/tracking_verdict.md`); if it changes, rebuild scorecard and deck.
+- Common-area comparison, VRU-zone coverage, VRU-specific weights.
+- Update the old `final_report/NSE_Final_Analysis_Report.md` (still has the outdated facts listed under pitfalls).
+- Human confirmation of the NSE review drop in `nse_review_final-.../` (all rows say "Automated data lookup; to confirm").
 
 ## Git notes
 - Repo: `git@lv-gitlab.intern.th-ab.de:s240792/sensorcomparisongroupproject.git`, branch `main`.
 - About 330 MB of NSE review clips (mp4/gif) were committed in `03fc7fb` (`.git` ≈ 600 MB). Do not rewrite history
   (shared repo); just do not add more large media. Full overlay videos are on FAUbox (links in the READMEs).
-- Hammad's commits show the email `YOUR_GITLAB_EMAIL` (his git config is not set).
+- Hammad's commits show the email `YOUR_GITLAB_EMAIL` (his git config is not set; still true for `73e9e51`, 2026-12-01).
