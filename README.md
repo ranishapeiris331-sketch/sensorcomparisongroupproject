@@ -5,7 +5,19 @@ Intersection K305, data of 2026-10-29. This repo holds two projects:
 | Folder | Project | Start here |
 |---|---|---|
 | `sensorComparison/` | Ouster BlueCity vs NewSense Engineering (NSE) sensor comparison, window 07:34–07:44 (finished: deck, scorecard, team analyses) | `sensorComparison/agent.md`, `sensorComparison/README.md` |
-| `nearMisses/` | Near-miss analysis in a marked zone, done separately for both sensors (new, started 2026-12-01) | `nearMisses/nearMissZone_coordinates.md` |
+| `nearMisses/` | Near-miss analysis in a marked zone, done separately for both sensors, with a review dashboard (started 2026-12-01, in progress) | `nearMisses/README.md`, `nearMisses/GUIDE.md` |
+
+## Documents (wiki)
+
+The project documents are in the [GitLab wiki](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/home) (as of 2026-12-09):
+
+| Document | What it is for |
+|---|---|
+| [Code Guide](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Code-Guide) | How the code works: repository layout, logic of both projects, how to run, rules for changing it |
+| [Team Contributions](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Team-Contributions) | What we did from the start to now, and each member's contribution |
+| [Dashboard User Guide](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Dashboard-User-Guide) | How to start the near-miss dashboard and review events |
+| [Near-Miss Analysis Report](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Near-Miss-Analysis-Report) | Method, proof on clean data (24 / 24 checks), results on real data, data quality and filters |
+| [Team Presentation](https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/Team-Presentation) | Outline and link of the 95-minute team presentation draft |
 
 Moved on 2026-12-01: everything that was at the repo root before is now in `sensorComparison/`, with the same
 structure inside. Scripts find their files from their own location, so they run unchanged.

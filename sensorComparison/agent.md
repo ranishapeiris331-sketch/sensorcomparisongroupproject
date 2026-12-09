@@ -35,6 +35,33 @@ Read this first. Last updated **2026-12-09** by Arman (with Claude). Folder-spec
     `nearMisses/README.md`: `overlap_now`, minimum track duration, minimum vehicle / closing speed, NSE duplicate
     boxes and N23 static pedestrians, cut at NSE range when results are put side by side).
 
+## Project documents (written 2026-12-09)
+Five documents cover both projects. The four written ones are in the GitLab wiki
+(https://lv-gitlab.intern.th-ab.de/s240792/sensorcomparisongroupproject/-/wikis/home). The originals are Claude
+docs/artifacts owned by Arman (private unless shared); the wiki copies are the team's version. When code or results
+change, update the wiki page as well (the wiki is its own git repo: `sensorcomparisongroupproject.wiki.git`).
+
+| Document | Wiki page | Original (Claude) | Content |
+|---|---|---|---|
+| Code guide | `Code-Guide` | https://claude.ai/artifact/3itaqAazECP1phimUPNJFV | How the code works: layout, logic of both projects, how to run, rules, glossary |
+| Team contributions | `Team-Contributions` | https://claude.ai/artifact/U3UgKUNWCfPq1s7UKh6cAK | Phases from the start to 2026-12-09 and each member's role (Lead / Contributed matrix) |
+| Dashboard user guide | `Dashboard-User-Guide` | https://claude.ai/artifact/Q2RGkT2L5Hs4eFXdYFE7aF | Start the dashboard, review an event, decisions, problems and fixes |
+| Near-miss analysis report | `Near-Miss-Analysis-Report` | https://claude.ai/artifact/XY3Lh21wNHYqBbGMDAKWke | Method, proof on clean data (24 / 24), real results, warning signs, filters |
+| Team presentation (draft) | `Team-Presentation` (outline + link) | https://claude.ai/artifact/8yHm2e7tDWouN16cJtq3DU | 29 slides, ~95 min: overview by Arman (20 min), then Arman, Hammad, Safeer, Leuke, Dang (15 min each) |
+
+Notes for whoever edits them:
+- **Roles in the contributions document and the deck were set by Arman for the team document** (Arman: analysis code
+  and logic; Hammad: testing and validation; Leuke: tests, analysis-to-dashboard link, documents; Dang and Safeer:
+  dashboard). They differ from what the commit history records (e.g. the dashboard commit `73e9e51` is Hammad's).
+  Keep the git history and the evidence-log signatures as they are; do not "correct" either one to match the other.
+- **Near-miss report and deck message:** the method is proven on clean data (synthetic 24 / 24); the real data is not
+  clean, so the current counts are higher than reality. Warning signs among the near misses (computed 2026-12-09 from
+  `events.csv`, not stored in the repo): Ouster 5 of 12, NSE 6 of 11 have a track < 1 s, `overlap_now`, or a vehicle
+  < 1 m/s. The report lists the filters that already exist (repeated frames, one class per track, VRU–vehicle pairs
+  only, zone + buffer, event merging) and the plausibility filters as "next"; version 1 has no plausibility filters,
+  so never write that they are applied until they are.
+- Deck still has the placeholder "[Presentation date]" on the cover.
+
 ## Project in one paragraph
 DS3a group project: compare two LiDAR perception systems at intersection K305, **Ouster BlueCity** and
 **NewSense Engineering (NSE)**, on the fixed window **2026-10-29 07:34:00–07:44:00** (600 s, CET = UTC+01:00).
