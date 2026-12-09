@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "nearMisses/app/data/reviews.db"
 
 DATASETS = {
-    "NewSense": ROOT / "nearMisses/outputs/safeer_baseline_nse/events.csv",
-    "Ouster": ROOT / "nearMisses/outputs/safeer_baseline_ouster/events.csv",
+    "NewSense": ROOT / "nearMisses/outputs/nse/events.csv",
+    "Ouster": ROOT / "nearMisses/outputs/ouster/events.csv",
 }
 
 VIDEOS = {
@@ -34,6 +34,7 @@ st.set_page_config(
 # --------------------------------------------------
 
 def connect_db():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(DB_PATH)
     connection.execute("""
         CREATE TABLE IF NOT EXISTS reviews (
