@@ -76,6 +76,11 @@ M: list[dict] = []
 
 
 def metric(section, mid, name, value, unit, definition, note=""):
+    """Append one normalised metric record to the report collection.
+
+    Args: section and mid identify the metric; name, value, unit, and definition
+        describe it; note records any qualification or limitation.
+    """
     if isinstance(value, (float, np.floating)):
         value = round(float(value), 3)
     M.append({"sensor": SENSOR, "section": section, "metric_id": mid, "metric": name,
@@ -83,19 +88,27 @@ def metric(section, mid, name, value, unit, definition, note=""):
 
 
 def mval(mid):
+    """Return the value of the metric identified by its shared metric ID."""
     return next(m["value"] for m in M if m["metric_id"] == mid)
 
 
 def tsec(ns):
+    """Convert Unix-nanosecond timestamps to seconds relative to the analysis window."""
     return (np.asarray(ns) - WIN_START_NS) / 1e9
 
 
 def save(fig, name):
+    """Save a Matplotlib figure in the team output directory and close it."""
     fig.savefig(os.path.join(FIG, name), bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
 def to_ouster(x, y):
+    """Transform NSE-frame x/y coordinates into the Ouster world frame for plotting.
+
+    The rigid transform affects visualisation only; calculated metrics remain in
+    the original NSE sensor coordinate frame.
+    """
     xy = np.stack([np.asarray(x, float), np.asarray(y, float)], axis=-1) @ R_NO.T + T_NO
     return xy[..., 0], xy[..., 1]
 
@@ -115,6 +128,7 @@ det["disp"] = det.cls.map(DISPLAY).fillna("Unknown")
 
 
 def keys(s):
+    """Map internal integer track keys to their readable ``Class:track_id`` labels."""
     return pd.Series(s).map(KEY).values
 
 
@@ -467,6 +481,7 @@ metric("8. Robustness", "range_p95_m", "Detection range from sensor, 95th percen
 
 
 def cell_edge(x, y):
+    """Return the precomputed distance, in metres, to the edge of the detection area."""
     ix = np.clip(((np.asarray(x, float) + 70) / CELL).astype(int), 0, NG - 1)
     iy = np.clip(((np.asarray(y, float) + 70) / CELL).astype(int), 0, NG - 1)
     return edge_dist[iy, ix]
@@ -476,6 +491,11 @@ det_by_t = {t: g for t, g in det.groupby("t_ns")}
 
 
 def occluder(t_ns, x, y, tid):
+    """Identify a nearer vehicle box intersecting the sensor-to-track line of sight.
+
+    Returns the class and raw NSE ID of the first qualifying occluding vehicle,
+    or ``None`` when no such vehicle is found in that timestamped frame.
+    """
     g = det_by_t.get(t_ns)
     if g is None:
         return None
@@ -500,6 +520,7 @@ def occluder(t_ns, x, y, tid):
 
 
 def neighbour(t_ns, x, y, tid, r=1.0):
+    """Return the nearest other detection within radius ``r`` metres, if present."""
     g = det_by_t.get(t_ns)
     if g is None:
         return None
@@ -677,6 +698,7 @@ bycls.round(3).to_csv(os.path.join(TAB, "track_stats_by_class.csv"))
 
 # ===================================================================== 2. dictionary
 def rng(col):
+    """Format the minimum and maximum observed values of a detection column."""
     s = det[col]
     return f"{s.min():.3g} to {s.max():.3g}"
 
