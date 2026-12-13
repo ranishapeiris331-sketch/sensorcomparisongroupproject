@@ -87,30 +87,36 @@ COLORS = {  # BGR, same as the Ouster video; NSE-only classes added
 
 
 def fmt_ts(ns) -> str:
+    """Format a Unix-epoch nanosecond timestamp as local CET time (HH:MM:SS.mmm)."""
     d = datetime.fromtimestamp(int(ns) // 10**9, TZ) + timedelta(microseconds=(int(ns) % 10**9) // 1000)
     return d.strftime("%H:%M:%S.%f")[:-3]
 
 
 def hms_to_ns(s: str) -> int:
+    """Convert an HH:MM:SS[.fraction] time on 29 October 2026 into epoch nanoseconds in CET."""
     h, m, sec = s.split(":")
     base = datetime(2026, 10, 29, int(h), int(m), 0, tzinfo=TZ)
     return int(base.timestamp()) * 10**9 + int(round(float(sec) * 1e9))
 
 
 def w2p(x, y):
+    """Convert Ouster-frame world coordinates in metres to pixel coordinates in the BEV image."""
     return ((np.asarray(x) - X0) * PPM, (Y1 - np.asarray(y)) * PPM)
 
 
 def to_ouster(xy):
+    """Apply the calibrated rigid 2-D transform from the NewSense frame to the Ouster world frame."""
     return np.asarray(xy) @ R_NO.T + T_NO
 
 
 def stamp_ns(name: str) -> int:
+    """Extract epoch nanoseconds from a raw PCD filename whose stem is seconds.nanoseconds."""
     s, ns = os.path.basename(name).rsplit(".", 1)[0].split(".")
     return int(s) * 10**9 + int(ns)
 
 
 def raw_index() -> pd.DataFrame:
+    """Index raw NewSense PCD scans and their matching per-scan label JSON files within the render window and trail margin."""
     rows = []
     for zp in RAW_ZIPS:
         with zipfile.ZipFile(zp) as z:
@@ -141,6 +147,7 @@ def load_labels(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def read_pcd(z: zipfile.ZipFile, name: str) -> np.ndarray:
+    """Read a binary PCD file from an open ZIP archive and return its x, y, z points as float32."""
     b = z.read(name)
     h = b.index(b"DATA binary\n") + len(b"DATA binary\n")
     head = b[:h].decode()
@@ -149,7 +156,9 @@ def read_pcd(z: zipfile.ZipFile, name: str) -> np.ndarray:
 
 
 class Ctx:
+    """Per-worker rendering context containing indexed scans, transformed labels, ZIP handles and the reusable BEV grid."""
     def __init__(self):
+        """Load the scan index and transformed labels, cache their timestamps and arrays, and prepare the worker's grid."""
         self.raw = raw_index()
         self.raw_t = self.raw.t_ns.values
         self.lab = load_labels(self.raw)
@@ -159,12 +168,14 @@ class Ctx:
         self.grid = draw_grid(np.zeros((BEV, BEV, 3), np.uint8))
 
     def zip(self, path):  # opened lazily so every worker process has its own handle
+        """Return a cached ZIP handle, opening the archive lazily in this worker when first needed."""
         if path not in self.zips:
             self.zips[path] = zipfile.ZipFile(path)
         return self.zips[path]
 
 
 def draw_grid(img):
+    """Draw the fixed 10-metre world-coordinate grid on a BEV image and return the image."""
     for v in range(-200, 201, 10):
         x, _ = w2p(v, 0)
         _, y = w2p(0, v)
@@ -174,6 +185,7 @@ def draw_grid(img):
 
 
 def box_corners(x, y, yaw, L, W):
+    """Calculate the four rotated world-space corners of an object box and convert them to BEV pixel coordinates."""
     c, s = np.cos(yaw), np.sin(yaw)
     pts = np.array([[L / 2, W / 2], [L / 2, -W / 2], [-L / 2, -W / 2], [-L / 2, W / 2]])
     w = pts @ np.array([[c, -s], [s, c]]).T + [x, y]
@@ -182,6 +194,7 @@ def box_corners(x, y, yaw, L, W):
 
 
 def render_bev(ctx: Ctx, T: int):
+    """Render one NewSense scan in the shared Ouster-frame BEV, including height-shaded points, object boxes, IDs and recent track trails."""
     img = ctx.grid.copy()
     info = {"raw": None, "t_ns": None, "n_obj": 0, "points": 0, "nan": 0}
     Tn = T + int(NSE_VS_OUSTER_S * 1e9)  # LiDAR reference time -> NewSense clock
@@ -231,6 +244,7 @@ def render_bev(ctx: Ctx, T: int):
 
 
 def header(img, T, info):
+    """Draw the timestamp, scan status, class legend and coordinate-frame notes over the BEV image."""
     cv2.rectangle(img, (0, 0), (BEV, 58), (0, 0, 0), -1)
     cv2.putText(img, f"NewSense (NSE)  2026-10-29 {fmt_ts(T)}", (10, 24), cv2.FONT_HERSHEY_SIMPLEX,
                 0.7, (255, 255, 255), 2, cv2.LINE_AA)
@@ -253,7 +267,9 @@ def header(img, T, info):
 
 
 class Cams:
+    """Manages the two Miovision video streams and selects frames using the calibrated camera-to-LiDAR time offsets."""
     def __init__(self):
+        """Open both camera videos and initialise their start clocks, offsets, playback positions and last frames."""
         self.caps = [cv2.VideoCapture(p) for p, _, _ in VIDEOS]
         self.start = [hms_to_ns(s) for _, s, _ in VIDEOS]
         self.offset = [o for _, _, o in VIDEOS]
@@ -262,6 +278,7 @@ class Cams:
         self.clock = [None, None]
 
     def get(self, T):
+        """Return the vertically stacked camera frames corresponding to LiDAR time T, seeking when playback falls out of sync."""
         out = []
         for k, cap in enumerate(self.caps):
             cam_clock = T + int(self.offset[k] * 1e9)
@@ -286,6 +303,7 @@ class Cams:
 
 
 def compose(ctx, cams, T):
+    """Combine the two time-aligned camera views with the rendered NewSense BEV for one output frame."""
     bev, info = render_bev(ctx, T)
     header(bev, T, info)
     return np.hstack([cams.get(T), bev]), info
@@ -295,6 +313,7 @@ _CTX = None
 
 
 def _chunk(args):
+    """Render and encode a contiguous range of video frames in a worker process; return per-frame rendering metadata."""
     k, a, b, path = args
     cams = Cams()
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24",
@@ -318,6 +337,7 @@ def _chunk(args):
 
 
 def make_video(workers=10):
+    """Render the complete 10-minute, 10-fps comparison video in parallel, concatenate worker segments and save the frame log."""
     global _CTX
     _CTX = Ctx()  # built once, inherited by the forked workers
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -344,6 +364,7 @@ def make_video(workers=10):
 
 
 def snaps(times, outdir=None):
+    """Render and save still comparison frames for the requested LiDAR timestamps."""
     outdir = outdir or os.path.join(OUT_DIR, "screenshots_overlay")
     os.makedirs(outdir, exist_ok=True)
     ctx, cams = Ctx(), Cams()
@@ -373,6 +394,7 @@ def zoom(t, cx, cy, r, tag):
 
 
 def clip(a, b, name):
+    """Extract a named time interval from the completed NewSense overlay video using ffmpeg."""
     src = os.path.join(OUT_DIR, "newsense_overlay_0734-0744.mp4")
     ta = (hms_to_ns(a) - WIN_START_NS) / 1e9
     tb = (hms_to_ns(b) - WIN_START_NS) / 1e9
