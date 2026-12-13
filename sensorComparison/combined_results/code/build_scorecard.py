@@ -1,20 +1,58 @@
-"""Step D: scorecard (Ouster vs NSE) with the fixed weights and the equal-weights sensitivity check.
-
-Rules: ouster_arman_leuke/shared_protocol/metric_definitions.md, "Decision rule" (fixed 2026-11-20).
-Win = full weight, tie = half each, not comparable = excluded and the rest rescaled.
-Verdicts confirmed by Arman on 2026-11-20 (option B: Tracking = tie, after the team's concern that NSE gives
-one object multiple IDs). Evidence: combined_results/comparison_matrix.csv.
-
-Run: /home/arman/Projects/Data29OctVRU/.venv/bin/python combined_results/code/build_scorecard.py
 """
+Step D: Build the scorecard comparing Ouster and NSE.
+
+Purpose:
+    Calculate the overall scores for Ouster and NSE using fixed category
+    weights, and perform a sensitivity check using equal weights.
+
+Why this file exists:
+    The comparison matrix contains individual metric results. This script
+    combines those results into an overall score using the agreed decision
+    rules from:
+    ouster_arman_leuke/shared_protocol/metric_definitions.md
+
+Scoring rules:
+    - Win: the sensor receives the full category weight.
+    - Tie: both sensors receive half of the category weight.
+    - Excluded: the category is not scored, and the remaining weights
+      are rescaled to maintain a total weight of 100.
+
+Verdicts:
+    The category verdicts were confirmed by Arman on 2026-11-20
+    (option B: Tracking = tie, following the team's concern that NSE can
+    assign multiple IDs to one physical object).
+
+Inputs:
+    - Fixed category weights and verdicts defined in CRITERIA.
+    - Evidence and results documented in:
+      combined_results/comparison_matrix.csv
+
+Output:
+    - combined_results/scorecard.csv
+
+The output contains:
+    - Fixed category weights.
+    - Equal category weights.
+    - Ouster and NSE scores under both weighting methods.
+    - Category verdicts, confidence levels and explanations.
+    - Overall winner and conclusion.
+
+Run:
+/home/arman/Projects/Data29OctVRU/.venv/bin/python combined_results/code/build_scorecard.py
+"""
+
 from pathlib import Path
 
 import pandas as pd
 
+# Resolve the project root and the location of the generated scorecard.
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "combined_results" / "scorecard.csv"
 
-# criterion, fixed weight, verdict (Ouster | NSE | tie | excluded), confidence, reason
+
+# Each entry contains:
+# criterion, fixed weight, verdict (Ouster | NSE | tie | excluded),
+# confidence, and the evidence-based reason for the verdict.
 CRITERIA = [
     ("Tracking", 30, "tie", "medium",
      "NSE has fewer short tracks (< 1 s 7.7 vs 36.5 %, < 3 s 34.3 vs 55.7 %; NSE outputs tracks only after ~10 frames) "
@@ -44,40 +82,154 @@ CRITERIA = [
 
 
 def points(verdict, weight):
-    return {"Ouster": (weight, 0.0), "NSE": (0.0, weight), "tie": (weight / 2, weight / 2)}[verdict]
+    """
+    Convert a category verdict into points for both sensors.
+
+    Scoring rules:
+        - Ouster wins: Ouster receives the full weight.
+        - NSE wins: NSE receives the full weight.
+        - Tie: both sensors receive half the weight.
+
+    Args:
+        verdict: Category result ("Ouster", "NSE", or "tie").
+        weight: Available category weight after any rescaling.
+
+    Returns:
+        A tuple containing (Ouster points, NSE points).
+    """
+    return {
+        "Ouster": (weight, 0.0),
+        "NSE": (0.0, weight),
+        "tie": (weight / 2, weight / 2)
+    }[verdict]
 
 
-df = pd.DataFrame(CRITERIA, columns=["criterion", "weight_fixed", "verdict", "confidence", "reason"])
+# Convert the predefined category information into a DataFrame.
+df = pd.DataFrame(
+    CRITERIA,
+    columns=["criterion", "weight_fixed", "verdict", "confidence", "reason"]
+)
+
+# Only categories not marked as excluded contribute to the final score.
 scored = df.verdict != "excluded"
+
+# Calculate the equal-weight scenario: every category initially receives
+# the same weight, regardless of its importance in the fixed-weight model.
 df["weight_equal"] = 100 / len(CRITERIA)
+
+# Calculate scores twice:
+# 1. fixed: uses the agreed category weights.
+# 2. equal: gives every category the same initial weight.
 for ws in ["fixed", "equal"]:
+
+    # Excluded categories receive zero weight.
+    # The remaining weights are rescaled so their sum remains 100.
     w = df[f"weight_{ws}"].where(scored, 0)
     w = 100 * w / w.sum()  # rescale if a criterion is excluded
-    pts = [points(v, x) if s else (0.0, 0.0) for v, x, s in zip(df.verdict, w, scored)]
+
+    # Convert each category verdict into points for both sensors.
+    # Excluded categories contribute zero points.
+    pts = [
+        points(v, x) if s else (0.0, 0.0)
+        for v, x, s in zip(df.verdict, w, scored)
+    ]
+
     df[f"ouster_{ws}"] = [p[0] for p in pts]
     df[f"nse_{ws}"] = [p[1] for p in pts]
 
-tot = {c: df[c].sum() for c in ["ouster_fixed", "nse_fixed", "ouster_equal", "nse_equal"]}
+
+# Sum the category scores to obtain the overall result for each scenario.
+tot = {
+    c: df[c].sum()
+    for c in ["ouster_fixed", "nse_fixed", "ouster_equal", "nse_equal"]
+}
 
 
 def winner(o, n):
+    """
+    Determine the overall winner by comparing the two sensor scores.
+
+    Args:
+        o: Total Ouster score.
+        n: Total NSE score.
+
+    Returns:
+        "tie" if the scores are effectively equal, otherwise the name
+        of the sensor with the higher score.
+
+    Note:
+        A small tolerance avoids floating-point precision differences
+        being incorrectly interpreted as a winning score.
+    """
     return "tie" if abs(o - n) < 1e-9 else ("Ouster" if o > n else "NSE")
 
 
-w_fixed, w_equal = winner(tot["ouster_fixed"], tot["nse_fixed"]), winner(tot["ouster_equal"], tot["nse_equal"])
+# Determine the winner independently for fixed and equal weighting.
+w_fixed, w_equal = winner(
+    tot["ouster_fixed"],
+    tot["nse_fixed"]
+), winner(
+    tot["ouster_equal"],
+    tot["nse_equal"]
+)
+
+# Generate the conclusion.
+# A clear winner is reported only when both weighting methods agree
+# on the same non-tied sensor.
 if w_fixed == w_equal and w_fixed != "tie":
     conclusion = f"{w_fixed} is better supported by the available evidence for this 10-minute sample."
 else:
-    conclusion = ("No clear overall winner in this sample: NSE delivers cleaner data and more consistent positions; "
-                  "Ouster has fewer multiple-ID problems (duplicate boxes) and twice the range.")
+    conclusion = (
+        "No clear overall winner in this sample: NSE delivers cleaner data and more consistent positions; "
+        "Ouster has fewer multiple-ID problems (duplicate boxes) and twice the range."
+    )
 
-total = pd.DataFrame([dict(criterion="TOTAL", weight_fixed=100, verdict=f"fixed: {w_fixed}; equal: {w_equal}",
-                           confidence="-", reason=conclusion, weight_equal=100, **tot)])
+# Create a final TOTAL row containing the overall verdict and summed scores.
+total = pd.DataFrame([
+    dict(
+        criterion="TOTAL",
+        weight_fixed=100,
+        verdict=f"fixed: {w_fixed}; equal: {w_equal}",
+        confidence="-",
+        reason=conclusion,
+        weight_equal=100,
+        **tot
+    )
+])
+
+# Append the TOTAL row to the individual category results.
 out = pd.concat([df, total], ignore_index=True)
-num_cols = ["weight_equal", "ouster_fixed", "nse_fixed", "ouster_equal", "nse_equal"]
+
+# Round score and weight columns to one decimal place for readability.
+num_cols = [
+    "weight_equal",
+    "ouster_fixed",
+    "nse_fixed",
+    "ouster_equal",
+    "nse_equal"
+]
 out[num_cols] = out[num_cols].round(1)
-out = out[["criterion", "weight_fixed", "weight_equal", "verdict", "confidence", "ouster_fixed", "nse_fixed",
-           "ouster_equal", "nse_equal", "reason"]]
+
+# Arrange columns in the required output order.
+out = out[
+    [
+        "criterion",
+        "weight_fixed",
+        "weight_equal",
+        "verdict",
+        "confidence",
+        "ouster_fixed",
+        "nse_fixed",
+        "ouster_equal",
+        "nse_equal",
+        "reason"
+    ]
+]
+
+# Save the final scorecard as a CSV file.
 out.to_csv(OUT, index=False)
+
+# Print the scorecard without the long explanation column,
+# followed by the overall conclusion.
 print(out.drop(columns="reason").to_string(index=False))
 print(conclusion)
