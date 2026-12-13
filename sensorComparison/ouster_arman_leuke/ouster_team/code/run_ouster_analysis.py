@@ -1,5 +1,7 @@
 """Ouster BlueCity analysis for the DS3a window 2026-10-29 07:34:00-07:44:00.
 
+This script evaluates the Ouster object-list output and associated raw LiDAR data. It audits dataset coverage and quality, summarizes detections and classification, evaluates tracking and position consistency, and examines robustness against density, range, occlusion, and track fragmentation. It reads object-list JSON, raw-frame metadata, and overlay metadata; it writes CSV metrics/tables and PNG figures. Classification accuracy and absolute position error are not measurable without labelled ground truth or reference positions.
+
 Produces (in ../):  metrics.csv, data_dictionary.csv, tables/*.csv, figures_and_clips/fig*.png
 Run:  python run_ouster_analysis.py
 Raw data is read-only.
@@ -53,6 +55,10 @@ M: list[dict] = []
 
 
 def metric(section, mid, name, value, unit, definition, note=""):
+    """Register one analysis result with its unit, definition, and optional note.
+
+    Float values are rounded before the metric is added to the shared output collection.
+    """
     if isinstance(value, (float, np.floating)):
         value = round(float(value), 3)
     M.append({"sensor": "Ouster BlueCity", "section": section, "metric_id": mid, "metric": name,
@@ -60,10 +66,12 @@ def metric(section, mid, name, value, unit, definition, note=""):
 
 
 def tsec(ns):
+    """Convert Unix-epoch nanosecond timestamps to seconds after the analysis-window start."""
     return (np.asarray(ns) - WIN_START_NS) / 1e9
 
 
 def save(fig, name):
+    """Save a Matplotlib figure in the project figures directory and release it from memory."""
     fig.savefig(os.path.join(FIG, name), bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -134,6 +142,7 @@ pd.DataFrame(ident, columns=["item", "value"]).to_csv(os.path.join(TAB, "dataset
 
 # ===================================================================== 2. dictionary
 def rng(col):
+    """Return the minimum-to-maximum range of a detection column for the data dictionary."""
     s = det[col]
     return f"{s.min():.3g} to {s.max():.3g}"
 
@@ -422,6 +431,7 @@ metric("8. Robustness", "range_p95_m", "Detection range from sensor, 95th percen
 
 
 def cell_edge(x, y):
+    """Look up each position's distance to the boundary of the regular-detection area."""
     ix = np.clip(((np.asarray(x) + 70) / CELL).astype(int), 0, NG - 1)
     iy = np.clip(((np.asarray(y) + 70) / CELL).astype(int), 0, NG - 1)
     return edge_dist[iy, ix]
@@ -432,6 +442,11 @@ det_by_t = {t: g for t, g in det.groupby("t_ns")}
 
 
 def occluder(t_ns, x, y, tid):
+    """Identify a vehicle whose oriented bounding box intersects the sensor-to-object sight line.
+
+    The target track is excluded; the vehicle covering the most sampled sight-line points is returned.
+    Returns None when no qualifying vehicle is found.
+    """
     g = det_by_t.get(t_ns)
     if g is None:
         return None
@@ -456,6 +471,10 @@ def occluder(t_ns, x, y, tid):
 
 
 def neighbour(t_ns, x, y, tid, r=1.0):
+    """Return the nearest other detection within radius ``r`` at the specified timestamp.
+
+    The target track is excluded. Returns None if no other object is within the radius.
+    """
     g = det_by_t.get(t_ns)
     if g is None:
         return None
