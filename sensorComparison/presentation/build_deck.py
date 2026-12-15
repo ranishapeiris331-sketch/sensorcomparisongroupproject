@@ -19,6 +19,7 @@ from pptx.enum.dml import MSO_LINE_DASH_STYLE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
+# Paths: the output file and the two screenshot folders
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "presentation" / "Ouster_vs_NSE_LiDAR_comparison.pptx"
 O_SHOTS = ROOT / "ouster_arman_leuke/ouster_team/figures_and_clips/screenshots"
@@ -40,20 +41,24 @@ TIE_LIGHT = RGBColor(0xE9, 0xEC, 0xF1)
 HEAD = "Cambria"
 BODY = "Calibri"
 
+# New 16:9 presentation; every slide uses the blank layout
 prs = Presentation()
 prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 BLANK = prs.slide_layouts[6]
+# Slide counter for the footer
 SLIDE_NO = [0]
 
 
 # ---------- helpers ----------
+# Fill the slide background with one colour
 def bg(slide, color):
     fill = slide.background.fill
     fill.solid()
     fill.fore_color.rgb = color
 
 
+# Add a text box at (x, y) with width w and height h (all in inches)
 def text(slide, x, y, w, h, runs, size=14, color=INK, bold=False, font=BODY, align=PP_ALIGN.LEFT,
          anchor=MSO_ANCHOR.TOP, margin=0.0, space_after=0, line_spacing=None):
     """runs: str, or list of paragraphs; each paragraph a str or a list of (text, {opts}) tuples."""
@@ -61,6 +66,7 @@ def text(slide, x, y, w, h, runs, size=14, color=INK, bold=False, font=BODY, ali
     tf = tb.text_frame
     tf.word_wrap = True
     tf.vertical_anchor = anchor
+    # Set the inner margins on all four sides
     for side in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
         setattr(tf, side, Inches(margin))
     paras = runs if isinstance(runs, list) else [runs]
@@ -83,6 +89,7 @@ def text(slide, x, y, w, h, runs, size=14, color=INK, bold=False, font=BODY, ali
     return tb
 
 
+# Add a bulleted list (each item is plain text or a list of styled pieces)
 def bullets(slide, x, y, w, h, items, size=14, color=INK, space_after=6):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
@@ -92,6 +99,7 @@ def bullets(slide, x, y, w, h, items, size=14, color=INK, space_after=6):
     for i, item in enumerate(items):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.space_after = Pt(space_after)
+        # Hanging indent and a "•" bullet, set directly in the slide XML
         pPr = p._p.get_or_add_pPr()
         pPr.set("marL", str(int(Inches(0.22))))
         pPr.set("indent", str(-int(Inches(0.22))))
@@ -108,6 +116,7 @@ def bullets(slide, x, y, w, h, items, size=14, color=INK, space_after=6):
     return tb
 
 
+# Add a filled rectangle (rounded corners by default)
 def box(slide, x, y, w, h, fill, line=None, radius=True, shadow=False):
     shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE,
                                  Inches(x), Inches(y), Inches(w), Inches(h))
@@ -125,12 +134,14 @@ def box(slide, x, y, w, h, fill, line=None, radius=True, shadow=False):
     return shp
 
 
+# Slide title, with an optional subtitle below it
 def title(slide, t, sub=None, w=9.6):
     text(slide, 0.6, 0.38, w, 0.8, t, size=28, bold=True, font=HEAD, color=NAVY, anchor=MSO_ANCHOR.MIDDLE)
     if sub:
         text(slide, 0.6, 1.16, 9.6, 0.4, sub, size=14, color=MUTED)
 
 
+# Footer line with the slide number
 def footer(slide, dark=False):
     SLIDE_NO[0] += 1
     c = RGBColor(0xA9, 0xB4, 0xC6) if dark else MUTED
@@ -139,6 +150,7 @@ def footer(slide, dark=False):
     text(slide, 11.73, 7.0, 1.0, 0.3, str(SLIDE_NO[0]), size=10, color=c, align=PP_ALIGN.RIGHT)
 
 
+# Coloured box in the top right that shows the winner of a criterion
 def badge(slide, criterion, weight, winner, confidence):
     col = {"Ouster": OUSTER, "NSE": NSE, "Tie": TIE}[winner]
     b = box(slide, 10.43, 0.42, 2.3, 1.02, col)
@@ -160,22 +172,26 @@ def badge(slide, criterion, weight, winner, confidence):
         r.font.color.rgb = WHITE
 
 
+# Grey box with the key message of a slide
 def takeaway(slide, y, t, h=0.62):
     b = box(slide, 0.6, y, 12.13, h, PANEL)
     text(slide, 0.85, y, 11.7, h, t, size=14, color=INK, anchor=MSO_ANCHOR.MIDDLE)
     return b
 
 
+# Add a table; rows[0] is the header row, fills can colour single cells
 def table(slide, x, y, w, rows, col_w, size=12, header_fill=NAVY, row_h=0.36, first_col_bold=True,
           fills=None, aligns=None):
     nrows, ncols = len(rows), len(rows[0])
     gt = slide.shapes.add_table(nrows, ncols, Inches(x), Inches(y), Inches(w), Inches(row_h * nrows))
     tbl = gt.table
+    # Turn off the built-in banded-row and header styles
     tblPr = tbl._tbl.tblPr
     tblPr.set("bandRow", "0")
     tblPr.set("firstRow", "0")
     for j, cw in enumerate(col_w):
         tbl.columns[j].width = Inches(cw)
+    # Fill and style every cell
     for i in range(nrows):
         tbl.rows[i].height = Inches(row_h)
         for j in range(ncols):
@@ -206,6 +222,7 @@ def table(slide, x, y, w, rows, col_w, size=12, header_fill=NAVY, row_h=0.36, fi
     return tbl
 
 
+# Column (or bar) chart with one Ouster series and one NSE series
 def bar_chart(slide, x, y, w, h, cats, ouster, nse, ttl, fmt='0.0', horizontal=False, maxv=None,
               legend=True):
     cd = CategoryChartData()
@@ -232,10 +249,12 @@ def bar_chart(slide, x, y, w, h, cats, ouster, nse, ttl, fmt='0.0', horizontal=F
     plot = ch.plots[0]
     plot.gap_width = 70
     plot.overlap = -10
+    # Ouster bars teal, NSE bars amber
     for s, col in zip(plot.series, (OUSTER, NSE)):
         s.format.fill.solid()
         s.format.fill.fore_color.rgb = col
         s.invert_if_negative = False
+    # Show the value on top of each bar
     plot.has_data_labels = True
     dl = plot.data_labels
     dl.number_format = fmt
@@ -244,6 +263,7 @@ def bar_chart(slide, x, y, w, h, cats, ouster, nse, ttl, fmt='0.0', horizontal=F
     dl.font.size = Pt(12)
     dl.font.bold = True
     dl.font.color.rgb = INK
+    # Hide the value axis (the labels already show the numbers)
     va = ch.value_axis
     va.visible = False
     va.has_major_gridlines = False
@@ -260,6 +280,7 @@ def bar_chart(slide, x, y, w, h, cats, ouster, nse, ttl, fmt='0.0', horizontal=F
     return ch
 
 
+# Open an image, crop/resize it in memory and return it as JPEG bytes
 def img_bytes(path, crop=None, size=None):
     im = Image.open(path).convert("RGB")
     if crop:
@@ -272,6 +293,7 @@ def img_bytes(path, crop=None, size=None):
     return buf
 
 
+# Put an image on the slide (the image file itself is not changed)
 def picture(slide, path, x, y, w=None, h=None, crop=None, name=None):
     pic = slide.shapes.add_picture(img_bytes(path, crop), Inches(x), Inches(y),
                                    Inches(w) if w else None, Inches(h) if h else None)
@@ -280,6 +302,7 @@ def picture(slide, path, x, y, w=None, h=None, crop=None, name=None):
     return pic
 
 
+# Small coloured label with the sensor name
 def sensor_tag(slide, x, y, sensor, w=1.0):
     col = OUSTER if sensor == "Ouster" else NSE
     b = box(slide, x, y, w, 0.3, col)
@@ -295,6 +318,7 @@ def sensor_tag(slide, x, y, sensor, w=1.0):
     r.font.color.rgb = WHITE
 
 
+# Bold coloured text for a table cell
 def C(t, color=INK, bold=True):
     return [(t, {"color": color, "bold": bold})]
 
@@ -331,6 +355,7 @@ s = prs.slides.add_slide(BLANK)
 bg(s, WHITE)
 title(s, "Result at a glance: no clear overall winner",
       "Six criteria, weights agreed before the results were known. Winner gets the full weight, a tie half each.")
+# Colours for each verdict (strong colour, light colour)
 WIN = {"Ouster": (OUSTER, OUSTER_LIGHT), "NSE": (NSE, NSE_LIGHT), "Tie": (TIE, TIE_LIGHT)}
 score_rows = [
     ("Tracking", "30 %", "Tie", "NSE: longer tracks (median 5.2 vs 2.1 s); Ouster: fewer IDs per object (1.48 vs 1.65)", "medium"),
@@ -342,12 +367,14 @@ score_rows = [
 ]
 rows = [["Criterion", "Weight", "Better", "Main evidence (Ouster vs NSE)", "Confidence"]]
 fills = {}
+# One table row per criterion; colour the "Better" cell
 for i, (c, wgt, win, ev, conf) in enumerate(score_rows, start=1):
     col, light = WIN[win]
     rows.append([c, wgt, C(win if win != "Tie" else "Tie", col), ev, conf])
     fills[(i, 2)] = light
 table(s, 0.6, 1.75, 8.5, rows, [1.45, 0.8, 0.95, 4.3, 1.0], size=12, row_h=0.56, fills=fills,
       aligns=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.LEFT, PP_ALIGN.CENTER])
+# Total scores with the agreed weights and with equal weights
 ch = bar_chart(s, 9.35, 1.65, 3.45, 3.0, ["Agreed weights", "Equal weights"], (45, 50), (55, 50),
                "Total score (out of 100)", fmt='0', maxv=70)
 text(s, 9.45, 4.65, 3.3, 1.0, "Winner changes with the weights → by our pre-agreed rule: no clear winner.",
@@ -369,10 +396,12 @@ steps = [
     ("3", "People check the video", "Two traffic cameras filmed the scene. Team members compared camera and boxes in 44 logged scenes."),
     ("4", "Score with fixed weights", "Weights set before the results were combined. Also scored with equal weights as a check."),
 ]
+# Four step boxes in a row, joined by arrows
 cw, gap, x0, y0 = 2.83, 0.27, 0.6, 1.55
 for i, (n, hd, body) in enumerate(steps):
     x = x0 + i * (cw + gap)
     box(s, x, y0, cw, 2.45, PANEL)
+    # Numbered circle
     circ = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.25), Inches(y0 + 0.25), Inches(0.55), Inches(0.55))
     circ.fill.solid()
     circ.fill.fore_color.rgb = NAVY
@@ -664,6 +693,7 @@ cols = [
         "Ouster: can the Car/Truck label flicker be reduced?",
     ]),
 ]
+# Three dark columns with bullet lists
 for i, (hd, items) in enumerate(cols):
     x = 0.6 + i * 4.18
     box(s, x, 1.45, 3.95, 4.6, RGBColor(0x22, 0x33, 0x57))
@@ -671,5 +701,6 @@ for i, (hd, items) in enumerate(cols):
     bullets(s, x + 0.25, 2.25, 3.5, 3.7, items, size=15, color=WHITE, space_after=10)
 footer(s, dark=True)
 
+# Save the file
 prs.save(OUT)
 print("saved", OUT)

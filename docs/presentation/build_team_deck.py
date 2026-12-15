@@ -20,6 +20,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Emu, Pt
 
+# Paths: the output file and the test-gallery image used on one slide
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "presentation" / "K305_team_presentation.pptx"
 GALLERY = ROOT / "nearMisses" / "outputs" / "synthetic_validation" / "scene_gallery.png"
@@ -43,19 +44,23 @@ W, H, M = 1920, 1080, 128          # canvas and side margin (px)
 INNER = W - 2 * M                  # 1664
 CHAR = 0.52                        # average Calibri character width / font size (for line estimates)
 
+# New presentation with the 1920 x 1080 canvas size; every slide uses the blank layout
 prs = Presentation()
 prs.slide_width = Emu(W * 6350)
 prs.slide_height = Emu(H * 6350)
 BLANK = prs.slide_layouts[6]
+# Page counter for the footer
 PAGE = [0]
 
 
+# Convert canvas pixels to PowerPoint units (EMU)
 def px(v):
     return Emu(int(round(v * 6350)))
 
 
 def lines(t, size, width):
     """Estimated number of wrapped lines for text t at font size `size` px in a box `width` px wide."""
+    # Count how many words fit on each line, then how many lines the text needs
     per_line = max(1, int(width / (CHAR * size)))
     n = 0
     for part in t.split("\n"):
@@ -71,12 +76,14 @@ def lines(t, size, width):
 
 
 # ---------- primitives ----------
+# Fill the slide background with one colour
 def bg(slide, color):
     f = slide.background.fill
     f.solid()
     f.fore_color.rgb = color
 
 
+# Add a filled rectangle (rounded corners unless radius = 0)
 def rect(slide, x, y, w, h, fill, line=None, radius=16):
     shp = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE,
                                  px(x), px(y), px(w), px(h))
@@ -93,6 +100,7 @@ def rect(slide, x, y, w, h, fill, line=None, radius=16):
     return shp
 
 
+# Add a text box; sizes are in canvas pixels
 def textbox(slide, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT):
     """paras: list of dicts {t, size(px), color, bold, gap(px before), spacing} or (text, {opts}) run lists."""
     tb = slide.shapes.add_textbox(px(x), px(y), px(w), px(h))
@@ -117,16 +125,19 @@ def textbox(slide, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT
     return tb
 
 
+# Estimated height of one paragraph (px), used to size boxes before drawing
 def para_height(p_, width):
     size = p_.get("size", 24)
     text = p_["t"] if "t" in p_ else "".join(t for t, _ in p_["runs"])
     return lines(text, size, width) * size * 1.2 * p_.get("spacing", 1.0) + p_.get("gap", 0)
 
 
+# Speaker notes of the slide
 def notes(slide, t):
     slide.notes_slide.notes_text_frame.text = t
 
 
+# Footer label on the left and the page number on the right
 def footer(slide, label, dark=False):
     PAGE[0] += 1
     c = SOFT if dark else QUIET
@@ -134,6 +145,7 @@ def footer(slide, label, dark=False):
     textbox(slide, W - M - 200, H - 64 - 30, 200, 30, [dict(t=str(PAGE[0]), size=24, color=c)], align=PP_ALIGN.RIGHT)
 
 
+# Start a new blank slide with a background colour
 def new_slide(color=PAPER):
     s = prs.slides.add_slide(BLANK)
     bg(s, color)
@@ -157,6 +169,7 @@ def head(slide, eyebrow, title, lead=None, dark=False):
 
 
 # ---------- cards and steps ----------
+# Turn one card (a dict with optional num, n, tag, h, p) into a list of paragraphs
 def card_paras(c):
     ps = []
     if c.get("num"):
@@ -175,12 +188,14 @@ def card_paras(c):
     return ps
 
 
+# Height a card needs for its text
 def card_height(c, w, pad):
     return 2 * pad + sum(para_height(p, w - 2 * pad) for p in card_paras(c)) + 8
 
 
 def cards(slide, y, items, cols, gap=32, pad=40, x0=M, width=INNER, fill=CARD):
     """Grid of cards; returns the y below the grid."""
+    # Card width; every row of cards gets the height of its tallest card
     w = (width - gap * (cols - 1)) / cols
     for r in range(math.ceil(len(items) / cols)):
         row = items[r * cols:(r + 1) * cols]
@@ -193,6 +208,7 @@ def cards(slide, y, items, cols, gap=32, pad=40, x0=M, width=INNER, fill=CARD):
     return y - gap
 
 
+# Simple table: navy header row, then alternating light rows
 def table(slide, x, y, w, rows, col_w, size=28, aligns=None):
     n, k = len(rows), len(rows[0])
     row_h = size * 2.1
@@ -223,12 +239,14 @@ def table(slide, x, y, w, rows, col_w, size=28, aligns=None):
     return y + row_h * n
 
 
+# One line (or more) of small grey text; returns the y below it
 def note_line(slide, y, t, size=24, color=QUIET, width=INNER):
     h = lines(t, size, width) * size * 1.3
     textbox(slide, M, y, width, h, [dict(t=t, size=size, color=color, spacing=1.08)])
     return y + h
 
 
+# A standard slide: heading, then cards and/or steps, then an optional note line
 def content_slide(eyebrow, title, foot, note, lead=None, items=None, cols=2, after=None, step_items=None):
     s = new_slide()
     y = head(s, eyebrow, title, lead)
@@ -243,12 +261,14 @@ def content_slide(eyebrow, title, foot, note, lead=None, items=None, cols=2, aft
     return s
 
 
+# Section slide that opens each team member's 15-minute part
 def divider(n, name, focus, note):
     s = new_slide(NAVY)
     rect(s, M, 520, 120, 8, ORANGE, radius=4)
     textbox(s, M, 556, INNER, 30, [dict(t=f"CONTRIBUTION {n} OF 5", size=24, bold=True, color=ACCENT_DARK)])
     textbox(s, M, 600, INNER, 140, [dict(t=name, size=120, bold=True, color=PAPER)])
     textbox(s, M, 760, INNER, 60, [dict(t=focus, size=44, color=SOFT)])
+    # Small "15 minutes" pill
     pill = rect(s, M, 856, 220, 52, ACCENT_DARK, radius=26)
     tf = pill.text_frame
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -562,6 +582,7 @@ pic = s.shapes.add_picture(str(GALLERY), px(M + 8), px(y + 8), height=px(img_h -
 if pic.width > px(img_w - 16):  # keep the picture inside its frame
     ratio = px(img_w - 16) / pic.width
     pic.width, pic.height = px(img_w - 16), int(pic.height * ratio)
+# Centre the picture in its frame
 pic.left = px(M) + (px(img_w) - pic.width) // 2
 xr = M + img_w + 64
 textbox(s, xr, y, INNER - img_w - 64, img_h, [
@@ -692,6 +713,7 @@ panels = [
 ]
 right_x, right_w = M + side_w + 24, INNER - side_w - 24
 yy = y
+# Panels of the dashboard on the right, the sidebar filters on the left
 for pnl in panels:
     yy = cards(s, yy, [pnl], 1, pad=24, x0=right_x, width=right_w) + 16
 cards(s, y, [dict(h="Sidebar: filters", p=["Sensor", "Event type", "Severity", "Road-user class", "Review status"],
@@ -713,5 +735,6 @@ notes(s, "Whole team on stage for questions. Useful facts to have ready: 24 of 2
          "and NSE 11 near misses on the real data, about half with signs of sensor errors; sensor comparison: no "
          "clear winner (55:45 fixed weights, 50:50 equal).")
 
+# Save the file
 prs.save(OUT)
 print(f"wrote {OUT.relative_to(ROOT)} ({len(prs.slides)} slides)")
